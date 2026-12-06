@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>رحلة داخل الخلية — الخلية النباتية والحيوانية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#14344b; --bg2:#08131d;
+    --glass:rgba(12,28,40,.72); --line:rgba(255,255,255,.12);
+    --txt:#eef6fb; --muted:#9fb6c6; --acc:#ffd75e; --plant:#5cc46a; --animal:#ff8fa8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;font-family:'Tajawal',system-ui,sans-serif;color:var(--txt);
+    background:radial-gradient(120% 90% at 50% 35%,var(--bg1),var(--bg2))}
+  #stage{position:fixed;inset:0;touch-action:none}
+  #stage canvas{display:block;width:100%;height:100%}
+  #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .lbl{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;
+    background:rgba(255,255,255,.9);color:#10222e;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:20px;
+    white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:opacity .2s;border:2px solid transparent}
+  .lbl.sel{background:var(--acc);border-color:#fff}
+  header{position:fixed;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;
+    display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;z-index:5}
+  header > *{pointer-events:auto}
+  h1{margin:0;font-size:17px;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .seg{display:flex;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;backdrop-filter:blur(10px)}
+  .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:7px 12px;border-radius:10px;cursor:pointer}
+  .seg button.on{background:#fff;color:#0d1f2b}
+  .seg button[data-m=plant].on{background:var(--plant);color:#082010}
+  .seg button[data-m=animal].on{background:var(--animal);color:#2a0710}
+  .tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .tool{border:1px solid var(--line);background:var(--glass);color:var(--txt);font:inherit;font-size:13px;font-weight:700;
+    padding:6px 11px;border-radius:999px;cursor:pointer;backdrop-filter:blur(10px)}
+  .tool.on{background:rgba(255,215,94,.18);border-color:var(--acc);color:var(--acc)}
+  #chips{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;z-index:5;
+    background:linear-gradient(to top,rgba(5,12,18,.85),rgba(5,12,18,0))}
+  #chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--glass);color:var(--txt);font:inherit;font-size:13.5px;font-weight:700;
+    padding:8px 12px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .chip i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .chip.sel{border-color:var(--acc);background:rgba(255,215,94,.16)}
+  #panel{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:6;max-width:520px;margin:0 auto;
+    background:rgba(10,24,34,.92);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;backdrop-filter:blur(14px);
+    box-shadow:0 10px 40px rgba(0,0,0,.5);transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s;max-height:45vh;overflow:auto}
+  #panel.show{transform:none;opacity:1;pointer-events:auto}
+  #panel h2{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px}
+  #panel h2 i{width:14px;height:14px;border-radius:50%}
+  #panel .x{position:absolute;left:10px;top:10px;border:0;background:rgba(255,255,255,.08);color:var(--txt);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+  .badges{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+  .badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .badge.p{background:rgba(92,196,106,.18);color:#8de398}
+  .badge.a{background:rgba(255,143,168,.18);color:#ffb3c4}
+  .badge.no{background:rgba(255,255,255,.07);color:#8aa0ae;text-decoration:line-through}
+  #panel p{margin:4px 0;line-height:1.75;font-size:15px;color:#d8e6ee}
+  #panel .fn{margin-top:8px;padding:9px 11px;border-radius:12px;background:rgba(255,215,94,.1);border:1px solid rgba(255,215,94,.25)}
+  #panel .fn b{color:var(--acc)}
+  #quiz{position:fixed;top:0;left:50%;transform:translate(-50%,-120%);z-index:7;margin-top:calc(118px + env(safe-area-inset-top));
+    background:rgba(10,24,34,.94);border:1px solid var(--acc);border-radius:16px;padding:10px 14px;text-align:center;transition:.3s;
+    min-width:260px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  #quiz.show{transform:translate(-50%,0)}
+  #quiz .q{font-size:16px;font-weight:800}
+  #quiz .q span{color:var(--acc)}
+  #quiz .meta{font-size:13px;color:var(--muted);margin-top:4px;display:flex;gap:10px;justify-content:center;align-items:center}
+  #quiz button{border:0;background:rgba(255,255,255,.1);color:var(--txt);font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
+  #toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);z-index:9;background:rgba(10,24,34,.95);
+    border:1px solid var(--line);padding:12px 18px;border-radius:14px;font-size:16px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;text-align:center;max-width:86vw}
+  #toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  #toast.good{border-color:#5cc46a;color:#a7f0b0}
+  #toast.bad{border-color:#ff8fa8;color:#ffc2cf}
+  #cmp{position:fixed;inset:0;z-index:10;background:rgba(3,8,12,.7);display:none;align-items:center;justify-content:center;padding:16px}
+  #cmp.show{display:flex}
+  #cmp .card{background:#0d1f2b;border:1px solid var(--line);border-radius:18px;width:100%;max-width:560px;max-height:86vh;overflow:auto;padding:16px}
+  #cmp h3{margin:0 0 10px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+  #cmp h3 button{border:0;background:rgba(255,255,255,.08);color:var(--txt);width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+  th:first-child,td:first-child{text-align:right}
+  th{color:var(--muted);font-weight:700;font-size:13px}
+  td.y{color:#8de398;font-weight:800} td.n{color:#ff9fb4;font-weight:800}
+  tr.diff td:first-child{color:var(--acc);font-weight:700}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted);z-index:20}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="loading">جارٍ تجهيز الخلايا…</div>
+<div id="stage"></div>
+<div id="labels"></div>
+
+<header>
+  <h1><a href="cells6-book.html" style="color:inherit;text-decoration:none" aria-label="الرجوع إلى كتاب الخلية">‹</a> 🔬 رحلة داخل الخلية</h1>
+  <div class="seg" id="seg">
+    <button data-m="plant">النباتية</button>
+    <button data-m="both" class="on">المقارنة</button>
+    <button data-m="animal">الحيوانية</button>
+  </div>
+  <div class="tools">
+    <button class="tool on" id="tLabels">🏷️ الأسماء</button>
+    <button class="tool on" id="tCut">✂️ مقطع</button>
+    <button class="tool" id="tCmp">📋 جدول الفروق</button>
+    <button class="tool" id="tQuiz">🎯 اختبر نفسك</button>
+  </div>
+</header>
+
+<div id="quiz">
+  <div class="q">اضغط على: <span id="qName"></span></div>
+  <div class="meta"><span id="qScore">0 / 0</span><button id="qSkip">تخطَّ</button><button id="qEnd">إنهاء</button></div>
+</div>
+
+<div id="panel">
+  <button class="x" id="pClose">✕</button>
+  <h2><i id="pDot"></i><span id="pName"></span></h2>
+  <div class="badges" id="pBadges"></div>
+  <p id="pDesc"></p>
+  <p id="pExtra"></p>
+  <div class="fn"><b>وظيفتها: </b><span id="pFn"></span></div>
+</div>
+
+<div id="chips"></div>
+<div id="toast"></div>
+
+<div id="cmp"><div class="card">
+  <h3>الفروق بين الخلية النباتية والحيوانية <button id="cmpClose">✕</button></h3>
+  <table>
+    <thead><tr><th>الجزء</th><th style="color:#8de398">النباتية</th><th style="color:#ffb3c4">الحيوانية</th></tr></thead>
+    <tbody id="cmpBody"></tbody>
+  </table>
+  <div class="note">الصفوف الملوّنة بالأصفر هي أهم الفروق. اضغط على أي صف لتراه داخل الخلية. المحتوى مطابق لكتاب العلوم للصف السادس (الخلية النباتية والخلية الحيوانية).</div>
+</div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ---------------- المحتوى العلمي ---------------- */
+const INFO = {
+  wall:{name:'الجدار الخلوي', color:'#3f8f3a',
+    desc:'طبقة صلبة تحيط بالغشاء البلازمي، وتوجد في الخلية النباتية فقط.',
+    fn:'يدعم الخلية النباتية ويعطيها شكلها، ويحميها من الظروف البيئية.'},
+  membrane:{name:'الغشاء البلازمي', color:'#e3c94a',
+    desc:'يحيط بالخلية ويعطيها شكلها المميز، ويشبه الجدار الذي يحيط بمصنع ليحميه.',
+    fn:'يسمح بدخول المواد إلى الخلية وخروجها منها.'},
+  cytoplasm:{name:'السيتوبلازم', color:'#cfe9b4',
+    desc:'مادة تشبه الهلام بين النواة والغشاء البلازمي، فيها كمية كبيرة من الماء، وفيها أجزاء الخلية الداخلية.',
+    fn:'يمتد فيه نظام النقل في الخلية.'},
+  nucleus:{name:'النواة', color:'#7d5bd6',
+    desc:'يسهل رؤيتها بالمجهر لأنها كبيرة وداكنة، وفيها الكروموسومات: أشرطة طويلة من الأحماض النووية تخزن المعلومات وتنقلها إلى خلايا النسل الجديد.',
+    fn:'مركز التحكم في الخلية؛ تنظم التفاعلات الكيميائية فيها، وتخزن المعلومات الضرورية لانقسام الخلية.'},
+  mito:{name:'الميتوكندريا', color:'#f08a3c',
+    desc:'مصدر طاقة الخلية؛ أجسام عصوية الشكل.',
+    fn:'تتم فيها عملية التنفس الهوائي، فتتحول المواد الكيميائية في الغذاء إلى طاقة.'},
+  chloro:{name:'البلاستيدات الخضراء', color:'#2fae4e',
+    desc:'توجد في أوراق النباتات وسيقانها، وفي الخلية النباتية فقط.',
+    fn:'تصنع الغذاء؛ إذ تمتص طاقة الضوء بصبغة خضراء تُسمى الكلوروفيل.'},
+  vacuole:{name:'الفجوة', color:'#6cc3f0',
+    desc:'تراكيب تشبه الكيس.',
+    plant:'في الخلية النباتية: الفجوة كبيرة.',
+    animal:'في الخلية الحيوانية: الفجوات صغيرة.',
+    fn:'تخزن الماء والغذاء وبعض الفضلات.'},
+  er:{name:'الشبكة الإندوبلازمية', color:'#4aa3c9',
+    desc:'من أجزاء الخلية الداخلية في السيتوبلازم.',
+    fn:'لها وظيفة محددة في الخلية.'},
+  golgi:{name:'أجسام جولجي', color:'#e8608a',
+    desc:'من أجزاء الخلية الداخلية.',
+    fn:'لها وظيفة محددة في الخلية.'},
+  ribo:{name:'الرايبوسومات', color:'#5b3a8a',
+    desc:'من أجزاء الخلية الداخلية.',
+    fn:'لها وظيفة محددة في الخلية.'},
+  lyso:{name:'الأجسام المحللة', color:'#b04fc9',
+    desc:'من أجزاء الخلية الداخلية.',
+    fn:'لها وظيفة محددة في الخلية.'}
+};
+const ORDER = ['wall','membrane','cytoplasm','nucleus','chloro','vacuole','mito','er','golgi','ribo','lyso'];
+const CELL_KEYS = {
+  plant:['wall','membrane','cytoplasm','nucleus','mito','chloro','vacuole','er','golgi','ribo','lyso'],
+  animal:['membrane','cytoplasm','nucleus','mito','vacuole','er','golgi','ribo','lyso']
+};
+const CELL_NAME = {plant:'الخلية النباتية', animal:'الخلية الحيوانية'};
+const SHELLS = new Set(['wall','membrane','cytoplasm']);
+const COMPARE = [
+  ['الشكل','منتظم','غير منتظم',true,null],
+  ['wall','✓','✗',true],
+  ['chloro','✓','✗',true],
+  ['vacuole','كبيرة','صغيرة',true],
+  ['membrane','✓','✓'],['cytoplasm','✓','✓'],['nucleus','✓','✓'],['mito','✓','✓'],
+  ['er','✓','✓'],['golgi','✓','✓'],['ribo','✓','✓'],['lyso','✓','✓']
+];
+
+/* ---------------- المشهد ---------------- */
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.localClippingEnabled = true;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 4; controls.maxDistance = 80; controls.enablePan = true;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3f55, 1.5));
+const d1 = new THREE.DirectionalLight(0xffffff, 2.2); d1.position.set(6, 9, 12); scene.add(d1);
+const d2 = new THREE.DirectionalLight(0x9ec7ff, 0.9); d2.position.set(-9, -5, 7); scene.add(d2);
+
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+const CLIP = [clipPlane];
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const deg = d => d * Math.PI / 180;
+
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const cells = {};
+function makeCell(id){
+  const c = {id, group:new THREE.Group(), mats:{}, meshes:[], anchors:{}, shell:{}};
+  scene.add(c.group); cells[id] = c; return c;
+}
+function mat(c, key, o){
+  const m = new THREE.MeshStandardMaterial(Object.assign({roughness:.5, metalness:0, clippingPlanes:CLIP}, o));
+  m.userData.base = m.emissive.clone();
+  (c.mats[key] ||= []).push(m); return m;
+}
+function add(c, key, geo, m, o = {}){
+  const mesh = o.instanced ? o.instanced : new THREE.Mesh(geo, m);
+  if (o.pos) mesh.position.copy(o.pos);
+  if (o.rot) mesh.rotation.set(o.rot.x || 0, o.rot.y || 0, o.rot.z || 0);
+  if (o.scl) mesh.scale.copy(o.scl);
+  mesh.userData = {key, cell:c.id};
+  if (SHELLS.has(key)) mesh.renderOrder = -1;
+  (o.parent || c.group).add(mesh); c.meshes.push(mesh);
+  if (!c.anchors[key] && !o.parent && o.pos) c.anchors[key] = o.pos.clone();
+  return mesh;
+}
+// مكان حرّ عشوائي
+function scatter(n, rad, gen, placed, rand){
+  const out = []; let tries = 0;
+  while (out.length < n && tries++ < 5000){
+    const p = gen(rad); if (!p) continue;
+    if (placed.some(q => q.p.distanceTo(p) < q.r + rad + .08)) continue;
+    out.push(p); placed.push({p, r:rad});
+  }
+  return out;
+}
+const randRot = r => ({x:r()*Math.PI, y:r()*Math.PI, z:r()*Math.PI});
+
+/* ---- عضيات مشتركة ---- */
+function mitochondrion(c, pos, rot, r){
+  const g = new THREE.Group(); g.position.copy(pos); g.rotation.set(rot.x, rot.y, rot.z); c.group.add(g);
+  const outer = mat(c, 'mito', {color:0xf08a3c, roughness:.45});
+  add(c, 'mito', new THREE.CapsuleGeometry(.24, .62, 6, 14), outer, {parent:g});
+  const pts = []; for (let i = 0; i <= 10; i++) pts.push(V((i % 2 ? .13 : -.13), -.42 + i * .084, 0));
+  const inner = mat(c, 'mito', {color:0xa64b14});
+  add(c, 'mito', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .028, 6), inner, {parent:g});
+  if (!c.anchors.mito) c.anchors.mito = pos.clone();
+}
+function nucleus(c, pos, R){
+  add(c, 'nucleus', new THREE.SphereGeometry(R, 40, 28),
+    mat(c, 'nucleus', {color:0x7d5bd6, transparent:true, opacity:.72, depthWrite:false, side:THREE.DoubleSide}), {pos});
+  // حبيبات كروماتين
+  const r = rng(31); const cm = mat(c, 'nucleus', {color:0x5a3fb0});
+  for (let i = 0; i < 26; i++){
+    const v = V(r() - .5, r() - .5, r() - .5).normalize().multiplyScalar(R * (.45 + r() * .4));
+    add(c, 'nucleus', new THREE.SphereGeometry(.05 + r() * .05, 8, 6), cm, {pos:pos.clone().add(v)});
+  }
+}
+function er(c, center, radii, start, arc, riboList, r){
+  const m = mat(c, 'er', {color:0x4aa3c9, roughness:.4});
+  radii.forEach(R => {
+    add(c, 'er', new THREE.TorusGeometry(R, .085, 10, 80, arc), m, {pos:center, rot:{z:start}, scl:V(1, 1, 2.2)});
+    for (let i = 0; i < 26; i++){
+      const a = start + r() * arc, side = r() < .5 ? 1 : -1;
+      riboList.push(center.clone().add(V(Math.cos(a) * (R + side * .14), Math.sin(a) * (R + side * .14), (r() - .5) * .3)));
+    }
+  });
+  c.anchors.er = center.clone().add(V(Math.cos(start + arc * .5) * radii[radii.length - 1], Math.sin(start + arc * .5) * radii[radii.length - 1], 0));
+}
+function golgi(c, center, radii, mid){
+  const m = mat(c, 'golgi', {color:0xe8608a, roughness:.45});
+  const arc = deg(110), start = mid - arc / 2;
+  radii.forEach(R => add(c, 'golgi', new THREE.TorusGeometry(R, .08, 10, 50, arc), m, {pos:center, rot:{z:start}, scl:V(1, 1, 3)}));
+  const vm = mat(c, 'golgi', {color:0xf28fae});
+  [[-1, .1], [1, .15], [-1, .3], [1, -.05]].forEach(([s, k]) => {
+    const a = mid + s * (arc / 2 + .25 + k), R = radii[1] + k;
+    add(c, 'golgi', new THREE.SphereGeometry(.1, 12, 10), vm, {pos:center.clone().add(V(Math.cos(a) * R, Math.sin(a) * R, 0))});
+  });
+  c.anchors.golgi = center.clone().add(V(Math.cos(mid) * radii[0], Math.sin(mid) * radii[0], 0));
+}
+function ribosomes(c, pts){
+  const m = mat(c, 'ribo', {color:0x5b3a8a, roughness:.6});
+  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.055, 8, 6), m, pts.length);
+  const o = new THREE.Object3D();
+  pts.forEach((p, i) => { o.position.copy(p); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+  add(c, 'ribo', null, null, {instanced:im});
+}
+
+/* ---- الخلية النباتية ---- */
+function buildPlant(){
+  const c = makeCell('plant'), r = rng(7);
+  const W = 9.4, H = 6.8, D = 4.6;
+  c.shell.wall = mat(c, 'wall', {color:0x3f8f3a, side:THREE.DoubleSide, transparent:true, roughness:.75});
+  add(c, 'wall', new RoundedBoxGeometry(W, H, D, 4, .75), c.shell.wall);
+  c.shell.membrane = mat(c, 'membrane', {color:0xe3c94a, side:THREE.DoubleSide, transparent:true});
+  add(c, 'membrane', new RoundedBoxGeometry(W - .42, H - .42, D - .42, 4, .6), c.shell.membrane);
+  c.shell.cytoplasm = mat(c, 'cytoplasm', {color:0xcfe9b4, side:THREE.BackSide, transparent:true, roughness:.95});
+  add(c, 'cytoplasm', new RoundedBoxGeometry(W - .62, H - .62, D - .62, 4, .5), c.shell.cytoplasm);
+  c.anchors.wall = V(-W / 2 + .2, H / 2 - .3, 0);
+  c.anchors.membrane = V(W / 2 - .45, -H / 2 + .55, 0);
+  c.anchors.cytoplasm = V(.2, -2.55, -1.2);
+
+  // الفجوة
+  const vc = V(1.65, -.15, -.45);
+  add(c, 'vacuole', new RoundedBoxGeometry(4.1, 3.9, 2.6, 4, 1),
+    mat(c, 'vacuole', {color:0x6cc3f0, transparent:true, opacity:.55, depthWrite:false, roughness:.15}), {pos:vc});
+  c.anchors.vacuole = vc.clone().setZ(0);
+  const inVac = (p, pad) => Math.abs(p.x - vc.x) < 2.05 + pad && Math.abs(p.y - vc.y) < 1.95 + pad;
+
+  const nc = V(-2.35, 1.0, -.45);
+  nucleus(c, nc, 1.1);
+  const riboPts = [];
+  er(c, nc, [1.45, 1.68, 1.91], deg(150), deg(150), riboPts, r);
+  const gc = V(-2.55, -1.25, -.5);
+  golgi(c, gc, [.95, .8, .65, .5], deg(270));
+
+  const placed = [{p:nc, r:2.05}, {p:gc, r:1.05}];
+  const gen = rad => {
+    const p = V((r() * 2 - 1) * (3.95 - rad), (r() * 2 - 1) * (2.7 - rad), -1.55 + r() * 1.9);
+    return inVac(p, rad + .1) ? null : p;
+  };
+  // بلاستيدات خضراء قرب الأطراف
+  const chlPts = scatter(8, .72, rad => {
+    const p = gen(rad); if (!p) return null;
+    return (Math.abs(p.x) > 2.9 || Math.abs(p.y) > 1.8) ? p : null;
+  }, placed, r);
+  chlPts.forEach((p, i) => {
+    const g = new THREE.Group(); g.position.copy(p); g.rotation.set(r() * .6, r() * .6, r() * Math.PI); c.group.add(g);
+    add(c, 'chloro', new THREE.SphereGeometry(1, 28, 18),
+      mat(c, 'chloro', {color:0x48c765, transparent:true, opacity:.6, depthWrite:false, roughness:.35}),
+      {parent:g, scl:V(.72, .4, .4)});
+    const gm = mat(c, 'chloro', {color:0x17652a});
+    [-.36, 0, .36].forEach(x => { for (let k = 0; k < 4; k++)
+      add(c, 'chloro', new THREE.CylinderGeometry(.13, .13, .045, 14), gm, {parent:g, pos:V(x, -.11 + k * .075, 0)}); });
+    if (i === 0) c.anchors.chloro = p.clone();
+  });
+  scatter(6, .55, gen, placed, r).forEach(p => mitochondrion(c, p, randRot(r), r));
+  const lmP = mat(c, 'lyso', {color:0xb04fc9, roughness:.4});
+  scatter(3, .27, gen, placed, r).forEach(p => { const m = add(c, 'lyso', new THREE.SphereGeometry(.27, 18, 14), lmP, {pos:p}); });
+  const free = scatter(130, .06, gen, placed.slice(), r);
+  ribosomes(c, free.concat(riboPts));
+  c.anchors.ribo = free[3] ? free[3].clone() : V(0, 0, 0);
+  c.size = {w:W + .6, h:H + .6};
+  return c;
+}
+
+/* ---- الخلية الحيوانية ---- */
+function blob(R){
+  const g = new THREE.SphereGeometry(R, 72, 54), p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++){
+    v.fromBufferAttribute(p, i).normalize();
+    const k = 1 + .06 * Math.sin(3 * v.x + 1) * Math.cos(2 * v.y) + .045 * Math.sin(5 * v.z + 2 * v.x) + .03 * Math.cos(4 * v.y + v.z);
+    p.setXYZ(i, v.x * R * k, v.y * R * k * .94, v.z * R * k * .78);
+  }
+  g.computeVertexNormals(); return g;
+}
+function buildAnimal(){
+  const c = makeCell('animal'), r = rng(19);
+  const geo = blob(4.0);
+  c.shell.membrane = mat(c, 'membrane', {color:0xf4a6b8, side:THREE.DoubleSide, transparent:true, roughness:.5});
+  add(c, 'membrane', geo, c.shell.membrane);
+  c.shell.cytoplasm = mat(c, 'cytoplasm', {color:0xfde3e8, side:THREE.BackSide, transparent:true, roughness:.95});
+  add(c, 'cytoplasm', geo, c.shell.cytoplasm, {scl:V(.965, .965, .965)});
+  c.anchors.membrane = V(2.9, 2.75, 0);
+  c.anchors.cytoplasm = V(1.4, -2.6, -1.4);
+
+  const nc = V(-.35, .35, -.45);
+  nucleus(c, nc, 1.22);
+  const riboPts = [];
+  er(c, nc, [1.58, 1.82, 2.06], deg(205), deg(150), riboPts, r);
+  const gc = V(1.75, 1.15, -.45);
+  golgi(c, gc, [.82, .68, .54, .4], deg(35));
+
+  const placed = [{p:nc, r:2.2}, {p:gc, r:1.1}];
+  const gen = rad => {
+    const p = V((r() * 2 - 1) * 3.4, (r() * 2 - 1) * 3.2, -2.2 + r() * 2.5);
+    const q = V(p.x / 3.5, p.y / 3.3, p.z / 2.7);
+    return q.length() < 1 - rad / 3 ? p : null;
+  };
+  scatter(7, .55, gen, placed, r).forEach(p => mitochondrion(c, p, randRot(r), r));
+  const lm = mat(c, 'lyso', {color:0xb04fc9, roughness:.4});
+  scatter(5, .27, gen, placed, r).forEach(p => add(c, 'lyso', new THREE.SphereGeometry(.27, 18, 14), lm, {pos:p}));
+  const vm = mat(c, 'vacuole', {color:0x6cc3f0, transparent:true, opacity:.6, depthWrite:false, roughness:.15});
+  scatter(3, .42, gen, placed, r).forEach(p => add(c, 'vacuole', new THREE.SphereGeometry(.42, 22, 16), vm, {pos:p}));
+  const free = scatter(150, .06, gen, placed.slice(), r);
+  ribosomes(c, free.concat(riboPts));
+  c.anchors.ribo = free[5] ? free[5].clone() : V(0, 0, 0);
+  c.size = {w:8.6, h:8.0};
+  return c;
+}
+
+buildPlant(); buildAnimal();
+
+/* ---------------- الحالة والواجهة ---------------- */
+const state = {mode:'both', labels:true, cut:true, sel:null, quiz:null};
+const $ = id => document.getElementById(id);
+const labelsEl = $('labels');
+const labelEls = [];
+Object.values(cells).forEach(c => {
+  CELL_KEYS[c.id].forEach(k => {
+    if (!c.anchors[k]) return;
+    const el = document.createElement('div'); el.className = 'lbl'; el.textContent = INFO[k].name;
+    el.addEventListener('click', e => { e.stopPropagation(); onPick(k, c.id); });
+    labelsEl.appendChild(el); labelEls.push({el, c, k});
+  });
+});
+
+function applyCut(){
+  clipPlane.constant = state.cut ? 0 : 1000;
+  const set = (m, on, off) => { m.opacity = state.cut ? on : off; m.transparent = !state.cut; m.depthWrite = state.cut; m.needsUpdate = true; };
+  set(cells.plant.shell.wall, 1, .2); set(cells.plant.shell.membrane, 1, .14); set(cells.plant.shell.cytoplasm, 1, .08);
+  set(cells.animal.shell.membrane, 1, .24); set(cells.animal.shell.cytoplasm, 1, .1);
+  $('tCut').classList.toggle('on', state.cut);
+}
+
+let sep = 6.3;
+function layout(){
+  const portrait = camera.aspect < 1;
+  if (portrait){ cells.plant.group.position.set(0, 4.6, 0); cells.animal.group.position.set(0, -4.6, 0); }
+  else { cells.plant.group.position.set(-sep, 0, 0); cells.animal.group.position.set(sep, 0, 0); }
+}
+const VIEW_DIR = V(.32, .38, 1).normalize();
+function viewFor(mode){
+  const tanV = Math.tan(deg(camera.fov / 2)), a = camera.aspect, portrait = a < 1;
+  let target, w, h;
+  if (mode === 'both'){
+    target = V(0, 0, 0);
+    if (portrait){ w = 10.2; h = 18.8; } else { w = 2 * sep + 9.6; h = 8.6; }
+  } else {
+    const c = cells[mode]; target = c.group.position.clone(); w = c.size.w; h = c.size.h;
+  }
+  const extraTop = 1.25; // مساحة الواجهة
+  const dist = Math.max(h * extraTop / 2 / tanV, w / 2 / (tanV * a)) * 1.08 + 2.4;
+  return {target, pos:target.clone().add(VIEW_DIR.clone().multiplyScalar(dist))};
+}
+let tween = null;
+function goView(instant){
+  const v = viewFor(state.mode);
+  if (instant){ controls.target.copy(v.target); camera.position.copy(v.pos); controls.update(); return; }
+  tween = {t0:performance.now(), dur:900, fp:camera.position.clone(), ft:controls.target.clone(), tp:v.pos, tt:v.target};
+}
+
+function visibleCells(){ return state.mode === 'both' ? ['plant', 'animal'] : [state.mode]; }
+function setMode(m){
+  state.mode = m;
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  cells.plant.group.visible = m !== 'animal';
+  cells.animal.group.visible = m !== 'plant';
+  if (state.sel && !visibleCells().some(id => CELL_KEYS[id].includes(state.sel.key))) select(null);
+  buildChips(); goView(false);
+  if (state.quiz) nextQuestion();
+}
+
+function buildChips(){
+  const keys = ORDER.filter(k => visibleCells().some(id => CELL_KEYS[id].includes(k)));
+  const box = $('chips'); box.innerHTML = '';
+  keys.forEach(k => {
+    const b = document.createElement('button'); b.className = 'chip'; b.dataset.k = k;
+    b.innerHTML = `<i style="background:${INFO[k].color}"></i>${INFO[k].name}`;
+    b.onclick = () => onPick(k, null);
+    box.appendChild(b);
+  });
+  box.style.display = state.quiz ? 'none' : 'flex';
+  markChips();
+}
+function markChips(){
+  document.querySelectorAll('.chip').forEach(b => b.classList.toggle('sel', !!state.sel && b.dataset.k === state.sel.key));
+}
+
+function resetEmissive(){
+  Object.values(cells).forEach(c => Object.values(c.mats).flat().forEach(m => m.emissive.copy(m.userData.base)));
+}
+function select(sel){
+  state.sel = sel; resetEmissive(); markChips();
+  if (!sel){ $('panel').classList.remove('show'); return; }
+  const I = INFO[sel.key];
+  $('pName').textContent = I.name; $('pDot').style.background = I.color;
+  const inP = CELL_KEYS.plant.includes(sel.key), inA = CELL_KEYS.animal.includes(sel.key);
+  $('pBadges').innerHTML =
+    `<span class="badge ${inP ? 'p' : 'no'}">الخلية النباتية</span><span class="badge ${inA ? 'a' : 'no'}">الخلية الحيوانية</span>`;
+  $('pDesc').textContent = I.desc;
+  const extras = [];
+  if (I.plant && (sel.cell === 'plant' || (!sel.cell && visibleCells().includes('plant')))) extras.push(I.plant);
+  if (I.animal && (sel.cell === 'animal' || (!sel.cell && visibleCells().includes('animal')))) extras.push(I.animal);
+  $('pExtra').textContent = extras.join(' ');
+  $('pExtra').style.display = extras.length ? 'block' : 'none';
+  $('pFn').textContent = I.fn;
+  $('panel').classList.add('show');
+}
+function onPick(key, cellId){
+  if (state.quiz){ checkAnswer(key, cellId); return; }
+  if (state.sel && state.sel.key === key && state.sel.cell === cellId){ select(null); return; }
+  select({key, cell:cellId});
+}
+
+/* ---- اللمس والاختيار ---- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8){ down = null; return; }
+  down = null;
+  const rc = renderer.domElement.getBoundingClientRect();
+  ndc.set((e.clientX - rc.left) / rc.width * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const list = visibleCells().flatMap(id => cells[id].meshes);
+  const hits = ray.intersectObjects(list, false).filter(h => !(state.cut && h.point.z > .02));
+  if (!hits.length){ if (!state.quiz) select(null); return; }
+  let h = hits[0];
+  if (!state.cut){ const o = hits.find(x => !SHELLS.has(x.object.userData.key)); if (o) h = o; }
+  onPick(h.object.userData.key, h.object.userData.cell);
+});
+
+/* ---- الاختبار ---- */
+function toast(msg, kind, ms = 1300){
+  const t = $('toast'); t.textContent = msg; t.className = 'show ' + (kind || '');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.className = '', ms);
+}
+function nextQuestion(){
+  const q = state.quiz; const ids = visibleCells();
+  let cell, key, guard = 0;
+  do {
+    cell = ids[Math.floor(Math.random() * ids.length)];
+    const pool = CELL_KEYS[cell].filter(k => k !== 'ribo');
+    key = pool[Math.floor(Math.random() * pool.length)];
+  } while (q.target && q.target.key === key && guard++ < 10);
+  q.target = {key, cell};
+  $('qName').textContent = INFO[key].name + (ids.length > 1 ? ` (${CELL_NAME[cell]})` : '');
+  $('qScore').textContent = `✓ ${q.score} / ${q.total}`;
+}
+function checkAnswer(key, cellId){
+  const q = state.quiz; if (!q || q.lock) return;
+  const t = q.target;
+  const ok = key === t.key && (!cellId || cellId === t.cell);
+  if (ok){
+    q.score++; q.total++; q.lock = true;
+    select({key, cell:t.cell}); $('panel').classList.remove('show');
+    toast('أحسنت! ✅', 'good', 1000);
+    setTimeout(() => { q.lock = false; select(null); nextQuestion(); }, 1100);
+  } else {
+    q.total++;
+    toast(`ليس هذا — ضغطت على: ${INFO[key].name}${cellId && cellId !== t.cell ? ' في ' + CELL_NAME[cellId] : ''}`, 'bad', 1600);
+  }
+  $('qScore').textContent = `✓ ${q.score} / ${q.total}`;
+}
+function startQuiz(){
+  state.quiz = {score:0, total:0, target:null}; select(null);
+  $('quiz').classList.add('show'); $('tQuiz').classList.add('on');
+  state.labelsBefore = state.labels; state.labels = false; $('tLabels').classList.remove('on');
+  $('chips').style.display = 'none';
+  nextQuestion();
+}
+function endQuiz(){
+  const q = state.quiz; if (!q) return;
+  state.quiz = null; $('quiz').classList.remove('show'); $('tQuiz').classList.remove('on');
+  state.labels = state.labelsBefore; $('tLabels').classList.toggle('on', state.labels);
+  $('chips').style.display = 'flex'; select(null);
+  if (q.total) toast(`نتيجتك: ${q.score} من ${q.total}`, q.score / q.total >= .7 ? 'good' : '', 2200);
+}
+
+/* ---- جدول الفروق ---- */
+$('cmpBody').innerHTML = COMPARE.map(([k, p, a, diff]) => {
+  const name = INFO[k] ? INFO[k].name : k;
+  const cls = v => v === '✓' ? 'y' : v === '✗' ? 'n' : '';
+  return `<tr class="${diff ? 'diff' : ''}" data-k="${INFO[k] ? k : ''}"><td>${name}</td><td class="${cls(p)}">${p}</td><td class="${cls(a)}">${a}</td></tr>`;
+}).join('');
+$('cmpBody').addEventListener('click', e => {
+  const tr = e.target.closest('tr'); if (!tr || !tr.dataset.k) return;
+  $('cmp').classList.remove('show');
+  if (state.quiz) endQuiz();
+  if (state.mode !== 'both') setMode('both');
+  select({key:tr.dataset.k, cell:null});
+});
+
+/* ---- الأزرار ---- */
+document.querySelectorAll('#seg button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+$('tLabels').onclick = () => { if (state.quiz) return; state.labels = !state.labels; $('tLabels').classList.toggle('on', state.labels); };
+$('tCut').onclick = () => { state.cut = !state.cut; applyCut(); };
+$('tCmp').onclick = () => $('cmp').classList.add('show');
+$('cmpClose').onclick = () => $('cmp').classList.remove('show');
+$('cmp').onclick = e => { if (e.target.id === 'cmp') $('cmp').classList.remove('show'); };
+$('tQuiz').onclick = () => state.quiz ? endQuiz() : startQuiz();
+$('qEnd').onclick = endQuiz;
+$('qSkip').onclick = () => { state.quiz.total++; nextQuestion(); };
+$('pClose').onclick = () => select(null);
+
+/* ---- الحجم والرسم ---- */
+function resize(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  layout(); goView(true);
+}
+addEventListener('resize', resize);
+
+const tmp = new THREE.Vector3(), HL = new THREE.Color(0xffd75e);
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function loop(now){
+  requestAnimationFrame(loop);
+  if (tween){
+    const t = Math.min(1, (now - tween.t0) / tween.dur), k = ease(t);
+    camera.position.lerpVectors(tween.fp, tween.tp, k); controls.target.lerpVectors(tween.ft, tween.tt, k);
+    if (t >= 1) tween = null;
+  }
+  controls.update();
+  // نبض التمييز
+  if (state.sel){
+    const pulse = .35 + .3 * Math.sin(now / 160);
+    visibleCells().forEach(id => {
+      if (state.sel.cell && state.sel.cell !== id) return;
+      (cells[id].mats[state.sel.key] || []).forEach(m => m.emissive.copy(HL).multiplyScalar(pulse));
+    });
+  }
+  // الأسماء
+  const W = innerWidth, H = innerHeight, vis = visibleCells();
+  labelEls.forEach(({el, c, k}) => {
+    const show = state.labels && vis.includes(c.id);
+    if (!show){ el.style.display = 'none'; return; }
+    tmp.copy(c.anchors[k]); c.group.localToWorld(tmp); tmp.project(camera);
+    if (tmp.z > 1){ el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.style.left = ((tmp.x + 1) / 2 * W) + 'px'; el.style.top = ((1 - tmp.y) / 2 * H) + 'px';
+    el.classList.toggle('sel', !!state.sel && state.sel.key === k && (!state.sel.cell || state.sel.cell === c.id));
+  });
+  renderer.render(scene, camera);
+}
+
+applyCut(); resize(); buildChips(); setMode('both');
+tween = null; goView(true);
+$('loading').remove();
+requestAnimationFrame(loop);
+setTimeout(() => toast('اسحب لتدوير الخلية، واضغط على أي جزء لتتعرّف عليه 👆', '', 2600), 400);
+</script>
+</body>
+</html>

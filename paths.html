@@ -74,7 +74,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--nav
 (function(){
 const $=s=>document.querySelector(s);const AR="٠١٢٣٤٥٦٧٨٩",ar=v=>String(v==null?"":v).replace(/\d/g,d=>AR[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ND=window.NAFES_DATA||{};const ORDER=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6"].filter(k=>ND[k]);
+const ND=window.NAFES_DATA||{};const ORDER=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6","math6l1"].filter(k=>ND[k]);
 const LV=["معرفة","تطبيق","استدلال"];
 const toMs=v=>!v?0:typeof v==="number"?v:v.toMillis?v.toMillis():v.seconds?v.seconds*1000:0;
 const P=new URLSearchParams(location.search),DEMO=P.get("demo")==="1"||!(window.DURUS_FB&&window.DURUS_FB.apiKey&&window.firebase);

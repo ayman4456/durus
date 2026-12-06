@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لوحة الشرف — «مِجهر»</title>
 <meta property="og:title" content="🏆 لوحة الشرف — منصة «مِجهر»">
-<meta property="og:description" content="المتميزون في تحدي «نافس» الصفي والتدريب المنزلي · العلوم · الصف السادس">
+<meta property="og:description" content="المتميزون في تحدي «نافس» الصفي والتدريب المنزلي · الصف السادس">
 <meta name="description" content="لوحة الشرف لمنصة «مِجهر»: المتميزون في تحدي «نافس» الصفي والتدريب المنزلي.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
@@ -78,7 +78,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 const P=new URLSearchParams(location.search),lesson=P.get("l")||"cells6",app=document.getElementById("app");
 const AR="٠١٢٣٤٥٦٧٨٩",ar=v=>String(v).replace(/\d/g,d=>AR[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const LESSONS=[["cells6","الخلية النباتية والخلية الحيوانية"],["heredity6","الوراثة والصفات"],["plants6","عمليات الحياة في النباتات"],["microbes6","المخلوقات الحية الدقيقة"],["digestion6","الهضم والإخراج والتنفس والدوران"],["foodchain6","السلاسل والشبكات الغذائية وهرم الطاقة"],["ecosys6","مقارنة الأنظمة البيئية"],["resources6","موارد الأرض والحفاظ عليها"]];
+const LESSONS=[["cells6","الخلية النباتية والخلية الحيوانية"],["heredity6","الوراثة والصفات"],["plants6","عمليات الحياة في النباتات"],["microbes6","المخلوقات الحية الدقيقة"],["digestion6","الهضم والإخراج والتنفس والدوران"],["foodchain6","السلاسل والشبكات الغذائية وهرم الطاقة"],["ecosys6","مقارنة الأنظمة البيئية"],["resources6","موارد الأرض والحفاظ عليها"],["math6l1","الخطوات الأربع لحل المسألة (رياضيات)"]];
 const medal=r=>r===1?"🥇":r===2?"🥈":r===3?"🥉":"⭐";
 const pc=v=>v==null?"":ar(v)+"٪";
 const ini=n=>esc(String(n||"؟").trim().charAt(0));
@@ -90,7 +90,7 @@ function draw(B,demo){
   const place=(a,r)=>a.length?'<div class="pl r'+r+'"><div class="av">'+ini(a[0].name)+'<span class="md">'+medal(r)+'</span></div><div class="nm">'+a.map(x=>esc(x.name)+'<span class="cl">'+cn(x.cls)+'</span>').join("")+'</div>'+(B.showPct&&a[0].pct!=null?'<span class="sc">'+pc(a[0].pct)+'</span>':'')+'<div class="step">'+ar(r)+'</div></div>':'<div></div>';
   let when="";try{const d=B.at&&B.at.toDate?B.at.toDate():B.at?new Date(B.at):null;if(d)when=d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
   const item=(x,extra)=>'<div class="it"><span class="rk">'+(x.rank<=3?medal(x.rank):ar(x.rank))+'</span><span class="nm">'+esc(x.name)+'<small>'+cn(x.cls)+(extra||"")+'</small></span>'+(B.showPct&&x.pct!=null?'<span class="badge">'+pc(x.pct)+'</span>':'')+'</div>';
-  app.innerHTML='<header class="hero"><div class="cup">🏆</div><h1>لوحة الشرف</h1><div class="sub">المتميزون في «نافس» · العلوم · الصف السادس</div>'+
+  app.innerHTML='<header class="hero"><div class="cup">🏆</div><h1>لوحة الشرف</h1><div class="sub">المتميزون في «نافس» · '+(/^math/.test(lesson)?"الرياضيات":"العلوم")+' · الصف السادس</div>'+
     '<select id="lsel" aria-label="اختر الدرس">'+LESSONS.map(l=>'<option value="'+l[0]+'"'+(l[0]===lesson?" selected":"")+'>'+l[1]+'</option>').join("")+'</select>'+(when?'<div class="when">آخر تحديث: '+when+'</div>':'')+'</header>'+
    '<div class="wrap">'+(demo?'<div class="demo">نسخة تجريبية بأسماء مولّدة للعرض فقط</div>':'')+
    '<nav class="tabs"><button data-s="s1" class="on">🥇 الأبطال</button><button data-s="s2">🏫 الفصول</button><button data-s="s3">🏠 المنزل</button></nav>'+

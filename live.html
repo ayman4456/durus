@@ -56,7 +56,7 @@ ol.top .m{font-size:26px;width:34px;text-align:center}ol.top .n{flex:1;font-weig
 const P=new URLSearchParams(location.search),lesson=P.get("l")||"cells6",demo=P.get("demo")==="1",app=document.getElementById("app");
 const AR="٠١٢٣٤٥٦٧٨٩",ar=v=>String(v).replace(/\d/g,d=>AR[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TITLES={resources6:"موارد الأرض والحفاظ عليها",ecosys6:"مقارنة الأنظمة البيئية",foodchain6:"السلاسل والشبكات الغذائية وهرم الطاقة",digestion6:"الهضم والإخراج والتنفس والدوران",microbes6:"المخلوقات الحية الدقيقة",plants6:"عمليات الحياة في النباتات",cells6:"الخلية النباتية والخلية الحيوانية",heredity6:"الوراثة والصفات"};
+const TITLES={math6l1:"الخطوات الأربع لحل المسألة",resources6:"موارد الأرض والحفاظ عليها",ecosys6:"مقارنة الأنظمة البيئية",foodchain6:"السلاسل والشبكات الغذائية وهرم الطاقة",digestion6:"الهضم والإخراج والتنفس والدوران",microbes6:"المخلوقات الحية الدقيقة",plants6:"عمليات الحياة في النباتات",cells6:"الخلية النباتية والخلية الحيوانية",heredity6:"الوراثة والصفات"};
 const medal=r=>r===1?"🥇":r===2?"🥈":r===3?"🥉":"⭐";
 let LIVE=null,ROS=[],RES=[],showNames=true;
 
@@ -71,7 +71,7 @@ function draw(){
   const cmp=classes.map(c=>{const a=att.filter(r=>r.cls===c),t=ROS.filter(x=>x.cls===c).length,av=a.length?Math.round(a.reduce((s,r)=>s+r.nafesClass.pct,0)/a.length):null,pa=t?Math.min(100,Math.round(a.length/t*100)):0;return {c:c,n:a.length,t:t,av:av,pa:pa,ix:av==null?0:Math.round(av*pa/100)}}).sort((a,b)=>b.ix-a.ix);
   const R=100,C=2*Math.PI*R;
   app.innerHTML=(demo?'<div class="demo">عرض تجريبي ببيانات مولّدة</div>':'')+
-   '<header><h1>تحدي «نافس» الصفي'+(cls?' · '+esc(cls):'')+'<small>'+esc(TITLES[lesson]||"")+' · العلوم · الصف السادس</small></h1>'+
+   '<header><h1>تحدي «نافس» الصفي'+(cls?' · '+esc(cls):'')+'<small>'+esc(TITLES[lesson]||"")+' · '+(/^math/.test(lesson)?'الرياضيات':'العلوم')+' · الصف السادس</small></h1>'+
    '<span class="pill'+(open?' on':'')+'">'+(open?'● التحدي مفتوح':cls?'انتهى التحدي':'لا يوجد اختبار')+'</span>'+
    '<div class="tools"><button class="btn" id="tgN">'+(showNames?'إخفاء الأسماء':'إظهار الأسماء')+'</button><button class="btn" id="fs">ملء الشاشة</button></div></header>'+
    '<div class="grid">'+

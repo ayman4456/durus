@@ -4,7 +4,11 @@
 const AR="٠١٢٣٤٥٦٧٨٩";
 const ar=v=>String(v==null?"":v).replace(/\d/g,d=>AR[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ORDER=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6"];
+const ORDER=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6","math6l1"];
+const SUBJ=id=>/^math/.test(String(id||""))?"الرياضيات":"العلوم";
+/* فلتر الدروس: درس محدد، أو كل دروس مادة (@sci / @math) */
+const inL=(id,L)=>!L||(L==="@sci"?SUBJ(id)==="العلوم":L==="@math"?SUBJ(id)==="الرياضيات":id===L);
+const LOPTS=ls=>{const S=[...new Set(ls.map(SUBJ))];return '<option value="">كل الدروس</option>'+(S.length>1?'<option value="@sci">كل دروس العلوم</option><option value="@math">كل دروس الرياضيات</option>':"")+ls.map(l=>'<option value="'+l+'">'+esc(TITLE(l))+'</option>').join("")};
 const ND=window.NAFES_DATA||{};
 const TITLE=id=>(ND[id]&&ND[id].title)||id;
 const pct=o=>o&&o.total?Math.round(o.got/o.total*100):null;
@@ -39,5 +43,5 @@ const SURVEY={
   sAxes:["التشويق","الفهم","مهارات «نافس»","الثقة والاستعداد","التشخيص","العلاج","الدافعية","الاستدامة"],
   teacher:["أسهمت المنصة في رفع مستوى الطلاب في مهارات «نافس».","زادت المنصة دافعية الطلاب ومشاركتهم في التعلم.","وفّرت التقارير والتشخيص معلومات واضحة عن مستوى الطالب.","المنصة سهلة الاستخدام للطالب والمعلم.","أؤيد تعميم المبادرة على مواد وصفوف أخرى."],
   sLabels:["غير موافق","محايد","موافق"],tLabels:["غير موافق بشدة","غير موافق","محايد","موافق","موافق بشدة"]};
-window.MJ={SURVEY,ar,esc,ORDER,TITLE,pct,mean,band,sortCls,hijri,load,ND};
+window.MJ={SURVEY,ar,esc,ORDER,TITLE,SUBJ,inL,LOPTS,pct,mean,band,sortCls,hijri,load,ND};
 })();

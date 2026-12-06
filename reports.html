@@ -101,7 +101,7 @@ let D=null;
 MJ.load(d=>{D=d;$("#login").hidden=true;$("#ctl").hidden=false;$("#demoNote").hidden=!d.demo;if(!SET.sch)$("#setBox").open=true;init()},auth=>{$("#login").hidden=false;
   $("#go").onclick=()=>auth.signInWithEmailAndPassword($("#em").value.trim(),$("#pw").value).catch(()=>$("#lm").textContent="البريد أو كلمة المرور غير صحيحة.")});
 function init(){const ls=ORDER.filter(l=>D.results.some(r=>r.lesson===l));
-  $("#rL").innerHTML='<option value="">كل الدروس</option>'+ls.map(l=>'<option value="'+l+'">'+esc(TITLE(l))+'</option>').join("");
+  $("#rL").innerHTML=MJ.LOPTS(ls);
   const cs=[...new Set(D.roster.map(r=>r.cls).concat(D.results.map(r=>r.cls)))].filter(Boolean).sort(sortCls);
   $("#rC").innerHTML='<option value="">كل الفصول</option>'+cs.map(c=>'<option>'+esc(c)+'</option>').join("");
   const fillS=()=>{const C=$("#rC").value,st=D.roster.filter(r=>!C||r.cls===C).sort((a,b)=>sortCls(a.cls,b.cls)||a.name.localeCompare(b.name,"ar"));$("#rS").innerHTML=st.map(r=>'<option value="'+esc(r.code)+'">'+esc(r.name)+' — '+esc(r.cls)+'</option>').join("")};
@@ -118,7 +118,7 @@ const tbl=(h,rows)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join("")+'</tr>'+ro
 const cls=p=>p==null?"":p>=80?"good":p>=60?"mid":"bad";
 const P=p=>p==null?"—":'<span class="'+cls(p)+'">'+ar(p)+'٪</span>';
 const today=()=>hijri(new Date());
-function scope(){const L=$("#rL").value,C=$("#rC").value;return {L,C,R:D.results.filter(r=>(!L||r.lesson===L)&&(!C||r.cls===C)),lt:L?TITLE(L):"جميع الدروس",ct:C||"جميع الفصول"}}
+function scope(){const L=$("#rL").value,C=$("#rC").value,R=D.results.filter(r=>MJ.inL(r.lesson,L)&&(!C||r.cls===C)),sj=[...new Set(R.map(r=>MJ.SUBJ(r.lesson)))];return {L,C,R,lt:L==="@sci"?"جميع دروس العلوم":L==="@math"?"جميع دروس الرياضيات":L?TITLE(L):"جميع الدروس",ct:C||"جميع الفصول",sj:sj.length?sj.join(" و"):"العلوم"}}
 function make(){if(!D)return;const t=$("#rType").value;$("#out").innerHTML=t==="impact"?impact():t==="std"?stdR():t==="class"?classR():studentR()}
 const chg=(n,a,b,s1,s2)=>{if(a==null||b==null)return n+': لا تتوفر بيانات كافية';const d=b-a;return d>0?'ارتفع '+n+' من '+ar(a)+'٪'+s1+' إلى '+ar(b)+'٪'+s2+' (+'+ar(d)+' نقطة)':d<0?'انخفض '+n+' من '+ar(a)+'٪'+s1+' إلى '+ar(b)+'٪'+s2+' ('+ar(-d)+' نقطة)':'استقر '+n+' عند '+ar(b)+'٪'};
 function survSec(){const SVY=MJ.SURVEY,C=$("#rC").value,sv=(D.survey||[]).filter(r=>!C||r.cls===C),ts=D.tsurvey||[];if(!sv.length&&!ts.length)return "";
@@ -126,15 +126,15 @@ function survSec(){const SVY=MJ.SURVEY,C=$("#rC").value,sv=(D.survey||[]).filter
   const tp=SVY.teacher.map((q,i)=>Math.round(ts.filter(r=>r.survey.a&&r.survey.a[i]>=4).length/(ts.length||1)*100));
   return (sv.length?'<div class="sec">استبانة أثر «مِجهر» — الطلاب ('+ar(sv.length)+')</div>'+tbl(["م","البند","المحور","نسبة الموافقة"],SVY.student.map((q,i)=>[ar(i+1),esc(q),SVY.sAxes[i],P(sp[i])])):"")+
     (ts.length?'<div class="sec">استبانة أثر «مِجهر» — المعلمون ('+ar(ts.length)+')</div>'+tbl(["م","البند","موافق أو موافق بشدة"],SVY.teacher.map((q,i)=>[ar(i+1),esc(q),P(tp[i])])):"")}
-function impact(){const {R,lt,ct,C}=scope();const ls=ORDER.filter(l=>R.some(r=>r.lesson===l));
+function impact(){const {R,lt,ct,C,sj}=scope();const ls=ORDER.filter(l=>R.some(r=>r.lesson===l));
   const rows=ls.map(l=>{const rr=R.filter(r=>r.lesson===l),a=mean(rr.map(r=>pct(r.pre))),b=mean(rr.map(r=>pct(r.post))),na=mean(rr.map(r=>r.nafes&&r.nafes.prePct)),nb=mean(rr.map(r=>r.nafes&&r.nafes.pct));return {l,n:new Set(rr.map(r=>r.code||r.name)).size,a,b,na,nb}});
   const A=mean(R.map(r=>pct(r.pre))),B=mean(R.map(r=>pct(r.post))),NA=mean(R.map(r=>r.nafes&&r.nafes.prePct)),NB=mean(R.map(r=>r.nafes&&r.nafes.pct));
   const ros=D.roster.filter(r=>!C||r.cls===C).length,who=new Set(R.map(r=>r.code||r.name)).size;
   const best=rows.filter(r=>r.a!=null&&r.b!=null).sort((x,y)=>(y.b-y.a)-(x.b-x.a))[0];
   const sum=rows.length?'شارك '+ar(who)+' طالبًا'+(ros?' من '+ar(ros)+' ('+ar(Math.round(who/ros*100))+'٪)':'')+' في '+ar(rows.length)+' دروس. '+chg('متوسط التقويم',A,B,' قبل الدرس',' بعده')+(NA!=null&&NB!=null?'، و'+chg('متوسط مهارات «نافس»',NA,NB,'',''):'')+'.'+(best&&best.b>best.a?' أعلى أثر في درس «'+esc(TITLE(best.l))+'» (+'+ar(best.b-best.a)+' نقطة).':''):'لا توجد نتائج بعد.';
-  return page("تقرير أثر الممارسة","أثر منصة «مِجهر» في تعلّم العلوم ومهارات «نافس»",[["الفصل",esc(ct)],["المادة","العلوم"],["الصف","السادس الابتدائي"],["الدروس",ar(rows.length)],["المشاركون",ar(who)],["تاريخ التقرير",today()]],sum,
+  return page("تقرير أثر الممارسة","أثر منصة «مِجهر» في تعلّم "+sj+" ومهارات «نافس»",[["الفصل",esc(ct)],["المادة",sj],["الصف","السادس الابتدائي"],["الدروس",ar(rows.length)],["المشاركون",ar(who)],["تاريخ التقرير",today()]],sum,
     '<div class="sec">نتائج الدروس قبل التطبيق وبعده</div>'+tbl(["م","الدرس","المشاركون","القبلي","الختامي","التحسّن","«نافس» قبل","«نافس» بعد"],rows.map((r,i)=>[ar(i+1),esc(TITLE(r.l)),ar(r.n),P(r.a),P(r.b),r.a!=null&&r.b!=null?(r.b>=r.a?'<b class="good">+'+ar(r.b-r.a)+'</b>':'<b class="bad">−'+ar(r.a-r.b)+'</b>'):"—",P(r.na),P(r.nb)]))+survSec())}
-function stdR(){const {R,lt,ct}=scope();const M={};
+function stdR(){const {R,lt,ct,sj}=scope();const M={};
   R.forEach(r=>{const Dl=MJ.ND[r.lesson];if(!Dl||!r.nafes||!r.nafes.std)return;r.nafes.std.forEach((p,k)=>{const S=Dl.STDS[k];if(!S||p==null)return;const key=S.code;(M[key]=M[key]||{t:S.t,v:[],ls:new Set()}).v.push(p);M[key].ls.add(Dl.title)})});
   const L=Object.keys(M).map(k=>({k,t:M[k].t,m:mean(M[k].v),n:M[k].v.length,ls:[...M[k].ls].join("، ")})).sort((a,b)=>a.m-b.m);
   const h=Math.ceil(L.length/2),low=L.slice(0,h),hi=L.slice(h).reverse();const all=mean(L.map(x=>x.m));
@@ -142,21 +142,21 @@ function stdR(){const {R,lt,ct}=scope();const M={};
   const sum=L.length?'حُلّل '+ar(L.length)+' معيارًا من معايير «نافس» عبر '+ar(R.filter(r=>r.nafes).length)+' نتيجة بمتوسط إتقان '+ar(all)+'٪. الأدنى: <span dir="ltr">'+esc(L[0].k)+'</span> ('+ar(L[0].m)+'٪) — ابدأ خطة العلاج به، والأعلى: <span dir="ltr">'+esc(L[L.length-1].k)+'</span> ('+ar(L[L.length-1].m)+'٪). مستويات «نافس»: المعرفة '+ar(lvl[0])+'٪، والتطبيق '+ar(lvl[1])+'٪، والاستدلال '+ar(lvl[2])+'٪.':'لا توجد نتائج «نافس» بعد.';
   const rows=a=>a.map((x,i)=>[ar(i+1),'<span dir="ltr">'+x.k+'</span><br><small>'+esc(x.t.slice(0,90))+(x.t.length>90?"…":"")+'</small>',esc(x.ls),'<b>'+P(x.m)+'</b>',ar(x.n),band(x.m)]);
   const H=["م","المعيار","الدروس","متوسط الإتقان","النتائج","المستوى"];
-  return page("تقرير «نافس»","تحليل معايير «نافس» — "+esc(lt),[["الفصل",esc(ct)],["المادة","العلوم"],["الصف","السادس الابتدائي"],["المعايير المحللة",ar(L.length)],["إجمالي النتائج",ar(R.filter(r=>r.nafes).length)],["تاريخ التقرير",today()]],sum,
+  return page("تقرير «نافس»","تحليل معايير «نافس» — "+esc(lt),[["الفصل",esc(ct)],["المادة",sj],["الصف","السادس الابتدائي"],["المعايير المحللة",ar(L.length)],["إجمالي النتائج",ar(R.filter(r=>r.nafes).length)],["تاريخ التقرير",today()]],sum,
     '<div class="sec">النصف الأدنى إتقانًا (أولوية العلاج)</div>'+tbl(H,rows(low))+(hi.length?'<div class="sec">النصف الأعلى إتقانًا (مفاهيم مستقرة)</div>'+tbl(H,rows(hi)):""))}
-function classR(){const {R,lt,ct}=scope();const S={};
+function classR(){const {R,lt,ct,sj}=scope();const S={};
   R.forEach(r=>{const k=r.code||r.name+r.cls;(S[k]=S[k]||{n:r.name,c:r.cls,p:[],f:[],ls:0});S[k].p.push(pct(r.post));S[k].f.push(r.nafes&&r.nafes.pct);S[k].ls++});
   const st=Object.values(S).map(x=>({n:x.n,c:x.c,m:mean(x.p),f:mean(x.f),ls:x.ls})).filter(x=>x.m!=null).sort((a,b)=>b.m-a.m);
   const av=mean(st.map(x=>x.m)),g=[st.filter(x=>x.m>=80).length,st.filter(x=>x.m>=60&&x.m<80).length,st.filter(x=>x.m<60).length];
   const sum=st.length?'متوسط الفصل '+ar(av)+'٪. التوزيع: '+ar(g[0])+' في مستوى الإتقان (٨٠٪ فأعلى)، و'+ar(g[1])+' قريب من الإتقان، و'+ar(g[2])+' دون ٦٠٪. '+(g[2]?'يُوصى بمتابعة فردية لأصحاب النتائج دون ٦٠٪ وتوجيههم إلى الخطة العلاجية في المنصة.':'الاستمرار على الوتيرة الحالية مع تحدّي المتقنين بأسئلة الاستدلال.'):'لا توجد نتائج بعد.';
-  return page("تقرير الفصل","تقرير طلاب "+esc(ct)+" — "+esc(lt),[["الفصل",esc(ct)],["المادة","العلوم"],["الصف","السادس الابتدائي"],["عدد الطلاب",ar(st.length)],["المتقنون",ar(g[0])],["تاريخ التقرير",today()]],sum,
+  return page("تقرير الفصل","تقرير طلاب "+esc(ct)+" — "+esc(lt),[["الفصل",esc(ct)],["المادة",sj],["الصف","السادس الابتدائي"],["عدد الطلاب",ar(st.length)],["المتقنون",ar(g[0])],["تاريخ التقرير",today()]],sum,
     '<div class="sec">أداء الطلاب</div>'+tbl(["م","الطالب","الفصل","الدروس","متوسط الختامي","متوسط «نافس»","المستوى"],st.map((x,i)=>[ar(i+1),esc(x.n),esc(x.c),ar(x.ls),'<b>'+P(x.m)+'</b>',P(x.f),band(x.m)])))}
 function studentR(){const code=$("#rS").value,st=D.roster.find(r=>r.code===code);if(!st)return '<div class="panel">اختر طالبًا.</div>';
   const R=D.results.filter(r=>(r.code===code)||(!r.code&&r.name===st.name&&r.cls===st.cls)).sort((a,b)=>ORDER.indexOf(a.lesson)-ORDER.indexOf(b.lesson));
   const m=mean(R.map(r=>pct(r.post))),f=mean(R.map(r=>r.nafes&&r.nafes.pct)),a=mean(R.map(r=>pct(r.pre)));
   const best=R.slice().sort((x,y)=>(pct(y.post)||0)-(pct(x.post)||0))[0],weak=R.slice().sort((x,y)=>(pct(x.post)||0)-(pct(y.post)||0))[0];
   const sum=R.length?'أنهى الطالب '+ar(R.length)+' دروس بمتوسط ختامي '+ar(m)+'٪'+(a!=null?' (قبلي '+ar(a)+'٪)':'')+(f!=null?'، ومتوسط «نافس» '+ar(f)+'٪':'')+'، وتقديره العام: '+band(m)+'.'+(best&&weak&&best!==weak?' أفضل أداء في «'+esc(TITLE(best.lesson))+'»، ويحتاج إلى دعم في «'+esc(TITLE(weak.lesson))+'».':''):'لم يُسجَّل للطالب أي درس بعد.';
-  return page("تقرير الطالب","تقرير الطالب: "+esc(st.name),[["الطالب",esc(st.name)],["الفصل",esc(st.cls)],["المادة","العلوم"],["الدروس المنجزة",ar(R.length)],["التقدير",band(m)||"—"],["تاريخ التقرير",today()]],sum,
+  return page("تقرير الطالب","تقرير الطالب: "+esc(st.name),[["الطالب",esc(st.name)],["الفصل",esc(st.cls)],["المادة",[...new Set(R.map(r=>MJ.SUBJ(r.lesson)))].join(" و")||"العلوم"],["الدروس المنجزة",ar(R.length)],["التقدير",band(m)||"—"],["تاريخ التقرير",today()]],sum,
     '<div class="sec">سجل النتائج</div>'+tbl(["الدرس","القبلي","الختامي","«نافس»","تحدي «نافس» الصفي","أفضل تدريب منزلي","مستوى الإتقان"],R.map(r=>[esc(TITLE(r.lesson)),P(pct(r.pre)),'<b>'+P(pct(r.post))+'</b>',P(r.nafes&&r.nafes.pct),r.nafesClass?ar(r.nafesClass.got)+' من '+ar(r.nafesClass.total):"—",r.nafesHome?P(r.nafesHome.best):"—",band(pct(r.post))||"—"])))}
 })();
 </script>
