@@ -57,9 +57,15 @@ th{background:var(--soft);font-weight:600}
 input[type=text]{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px}
 @media print{header.top .row,.noprint{display:none!important}body{background:#fff}.card,.kpi{break-inside:avoid}}
 </style>
+<style>
+.subjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:10px}
+.subjs button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;border-radius:16px;border:2px solid #d5ddcc;background:#fff;color:#1d3428;font:inherit;text-align:start;cursor:pointer}
+.subjs button i{font-style:normal;font-size:30px}.subjs button b{font-size:19px}.subjs button span{font-size:14px;color:#55685b}
+.subjs button:hover,.subjs button:focus-visible{border-color:#2f5f3c}.subjs button[disabled]{opacity:.55;cursor:default}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><h1>لوحة المعلم · الكتب التفاعلية</h1><div class="row"><span id="who" class="hint" style="color:#cfe0d2"></span><button class="btn noprint" id="logout" hidden>خروج</button></div></div></header>
+<header class="top"><div class="wrap"><h1 id="topH">لوحة المعلم · الكتب التفاعلية</h1><div class="row"><span id="who" class="hint" style="color:#cfe0d2"></span><button class="btn noprint" id="subjChg" hidden>تغيير المادة</button><button class="btn noprint" id="logout" hidden>خروج</button></div></div></header>
 <main class="wrap">
   <div id="demoNote" class="demo" hidden>وضع العرض التجريبي: البيانات المعروضة مولّدة للتجربة فقط، ولا تُستخدم شاهدًا.</div>
 
@@ -72,6 +78,12 @@ input[type=text]{border:1.5px solid var(--line);background:var(--card);border-ra
   <section class="card" id="cfgCard" hidden>
     <h2>اللوحة غير مربوطة بقاعدة البيانات</h2>
     <p>ضع إعدادات مشروع Firebase في ملف <b>firebase-config.js</b> بجانب هذا الملف. ولمعاينة شكل اللوحة افتحها بإضافة <b>?demo=1</b> إلى الرابط.</p>
+  </section>
+
+  <section class="card" id="subjCard" hidden>
+    <h2>اختر مادتك</h2>
+    <p class="hint">تظهر لك دروس مادتك ونتائجها وأدواتها فقط.</p>
+    <div class="subjs" id="subjs"></div>
   </section>
 
   <div id="dash" hidden>
@@ -165,7 +177,18 @@ const demo=new URLSearchParams(location.search).get("demo")==="1";
 let ROSTER=[],LIVE=null,rosUnsub=null,liveUnsub=null;
 let db=null,auth=null,rows=[],unsub=null,lesson=Object.keys(LESSONS)[0];
 
-$("#lessonSel").innerHTML=Object.keys(LESSONS).map(k=>'<option value="'+k+'">'+LESSONS[k].title+'</option>').join("");
+/* ---- المادة: لكل معلم لوحته ---- */
+const SUBJS=[{id:"sci",t:"معلم العلوم",n:"العلوم",ic:"🔬"},{id:"math",t:"معلم الرياضيات",n:"الرياضيات",ic:"📐"},{id:"lang",t:"معلم لغتي",n:"لغتي",ic:"📖"}];
+const subjOf=k=>/^math/.test(k)?"math":/^(lang|read)/.test(k)?"lang":"sci";
+const KEYS=sj=>Object.keys(LESSONS).filter(k=>subjOf(k)===sj);
+const okS=x=>SUBJS.some(y=>y.id===x&&KEYS(x).length);
+let SUBJ=new URLSearchParams(location.search).get("s");
+if(!okS(SUBJ)){try{SUBJ=JSON.parse(localStorage.getItem("durus:subj")||"null")}catch(e){SUBJ=null}}
+if(!okS(SUBJ))SUBJ=null;
+$("#subjs").innerHTML=SUBJS.map(x=>{const n=KEYS(x.id).length;return '<button data-subj="'+x.id+'"'+(n?"":" disabled")+'><i>'+x.ic+'</i><b>'+x.t+'</b><span>'+(n?ar(n)+" "+(n===1?"درس":n===2?"درسان":"دروس"):"قريبًا")+'</span></button>'}).join("");
+function fillLessons(){const ks=SUBJ?KEYS(SUBJ):Object.keys(LESSONS);$("#lessonSel").innerHTML=ks.map(k=>'<option value="'+k+'">'+LESSONS[k].title+'</option>').join("");if(ks.indexOf(lesson)<0)lesson=ks[0];$("#lessonSel").value=lesson;
+  const S=SUBJS.find(x=>x.id===SUBJ);$("#topH").textContent="لوحة المعلم · "+(S?S.n:"الكتب التفاعلية")}
+fillLessons();
 const pct=s=>s&&s.total?Math.round(s.got/s.total*100):null;
 const avg=a=>{const v=a.filter(x=>x!=null);return v.length?Math.round(v.reduce((p,c)=>p+c,0)/v.length):null};
 const col=p=>p>=80?"var(--ok)":p>=60?"var(--mid)":"var(--bad)";
@@ -366,12 +389,15 @@ $("#hnPub").addEventListener("click",()=>{if(!HB)return;
   db.collection("durus_honor").doc(lesson).set(Object.assign({},HB,{at:firebase.firestore.FieldValue.serverTimestamp(),by:auth.currentUser.email}))
    .then(()=>{$("#hnMsg").textContent="✓ نُشرت اللوحة، وتتحدّث عند كل نشر جديد.";$("#hnLink").innerHTML='رابط اللوحة للطلاب: <a href="'+honorURL()+'" target="_blank">'+honorURL()+'</a>'})
    .catch(()=>$("#hnMsg").textContent="تعذّر النشر: تحقّق من قواعد Firestore.")});
-if(demo){startDemo();return}
+$("#subjs").addEventListener("click",e=>{const b=e.target.closest("[data-subj]");if(!b||b.disabled)return;SUBJ=b.dataset.subj;try{localStorage.setItem("durus:subj",JSON.stringify(SUBJ))}catch(err){}
+  fillLessons();LIVE=null;liveWatch();$("#clsSel").value="";$("#subjCard").hidden=true;$("#dash").hidden=false;$("#subjChg").hidden=false;render();sessRender();history.replaceState(null,"","?s="+SUBJ+(demo?"&demo=1":"")+location.hash)});
+$("#subjChg").addEventListener("click",()=>{$("#dash").hidden=true;$("#subjCard").hidden=false;$("#subjChg").hidden=true});
+if(demo){startDemo();if(!SUBJ){$("#dash").hidden=true;$("#subjCard").hidden=false}else $("#subjChg").hidden=false;return}
 if(!(window.DURUS_FB&&window.DURUS_FB.apiKey&&window.firebase)){$("#cfgCard").hidden=false;return}
 firebase.initializeApp(window.DURUS_FB);auth=firebase.auth();db=firebase.firestore();tSurvey();
 auth.onAuthStateChanged(u=>{try{if(u)localStorage.setItem("durus:teach",JSON.stringify({at:Date.now(),email:u.email}));else localStorage.removeItem("durus:teach")}catch(e){}if(unsub){unsub();unsub=null}
-  if(!u){$("#loginCard").hidden=false;$("#dash").hidden=true;$("#logout").hidden=true;$("#who").textContent="";return}
-  $("#loginCard").hidden=true;$("#dash").hidden=false;$("#logout").hidden=false;$("#who").textContent=u.email;
+  if(!u){$("#loginCard").hidden=false;$("#dash").hidden=true;$("#subjCard").hidden=true;$("#subjChg").hidden=true;$("#logout").hidden=true;$("#who").textContent="";return}
+  $("#loginCard").hidden=true;$("#dash").hidden=!SUBJ;$("#subjCard").hidden=!!SUBJ;$("#subjChg").hidden=!SUBJ;$("#logout").hidden=false;$("#who").textContent=u.email;
   if(cqUnsub)cqUnsub();cqUnsub=db.collection("durus_classquiz").onSnapshot(sn=>{CQ=sn.docs.map(d=>d.data());cqRender()},()=>{});
   if(rosUnsub)rosUnsub();rosUnsub=db.collection("durus_roster").onSnapshot(sn=>{ROSTER=sn.docs.map(d=>Object.assign({code:d.id},d.data()));rosRender()},()=>{});liveWatch();
   unsub=db.collection("durus_results").onSnapshot(snap=>{rows=snap.docs.map(d=>d.data());render()},err=>{$("#kpis").innerHTML='<div class="kpi"><b>!</b><span>تعذّر قراءة البيانات: تحقق من قواعد Firestore.</span></div>'})});

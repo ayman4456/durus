@@ -101,7 +101,7 @@ let D=null;
 MJ.load(d=>{D=d;$("#login").hidden=true;$("#ctl").hidden=false;$("#demoNote").hidden=!d.demo;if(!SET.sch)$("#setBox").open=true;init()},auth=>{$("#login").hidden=false;
   $("#go").onclick=()=>auth.signInWithEmailAndPassword($("#em").value.trim(),$("#pw").value).catch(()=>$("#lm").textContent="البريد أو كلمة المرور غير صحيحة.")});
 function init(){const ls=ORDER.filter(l=>D.results.some(r=>r.lesson===l));
-  $("#rL").innerHTML=MJ.LOPTS(ls);
+  $("#rL").innerHTML=MJ.LOPTS(ls);{let sj=null;try{sj=JSON.parse(localStorage.getItem("durus:subj")||"null")}catch(e){}const el=$("#rL");if(sj&&[...el.options].some(o=>o.value==="@"+sj))el.value="@"+sj}
   const cs=[...new Set(D.roster.map(r=>r.cls).concat(D.results.map(r=>r.cls)))].filter(Boolean).sort(sortCls);
   $("#rC").innerHTML='<option value="">كل الفصول</option>'+cs.map(c=>'<option>'+esc(c)+'</option>').join("");
   const fillS=()=>{const C=$("#rC").value,st=D.roster.filter(r=>!C||r.cls===C).sort((a,b)=>sortCls(a.cls,b.cls)||a.name.localeCompare(b.name,"ar"));$("#rS").innerHTML=st.map(r=>'<option value="'+esc(r.code)+'">'+esc(r.name)+' — '+esc(r.cls)+'</option>').join("")};

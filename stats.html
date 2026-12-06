@@ -93,7 +93,7 @@ let D=null;
 MJ.load(d=>{D=d;$("#login").hidden=true;$("#app").hidden=false;$("#demoNote").hidden=!d.demo;init()},auth=>{$("#login").hidden=false;$("#app").hidden=true;
   $("#go").onclick=()=>auth.signInWithEmailAndPassword($("#em").value.trim(),$("#pw").value).catch(()=>$("#lm").textContent="البريد أو كلمة المرور غير صحيحة.")});
 function init(){const ls=ORDER.filter(l=>D.results.some(r=>r.lesson===l));
-  $("#fL").innerHTML=MJ.LOPTS(ls);
+  $("#fL").innerHTML=MJ.LOPTS(ls);{let sj=null;try{sj=JSON.parse(localStorage.getItem("durus:subj")||"null")}catch(e){}const el=$("#fL");if(sj&&[...el.options].some(o=>o.value==="@"+sj))el.value="@"+sj}
   const cs=[...new Set(D.roster.map(r=>r.cls).concat(D.results.map(r=>r.cls)))].filter(Boolean).sort(sortCls);
   $("#fC").innerHTML='<option value="">كل الفصول</option>'+cs.map(c=>'<option>'+esc(c)+'</option>').join("");
   $("#fL").onchange=$("#fC").onchange=render;render()}
