@@ -114,6 +114,21 @@ h2{font-size:21px;font-weight:700;margin:0 0 4px;line-height:1.5}
 .live.s-wait{border-inline-start-color:var(--warn)}
 .live.s-home{border-inline-start-color:var(--gold)}
 .clock{font-weight:700;color:var(--ok)}
+/* بطاقات الدرس والتحدي: بنفس روح بطاقة «مسار نافس» */
+#sLive .live{border:0;border-radius:18px;color:#fff;background:linear-gradient(135deg,#1f3a5f,#2f8f73);box-shadow:0 6px 18px rgba(20,40,30,.14);padding:16px 18px}
+#sLive .live .ic{background:rgba(255,255,255,.18);font-size:26px}
+#sLive .live h3{color:#fff}#sLive .live h3 small{display:block;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+#sLive .live p{color:rgba(255,255,255,.93)}#sLive .live p b{color:#fff}
+#sLive .live .clock{color:#ffe08a}
+#sLive .live .go{background:#e0b44a;color:#2a1f00;border:0;border-radius:12px;font-weight:800;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+#sLive .live .go:hover{background:#f0c75c}
+.xcard{display:flex;align-items:center;gap:12px;border-radius:18px;padding:14px 16px;margin:12px 0;background:linear-gradient(135deg,#1f3a5f,#2f8f73);color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(20,40,30,.14);position:relative;overflow:hidden}
+.xcard::after{content:"🍃 💧";position:absolute;inset-inline-end:110px;bottom:-6px;font-size:40px;opacity:.16;pointer-events:none}
+.xcard .ic{font-size:30px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.18);flex:none}
+.xcard b{display:block;font-size:18px}.xcard small{display:block;font-size:14px;opacity:.95;line-height:1.6}
+.xcard .new{display:inline-block;background:#fff;color:#1f3a5f;border-radius:99px;font-size:12px;font-weight:800;padding:0 8px;margin-inline-start:6px;vertical-align:middle}
+.xcard .go{margin-inline-start:auto;background:#e0b44a;color:#2a1f00;border-radius:12px;padding:8px 14px;font-weight:800;white-space:nowrap;flex:none}
+@media (max-width:620px){.xcard{flex-wrap:wrap}.xcard .go{margin-inline-start:0;width:100%;text-align:center}.xcard::after{inset-inline-end:14px;bottom:auto;top:4px;font-size:34px}}
 @media (max-width:620px){.live{grid-template-columns:auto 1fr;grid-template-areas:"ic t" "p p" "go go"}}
 
 /* الكتب */
@@ -230,10 +245,10 @@ footer b{color:var(--ink);font-weight:600}
     <div id="sHome">
       <div class="hello" id="sHello" hidden><h2 id="sName"></h2><span class="who" id="sCls"></span><button class="link" id="sSwitch">لست أنا؟ بدّل الطالب</button></div>
       <div id="sLive" class="lives" hidden></div>
-      <a class="card tool" href="explore.html" style="margin-top:12px;text-decoration:none">
-        <span class="ti"><i>🔭</i>استكشف</span>
-        <p>مهمّات وتجارب قصيرة خارج الدرس. «مهمّة داخل ورقة شجر» و«رحلة قطرة ماء».</p>
-        <span class="st">جديد</span>
+      <a class="xcard" href="explore.html">
+        <span class="ic">🔭</span>
+        <span><b>استكشف <span class="new">جديد</span></b><small>مهمّات قصيرة خارج الدرس: «مهمّة داخل ورقة شجر» و«رحلة قطرة ماء».</small></span>
+        <span class="go">ابدأ الاستكشاف ←</span>
       </a>
 
       <div id="sPaths"></div><div id="sSurvey"></div>
@@ -479,7 +494,7 @@ function card(CUR){const LIVE=LIVES[CUR.id]||null,MY=MYS[CUR.id]||null;
   else if(LIVE&&((LIVE.homeOpen||[]).indexOf(STU.cls)>=0||(inWin&&now>=u))){s="home";ic="🏠";t="تدرّب في المنزل";p="انتهى تحدي «نافس» الصفي. تدرّب الآن بمحاولات مفتوحة، وكل محاولة تُحسب في «أبطال التدريب المنزلي»."}
   else{s="wait";ic="🔒";t="تحدي «نافس» لم يبدأ بعد";p="يفتحه معلمك قريبًا. حتى ذلك الحين اقرأ الدرس وحلّ أنشطته.";btn="افتح الكتاب"}
   const sj=/^math/.test(CUR.id)?"الرياضيات":"العلوم";
-  return '<div class="card live s-'+s+'"><span class="ic">'+ic+'</span><h3>'+t+'<small style="display:block;font-size:13px;color:var(--green);font-weight:600">'+sj+' · '+CUR.t+'</small></h3><a class="btn solid go" href="'+CUR.file+(s==="wait"||s==="lock"?"":"#nafes")+'">'+btn+'</a><p>'+p+'</p></div>'}
+  return '<div class="card live s-'+s+'"><span class="ic">'+ic+'</span><h3>'+t+'<small>'+sj+' · '+CUR.t+'</small></h3><a class="btn solid go" href="'+CUR.file+(s==="wait"||s==="lock"?"":"#nafes")+'">'+btn+'</a><p>'+p+'</p></div>'}
 function honorRender(){const e=$("#hTxt");if(!HON){e.textContent="المتميزون في تدريب «نافس» والمنافسة بين الفصول";return}
   let t="";if(STU){const c=(HON.cmp||[]).find(x=>x.cls===STU.cls);if(c)t="فصلك "+esc(STU.cls)+" في المركز "+ar(c.rank)+" بين الفصول. ";
     const me=(HON.grade||[]).concat(HON.home||[]).some(x=>x.name===STU.name&&x.cls===STU.cls);if(me)t+="🎉 اسمك في لوحة الشرف!"}
