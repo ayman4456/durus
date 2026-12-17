@@ -107,7 +107,7 @@ function render(){const L=$("#fL").value,C=$("#fC").value;
   const chal=R.filter(r=>r.nafesClass).length;
   const K=[["الطلاب في الكشف",ar(ros.length),""],["المشاركون",ar(who.size),"g"],["نسبة المشاركة",ros.length?ar(Math.round(who.size/ros.length*100))+"٪":"—","g"],
     ["متوسط القبلي",preA==null?"—":ar(preA)+"٪","y"],["متوسط الختامي",postA==null?"—":ar(postA)+"٪","g"],["التغيّر بعد الدرس",preA!=null&&postA!=null?(postA>=preA?"+"+ar(postA-preA):"−"+ar(preA-postA))+" نقطة":"—",preA!=null&&postA!=null&&postA<preA?"r":"g"],
-    ["متوسط «نافس»",nfA==null?"—":ar(nfA)+"٪",""],["تسليمات تحدي «نافس» الصفي",ar(chal),""],["طلاب أنجزوا علاجًا",ar(healed),"y"]];
+    ["متوسط «نافس»",nfA==null?"—":ar(nfA)+"٪",""],["تسليمات تحدي «نافس» الصفي",ar(chal),""],["طلاب أنجزوا علاجًا",ar(healed),"y"],["أنجزوا مهمّة «استكشف»",ar(new Set((D.explore||[]).filter(r=>(!C||r.cls===C)&&r.scores&&r.scores.mission&&r.scores.mission.done).map(r=>r.code||r.name+r.cls)).size),"g"]];
   $("#kpis").innerHTML=K.map(k=>'<div class="kpi '+k[2]+'"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>').join("");
   /* قبلي وبعدي */
   const ls=ORDER.filter(l=>R.some(r=>r.lesson===l));const W=640,H=260,bw=Math.min(36,(W-60)/Math.max(1,ls.length)/2.6);

@@ -36,7 +36,7 @@ function load(cb,onNeedLogin){
   const auth=firebase.auth(),db=firebase.firestore();
   auth.onAuthStateChanged(u=>{if(!u){onNeedLogin(auth);return}
     Promise.all(["durus_roster","durus_results","durus_classquiz","durus_teacher"].map(c=>db.collection(c).get().then(s=>s.docs.map(d=>Object.assign({_id:d.id},d.data()))).catch(()=>[])))
-      .then(([ro,re,cq,tt])=>{const sv=re.filter(r=>r.lesson==="survey_mijhar"&&r.survey);re=re.filter(r=>!String(r.lesson||"").startsWith("path_")&&r.lesson!=="survey_mijhar");const ts=(tt||[]).filter(d=>String(d._id).startsWith("survey__")&&d.survey);ro.forEach(r=>{if(!r.code)r.code=r._id});cb({roster:ro,results:re,classquiz:cq,survey:sv,tsurvey:ts,demo:false,user:u})})})}
+      .then(([ro,re,cq,tt])=>{const sv=re.filter(r=>r.lesson==="survey_mijhar"&&r.survey);const ex=re.filter(r=>String(r.lesson||"").startsWith("explore_"));re=re.filter(r=>!String(r.lesson||"").startsWith("path_")&&!String(r.lesson||"").startsWith("explore_")&&r.lesson!=="survey_mijhar");const ts=(tt||[]).filter(d=>String(d._id).startsWith("survey__")&&d.survey);ro.forEach(r=>{if(!r.code)r.code=r._id});cb({roster:ro,results:re,classquiz:cq,survey:sv,tsurvey:ts,explore:ex,demo:false,user:u})})})}
 
 const SURVEY={
   student:["الدروس في منصة «مِجهر» ممتعة وتشدّني للتعلم.","الأنشطة والواقع المعزز ساعدتني على فهم الدرس.","أصبحت أفهم أسئلة «نافس» وطريقة حلها أكثر من قبل.","أشعر بثقة أكبر استعدادًا لاختبار «نافس».","عرفت من نتيجتي ما أتقنه وما أحتاج إلى مراجعته.","ساعدتني الخطة العلاجية على تحسين مستواي.","التحدي ولوحة الشرف شجّعاني على الاجتهاد.","أرغب في دروس مثلها في الرياضيات والقراءة."],

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهمّة داخل ورقة شجر · استكشف · مِجهر</title>
+<meta name="theme-color" content="#123524">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f2b1e; --bg2:#173d2a; --ink:#F3F6F0; --soft:#C9DCCF; --gold:#E2B54C; --leaf:#4FB26A;
+  --ok:#7CD992; --bad:#FFB4A8; --card:#1C4430; --line:#2E5A41; --paper:#F7F9F4; --pink:#E06AA8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));color:var(--ink);font-family:"Tajawal",Tahoma,sans-serif}
+body{padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;margin:0;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding:12px 0}
+.top a{color:var(--soft);text-decoration:none;font-size:15px;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.top .t{flex:1;font-family:"Noto Kufi Arabic";font-weight:700;font-size:16px;color:var(--gold)}
+.steps{display:flex;gap:6px;margin:4px 0 12px}
+.steps i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.steps i.on{background:var(--gold)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;overflow:hidden}
+.q{font-family:"Noto Kufi Arabic";font-weight:700;font-size:clamp(19px,4.8vw,24px);margin:2px 0 8px;line-height:1.6}
+.cap{font-size:18px;line-height:1.85;color:var(--soft);margin:8px 0 0;min-height:3.2em}
+.cap b{color:var(--ink)}
+.src{font-size:13px;color:#9DBBA8;margin-top:6px}
+.view{position:relative;width:100%;aspect-ratio:1/1;max-height:62vh;margin:8px auto 0;border-radius:18px;overflow:hidden;background:#0b2016}
+.view svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.1s cubic-bezier(.6,0,.2,1),opacity .7s ease,filter .6s}
+.view svg.hide{opacity:0;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{font:700 17px "Noto Kufi Arabic",Tahoma,sans-serif;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;background:var(--gold);color:#1d2a12;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.part:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fb{margin-top:10px;padding:12px 14px;border-radius:14px;font-size:18px;line-height:1.8;background:#12301f;border:1px solid var(--line)}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+.fb h3{font-size:18px;margin-bottom:2px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.part{cursor:pointer}
+.part:hover .hl,.part.sel .hl{stroke:#FFE38A;stroke-width:5}
+.tried{opacity:.55}
+.eq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:12px;font-family:"Noto Kufi Arabic";font-size:16px}
+.eq span{background:#12301f;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.eq .arw{background:none;border:0;color:var(--gold)}
+textarea{width:100%;min-height:120px;border-radius:14px;border:1.5px solid var(--line);background:#0f2a1c;color:var(--ink);font:18px/1.8 "Tajawal",Tahoma,sans-serif;padding:12px;margin-top:8px}
+.model{margin-top:10px;padding:12px 14px;border-radius:14px;background:#22492f;font-size:18px;line-height:1.85}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1d2a12;font-family:"Noto Kufi Arabic";font-weight:800;border-radius:999px;padding:8px 18px;font-size:18px}
+.note{font-size:14px;color:#9DBBA8;margin-top:10px}
+.lbl{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-weight:700}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.view svg{transition:none}}
+</style>
+<script>window.__T=(function(){try{var t=JSON.parse(localStorage.getItem("durus:teach")||"null");return !!(t&&t.at&&Date.now()-t.at<43200000)}catch(e){return false}})();</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="explore.html">‹ استكشف</a><span class="t">مهمّة داخل ورقة شجر</span><a href="index.html">🏠</a></div>
+  <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- ١. السؤال -->
+  <section class="stage" id="s0">
+    <p class="q">هذه ورقة شجر خضراء… <b style="color:var(--gold)">أين تصنع هذه الورقة غذاءها؟</b></p>
+    <div class="view" id="v0"></div>
+    <p class="cap">ستقترب الآن من الورقة خطوة خطوة حتى تدخل إحدى خلاياها، ثم تبحث بنفسك عن المكان الذي يُصنع فيه الغذاء.</p>
+    <div class="row"><button class="btn" id="go0">المس الورقة لتقترب</button></div>
+  </section>
+
+  <!-- ٢. الاقتراب -->
+  <section class="stage" id="s1" hidden>
+    <p class="q" id="q1">الورقة عضو في النبات</p>
+    <div class="view" id="v1"></div>
+    <p class="cap" id="c1"></p>
+    <p class="src" id="r1"></p>
+    <div class="row"><button class="btn" id="go1">اقترب أكثر</button></div>
+  </section>
+
+  <!-- ٣. داخل الخلية -->
+  <section class="stage" id="s2" hidden>
+    <p class="q">أنت الآن داخل خلية من خلايا الورقة. <b style="color:var(--gold)">في أي جزء يُصنع الغذاء؟</b></p>
+    <div class="view" id="v2"></div>
+    <p class="cap">المس الجزء الذي تعتقد أنه يصنع الغذاء. كل اختيار يعلّمك شيئًا.</p>
+    <div id="fb2"></div>
+    <div id="eq" hidden>
+      <div class="eq"><span>ثاني أكسيد الكربون</span><span class="arw">+</span><span>ماء</span><span class="arw">— ضوء ←</span><span>سكر الجلوكوز</span><span class="arw">+</span><span>الأكسجين</span></div>
+      <p class="src">الكتاب: ص٣٨ (البناء الضوئي)</p>
+    </div>
+    <div class="row"><button class="btn" id="go2" hidden>إلى المجهر</button></div>
+  </section>
+
+  <!-- ٤. تحت المجهر -->
+  <section class="stage" id="s3" hidden>
+    <p class="q" id="q3">ورقة الإلوديا تحت المجهر</p>
+    <div class="view" id="v3"></div>
+    <p class="cap" id="c3"></p>
+    <div id="fb3"></div>
+    <p class="src">من نشاط «أستكشف» في الكتاب: فحص ورقة الإلوديا بالمجهر · ص٣٣ (رسم توضيحي)</p>
+    <div class="row"><button class="btn ghost" id="hint3" hidden>تلميح</button><button class="btn" id="go3" hidden>التالي</button></div>
+  </section>
+
+  <!-- ٥. العودة والشرح -->
+  <section class="stage" id="s4" hidden>
+    <p class="q">عدت إلى الورقة نفسها… <b style="color:var(--gold)">اشرح بكلماتك</b></p>
+    <div class="view" id="v4" style="aspect-ratio:16/10"></div>
+    <label class="cap" for="txt" style="display:block;color:var(--ink)">أين تصنع الورقة غذاءها؟ وما الذي شاهدته في رحلتك وساعدك على الفهم؟</label>
+    <textarea id="txt" maxlength="500" placeholder="تصنع الورقة غذاءها في…"></textarea>
+    <div class="row"><button class="btn" id="send">أنهِ المهمّة</button><button class="btn ghost" id="showModel">الإجابة النموذجية</button></div>
+    <div class="model" id="model" hidden>تصنع الورقة غذاءها في <b>البلاستيدات الخضراء</b> داخل خلاياها؛ فهي تحتوي على الكلوروفيل الذي يلتقط طاقة الضوء، فتتحول المواد المتفاعلة (ثاني أكسيد الكربون والماء) إلى سكر الجلوكوز والأكسجين في عملية البناء الضوئي. <span class="src">(ص٣٨)</span></div>
+    <div id="done" hidden style="margin-top:14px">
+      <span class="badge">🏅 أنجزت المهمّة</span>
+      <p class="note" id="saveNote"></p>
+      <div class="row"><a class="btn" href="explore.html" style="text-decoration:none">مهمّات أخرى</a><button class="btn ghost" id="again">أعد المهمّة</button></div>
+    </div>
+  </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='xmlns="http://www.w3.org/2000/svg"';
+const T=(x,y,t,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||22)+'" fill="'+(o.c||"#F3F6F0")+'" text-anchor="'+(o.a||"middle")+'" class="lbl" '+(o.extra||"")+'>'+t+'</text>'};
+const R=n=>{let s=n;return()=>{s=(s*16807)%2147483647;return s/2147483647}};
+
+/* ---------- السجل ---------- */
+const LOG={start:Date.now(),picks:[],micro:{color:0,gray:0,hints:0},text:""};
+let stage=0;
+function show(n){for(let i=0;i<5;i++)$("#s"+i).hidden=i!==n;$$("#steps i").forEach((e,i)=>e.classList.toggle("on",i<=n));stage=n;window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ---------- ١. الورقة ---------- */
+function leafSVG(id,extra){
+  let veins="";for(let i=1;i<=6;i++){const y=470-i*58;veins+='<path d="M300 '+y+' Q'+(300-90+i*4)+' '+(y-40)+' '+(170+i*8)+' '+(y-70)+'" stroke="#2F7D3F" stroke-width="4" fill="none"/><path d="M300 '+y+' Q'+(300+90-i*4)+' '+(y-40)+' '+(430-i*8)+' '+(y-70)+'" stroke="#2F7D3F" stroke-width="4" fill="none"/>'}
+  return '<svg '+NS+' viewBox="0 0 600 600" id="'+id+'" role="img" aria-label="ورقة شجر خضراء"><defs><linearGradient id="lg'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7BCB63"/><stop offset="1" stop-color="#2E8B3E"/></linearGradient></defs>'+
+   '<rect width="600" height="600" fill="#0b2016"/>'+
+   '<path d="M300 70 C 470 150 520 330 300 540 C 80 330 130 150 300 70 Z" fill="url(#lg'+id+')" stroke="#1E5E2B" stroke-width="5"/>'+
+   '<path d="M300 85 L300 560" stroke="#2F7D3F" stroke-width="7"/>'+veins+
+   '<path d="M300 540 L300 590" stroke="#5B7A2E" stroke-width="10" stroke-linecap="round"/>'+(extra||"")+'</svg>'}
+$("#v0").innerHTML=leafSVG("leaf0",'<circle id="ping" cx="340" cy="300" r="26" fill="none" stroke="#E2B54C" stroke-width="5"><animate attributeName="r" values="18;40;18" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>');
+
+/* ---------- ٢. طبقات الورقة (ص٨٢) ثم الخلية ---------- */
+function sectionSVG(){
+  let s='<svg '+NS+' viewBox="0 0 600 600" id="sec" role="img" aria-label="مقطع في الورقة يبيّن طبقاتها"><rect width="600" height="600" fill="#0b2016"/>';
+  // البشرة العليا
+  s+='<rect x="30" y="120" width="540" height="12" rx="6" fill="#DDE9C9" opacity=".9"/>';
+  for(let i=0;i<12;i++)s+='<rect x="'+(32+i*45)+'" y="134" width="41" height="36" rx="8" fill="#CFE6B5" stroke="#6E9C52" stroke-width="2"/>';
+  // الخلايا العمادية بالبلاستيدات
+  const r=R(7);
+  for(let i=0;i<12;i++){const x=34+i*45;s+='<g class="pal'+(i===6?' tgt':'')+'"><rect x="'+x+'" y="176" width="38" height="140" rx="14" fill="#A8D58A" stroke="#4E8A3A" stroke-width="2"/>';
+    for(let k=0;k<9;k++)s+='<ellipse cx="'+(x+8+(k%2)*22)+'" cy="'+(192+k*14)+'" rx="7" ry="5" fill="#2E8B3E"/>';s+='</g>'}
+  // الخلايا الإسفنجية
+  for(let i=0;i<16;i++){const x=40+(i%8)*68+(i>7?30:0),y=338+(i>7?62:0);s+='<circle cx="'+x+'" cy="'+y+'" r="24" fill="#B9DD9C" stroke="#4E8A3A" stroke-width="2"/>';for(let k=0;k<4;k++)s+='<ellipse cx="'+(x-10+r()*20)+'" cy="'+(y-10+r()*20)+'" rx="5" ry="4" fill="#2E8B3E"/>'}
+  // العرق
+  s+='<circle cx="300" cy="372" r="34" fill="#E7D7A2" stroke="#8A6B2E" stroke-width="3"/><circle cx="300" cy="372" r="16" fill="#C9A85A"/>';
+  // البشرة السفلى والثغر
+  for(let i=0;i<12;i++)if(i!==8)s+='<rect x="'+(32+i*45)+'" y="436" width="41" height="32" rx="8" fill="#CFE6B5" stroke="#6E9C52" stroke-width="2"/>';
+  s+='<ellipse cx="402" cy="452" rx="10" ry="18" fill="#7FBF5E" stroke="#3E7A2E" stroke-width="2"/><ellipse cx="424" cy="452" rx="10" ry="18" fill="#7FBF5E" stroke="#3E7A2E" stroke-width="2"/>';
+  // الأسماء (ص٨٢)
+  s+=T(300,96,"البشرة العليا",{s:24})+T(300,520,"البشرة السفلى",{s:24})+T(470,560,"الثغر والخليتان الحارستان",{s:20,c:"#C9DCCF"})+T(130,560,"العرق",{s:20,c:"#C9DCCF"})+'<path d="M130 540 L280 400" stroke="#C9DCCF" stroke-width="2"/>'+'<path d="M450 540 L414 472" stroke="#C9DCCF" stroke-width="2"/>';
+  s+='<rect x="306" y="172" width="44" height="148" rx="16" fill="none" stroke="#E2B54C" stroke-width="4" stroke-dasharray="8 6"/>';
+  return s+'</svg>'}
+function cellSVG(id,interactive){
+  const r=R(19);let s='<svg '+NS+' viewBox="0 0 600 600" id="'+id+'" role="img" aria-label="خلية نباتية من داخل الورقة"><rect width="600" height="600" fill="#0b2016"/>';
+  const P=(k,inner,label)=>interactive?'<g class="part" data-k="'+k+'" tabindex="0" role="button" aria-label="'+label+'">'+inner+'</g>':inner;
+  // الجدار الخلوي والغشاء البلازمي
+  s+=P("wall",'<rect class="hl" x="40" y="40" width="520" height="520" rx="46" fill="#9FCB7E" stroke="#2F6B2A" stroke-width="16"/>',"الجدار الخلوي");
+  s+=P("mem",'<rect class="hl" x="62" y="62" width="476" height="476" rx="36" fill="none" stroke="#E3C94A" stroke-width="7"/>',"الغشاء البلازمي");
+  s+=P("cyt",'<rect x="70" y="70" width="460" height="460" rx="32" fill="#D9EFC2"/>',"السيتوبلازم");
+  // الفجوة الكبيرة
+  s+=P("vac",'<path class="hl" d="M250 150 C 420 120 480 200 470 330 C 460 450 360 480 270 455 C 190 430 170 330 190 250 C 200 190 220 160 250 150 Z" fill="#9ED6F2" stroke="#3E8DBA" stroke-width="4" opacity=".95"/>',"الفجوة");
+  // النواة
+  s+=P("nuc",'<circle class="hl" cx="150" cy="170" r="58" fill="#9C7DE0" stroke="#5A3FA0" stroke-width="4"/><circle cx="160" cy="160" r="20" fill="#5A3FA0"/>',"النواة");
+  // الميتوكندريا
+  const mito=(x,y,a)=>'<g transform="translate('+x+' '+y+') rotate('+a+')"><rect class="hl" x="-34" y="-15" width="68" height="30" rx="15" fill="#F2A15C" stroke="#B5611E" stroke-width="3"/><path d="M-24 0 l8 -8 l8 16 l8 -16 l8 16 l8 -16 l8 8" fill="none" stroke="#B5611E" stroke-width="3"/></g>';
+  s+=P("mito",mito(120,420,20)+mito(450,500,-15),"الميتوكندريا");
+  // البلاستيدات الخضراء
+  const chl=(x,y,a)=>'<g transform="translate('+x+' '+y+') rotate('+a+')"><ellipse class="hl" rx="40" ry="22" fill="#3FA552" stroke="#1E6B2E" stroke-width="3"/><path d="M-26 -6 h52 M-28 2 h56 M-24 10 h48" stroke="#1E6B2E" stroke-width="3"/></g>';
+  s+=P("chl",chl(110,300,80)+chl(300,95,0)+chl(500,170,60)+chl(260,505,-10)+chl(510,380,95),"البلاستيدات الخضراء");
+  return s+'</svg>'}
+const ZOOM=[
+  {q:"الورقة عضو في النبات",c:"<b>الورقة عضو</b> في النبات، ومن وظائفها القيام بعملية البناء الضوئي. والعضو يتكوّن من أنسجة، والنسيج مجموعة من الخلايا المتشابهة تعمل معًا.",r:"الكتاب: ص٢٦ (مستويات التنظيم)",svg:()=>leafSVG("leaf1")},
+  {q:"طبقات الورقة من الداخل",c:"اقتربنا من سطح الورقة فظهرت طبقاتها: <b>البشرة العليا</b>، ثم خلايا مليئة <b>بالبلاستيدات الخضراء</b>، ثم <b>البشرة السفلى</b> وفيها الثغور. سنقترب من الخلية المحددة.",r:"الكتاب: ص٨٢ (أجزاء الورقة)",svg:sectionSVG},
+  {q:"خلية من خلايا الورقة",c:"هذه <b>خلية نباتية</b> من داخل الورقة التي تراها كل يوم. فيها أجزاء كثيرة، وفي أحدها يُصنع الغذاء.",r:"الكتاب: ص٣٥ وص٣٨",svg:()=>cellSVG("cell1",false)}
+];
+let zi=0;
+function zoomTo(i){const v=$("#v1"),old=v.querySelector("svg");
+  const nw=document.createElement("div");nw.innerHTML=ZOOM[i].svg();const sv=nw.firstChild;sv.style.transform="scale(.35)";sv.style.opacity="0";v.appendChild(sv);
+  if(old){old.style.transformOrigin=i===1?"57% 50%":"55% 41%";old.style.transform="scale(6)";old.style.opacity="0";setTimeout(()=>old.remove(),1100)}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{sv.style.transform="scale(1)";sv.style.opacity="1"}));
+  $("#q1").textContent=ZOOM[i].q;$("#c1").innerHTML=ZOOM[i].c;$("#r1").textContent=ZOOM[i].r;
+  $("#go1").textContent=i<2?"اقترب أكثر":"ادخل الخلية"}
+function startZoom(){show(1);zi=0;$("#v1").innerHTML="";zoomTo(0)}
+$("#go0").onclick=startZoom;$("#v0").onclick=startZoom;
+$("#go1").onclick=()=>{if(zi<2){zi++;zoomTo(zi)}else{toCell()}};
+
+/* ---------- ٣. أين يُصنع الغذاء؟ ---------- */
+const PARTS={
+  chl:{n:"البلاستيدات الخضراء",ok:true,t:"أحسنت! هنا يُصنع الغذاء. تحتوي البلاستيدات الخضراء على صبغة خضراء تُسمى <b>الكلوروفيل</b>، تلتقط طاقة الضوء، فتتحول المواد المتفاعلة إلى <b>سكر الجلوكوز</b> والأكسجين في عملية <b>البناء الضوئي</b>."},
+  vac:{n:"الفجوة",t:"اكتشاف جيد: <b>الفجوة</b> تخزن الماء والغذاء وبعض الفضلات، وهي في الخلية النباتية كبيرة. لكنها تخزن الغذاء ولا تصنعه. جرّب جزءًا آخر."},
+  mito:{n:"الميتوكندريا",t:"<b>الميتوكندريا</b> مصدر طاقة الخلية؛ فيها يتحول الغذاء إلى طاقة. أي أنها تستعمل الغذاء ولا تصنعه. ابحث عن الجزء الذي يصنعه."},
+  nuc:{n:"النواة",t:"<b>النواة</b> مركز التحكم في الخلية، تنظّم التفاعلات فيها، لكنها لا تصنع الغذاء. جرّب جزءًا آخر."},
+  wall:{n:"الجدار الخلوي",t:"<b>الجدار الخلوي</b> يدعم الخلية النباتية ويعطيها شكلها ويحميها. ليس هو مكان صنع الغذاء."},
+  mem:{n:"الغشاء البلازمي",t:"<b>الغشاء البلازمي</b> يحيط بالخلية ويسمح بدخول المواد وخروجها. ليس هو مكان صنع الغذاء."},
+  cyt:{n:"السيتوبلازم",t:"<b>السيتوبلازم</b> مادة هلامية فيها أجزاء الخلية الداخلية. الغذاء يُصنع في أحد هذه الأجزاء، فأيّها؟"}
+};
+function toCell(){show(2);$("#v2").innerHTML=cellSVG("cell2",true);$("#fb2").innerHTML="";$("#eq").hidden=true;$("#go2").hidden=true;
+  $$("#v2 .part").forEach(g=>{const pick=()=>{const k=g.dataset.k,p=PARTS[k];if(LOG.picks[LOG.picks.length-1]!==k)LOG.picks.push(k);
+      $$("#v2 .part").forEach(x=>x.classList.remove("sel"));g.classList.add("sel");
+      $("#fb2").innerHTML='<div class="fb '+(p.ok?"ok":"no")+'"><h3>'+(p.ok?"✓ ":"")+p.n+'</h3>'+p.t+'</div>';
+      if(p.ok){$("#eq").hidden=false;$("#go2").hidden=false;$$("#v2 .part").forEach(x=>{if(x.dataset.k!=="chl")x.classList.add("tried")})}else g.classList.add("tried")};
+    g.addEventListener("click",pick);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})})}
+$("#go2").onclick=()=>toMicro();
+
+/* ---------- ٤. تحت المجهر (نشاط ص٣٣) ---------- */
+function microSVG(power){
+  const r=R(power==="low"?3:11);let s='<svg '+NS+' viewBox="0 0 600 600" id="micro" role="img" aria-label="خلايا ورقة الإلوديا كما تبدو تحت المجهر"><defs><clipPath id="lens"><circle cx="300" cy="300" r="280"/></clipPath><radialGradient id="vig"><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><rect width="600" height="600" fill="#050d09"/><g clip-path="url(#lens)"><rect width="600" height="600" fill="#E9F3D6"/>';
+  const cw=power==="low"?70:190,ch=power==="low"?34:92,cols=Math.ceil(600/cw)+1,rows=Math.ceil(600/ch)+1;let nucDone=0;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const ox=x*cw-(y%2?cw/2:0),oy=y*ch;
+    s+='<g class="mc"><rect class="part" data-k="wall" x="'+ox+'" y="'+oy+'" width="'+cw+'" height="'+ch+'" fill="#DDEBC4" stroke="#6E8F4E" stroke-width="'+(power==="low"?2:5)+'"/>';
+    if(power!=="low"){
+      if((x+y)%3===1&&nucDone<6){nucDone++;s+='<g class="part" data-k="nuc"><ellipse cx="'+(ox+cw*.62)+'" cy="'+(oy+ch*.5)+'" rx="24" ry="19" fill="#C9C4A8" stroke="#8C8564" stroke-width="3"/><ellipse cx="'+(ox+cw*.62)+'" cy="'+(oy+ch*.5)+'" rx="34" ry="28" fill="transparent"/></g>'}
+      const n=10;for(let k=0;k<n;k++){const t=k/n,side=k%2;const px=ox+10+t*(cw-20)+r()*6,py=side?oy+12+r()*8:oy+ch-12-r()*8;
+        s+='<g class="part" data-k="chl"><ellipse cx="'+px+'" cy="'+py+'" rx="10" ry="7" fill="#3E9E4A" stroke="#22652C" stroke-width="2"/><circle cx="'+px+'" cy="'+py+'" r="16" fill="transparent"/></g>'}
+    }else{for(let k=0;k<6;k++)s+='<circle cx="'+(ox+6+r()*(cw-12))+'" cy="'+(oy+5+r()*(ch-10))+'" r="2.6" fill="#3E9E4A"/>'}
+    s+='</g>'}
+  return s+'</g><circle cx="300" cy="300" r="280" fill="url(#vig)" pointer-events="none"/><circle cx="300" cy="300" r="280" fill="none" stroke="#1a1a1a" stroke-width="10" pointer-events="none"/></svg>'}
+let mStep=0,mTry=0;
+const MSTEP=[
+  {q:"ورقة الإلوديا بالقوة الصغرى",c:"هكذا تبدو ورقة الإلوديا تحت المجهر بالقوة الصغرى: خلايا كثيرة متراصّة، لكل منها شكل منتظم يعطيه إياه الجدار الخلوي.",btn:"كبّر بالقوة الكبرى"},
+  {q:"التحدي ١: أين البلاستيدات الخضراء؟",c:"كبّرنا بالقوة الكبرى. المس <b>بلاستيدة خضراء</b> واحدة.",task:"color"},
+  {q:"التحدي ٢: دون اللون الأخضر",c:"في كثير من صور المجهر لا يظهر اللون واضحًا. أزلنا اللون الأخضر: هل تستطيع التعرّف على <b>البلاستيدة الخضراء</b> من شكلها فقط؟",task:"gray"}
+];
+function toMicro(){show(3);mStep=0;drawMicro()}
+function drawMicro(){const S=MSTEP[mStep];$("#v3").innerHTML=microSVG(mStep===0?"low":"high");$("#q3").textContent=S.q;$("#c3").innerHTML=S.c;$("#fb3").innerHTML="";mTry=0;
+  const sv=$("#v3 svg");sv.style.filter=S.task==="gray"?"grayscale(1) contrast(1.15)":"none";
+  $("#hint3").hidden=!S.task;$("#go3").hidden=!!S.task;$("#go3").textContent=S.btn||"التالي";
+  if(S.task)$$("#v3 .part").forEach(g=>g.addEventListener("click",e=>{e.stopPropagation();microPick(g.dataset.k,S.task)}))}
+function microPick(k,task){mTry++;if(task==="color")LOG.micro.color=mTry;else LOG.micro.gray=mTry;
+  if(k==="chl"){$("#fb3").innerHTML='<div class="fb ok"><h3>✓ صحيح</h3>'+(task==="color"?"هذه البلاستيدات الخضراء: أجسام صغيرة كثيرة داخل كل خلية، وهي التي تصنع الغذاء.":"أحسنت! عرفتها من <b>شكلها البيضاوي الصغير وكثرة عددها</b> داخل الخلية، لا من لونها فقط.")+'</div>';
+    $("#hint3").hidden=true;$("#go3").hidden=false;$("#go3").textContent=task==="color"?"التحدي التالي":"عُد إلى الورقة";$$("#v3 .part").forEach(g=>g.style.pointerEvents="none")}
+  else{const n=k==="nuc"?"هذه <b>النواة</b>: جسم أكبر، وواحد فقط في الخلية.":"هذا <b>الجدار الخلوي</b>: الحدود التي تفصل الخلايا بعضها عن بعض.";
+    $("#fb3").innerHTML='<div class="fb no"><h3>ليست هذه</h3>'+n+' حاول مرة أخرى، ويمكنك طلب تلميح.</div>'}}
+$("#hint3").onclick=()=>{LOG.micro.hints++;$("#fb3").innerHTML='<div class="fb"><h3>💡 تلميح</h3>البلاستيدات الخضراء أجسام <b>صغيرة بيضاوية وكثيرة</b> في كل خلية، وتصطف قريبًا من جدار الخلية. أما النواة فجسم واحد أكبر.</div>'};
+$("#go3").onclick=()=>{if(mStep<2){mStep++;drawMicro()}else toEnd()};
+
+/* ---------- ٥. العودة إلى الورقة ---------- */
+function toEnd(){show(4);const v=$("#v4");v.innerHTML=cellSVG("cellEnd",false);const sv=v.firstChild;sv.style.transform="scale(1)";
+  const lf=document.createElement("div");lf.innerHTML=leafSVG("leafEnd");const l=lf.firstChild;l.style.transform="scale(4)";l.style.opacity="0";l.style.transformOrigin="55% 41%";v.appendChild(l);
+  setTimeout(()=>{sv.style.transform="scale(.15)";sv.style.opacity="0";l.style.transform="scale(1)";l.style.opacity="1"},400);
+  $("#txt").value="";$("#model").hidden=true;$("#done").hidden=true;$("#send").disabled=false}
+$("#showModel").onclick=()=>{$("#model").hidden=!$("#model").hidden};
+$("#send").onclick=()=>{const t=$("#txt").value.trim();if(t.length<10){$("#txt").focus();$("#txt").placeholder="اكتب جملة أو جملتين على الأقل…";return}
+  LOG.text=t;$("#send").disabled=true;$("#done").hidden=false;$("#model").hidden=false;save()};
+$("#again").onclick=()=>{LOG.picks=[];LOG.micro={color:0,gray:0,hints:0};LOG.start=Date.now();show(0)};
+
+/* ---------- الحفظ: إنجاز المهمّة للطالب المسجّل ---------- */
+let fdb=null;try{if(window.DURUS_FB&&window.DURUS_FB.apiKey&&window.firebase){if(!firebase.apps.length)firebase.initializeApp(window.DURUS_FB);fdb=firebase.firestore()}}catch(e){fdb=null}
+const STU=(()=>{try{return JSON.parse(localStorage.getItem("durus:stu")||"null")}catch(e){return null}})();
+function save(){const note=$("#saveNote");
+  try{localStorage.setItem("explore:leaf",JSON.stringify({done:1,at:Date.now()}))}catch(e){}
+  if(window.__T){note.textContent="وضع المعاينة: لا تُحفظ المهمّة.";return}
+  if(!STU||!STU.code||!fdb){note.textContent="سجّل دخولك من الصفحة الرئيسية للمنصة لتُحفظ مهمّتك ويراها معلمك.";return}
+  const mission={done:1,firstPick:LOG.picks[0]||null,picks:LOG.picks.slice(0,10),tries:{color:LOG.micro.color,gray:LOG.micro.gray},hints:LOG.micro.hints,text:LOG.text.slice(0,500),mins:Math.round((Date.now()-LOG.start)/60000)};
+  note.textContent="جارٍ حفظ مهمّتك…";
+  fdb.collection("durus_results").doc("explore_leaf__r"+STU.code).set({lesson:"explore_leaf",sid:"r"+STU.code,name:STU.name,cls:STU.cls,code:String(STU.code),scores:{mission:mission},updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+   .then(()=>{note.textContent="✓ حُفظت مهمّتك ويراها معلمك."}).catch(()=>{note.textContent="تعذّر الحفظ الآن. تحقق من الاتصال ثم اضغط «أنهِ المهمّة» مرة أخرى.";$("#send").disabled=false})}
+})();
+</script>
+</body>
+</html>

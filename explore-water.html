@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة قطرة ماء · استكشف · مِجهر</title>
+<meta name="theme-color" content="#123524">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f2b1e; --bg2:#173d2a; --ink:#F3F6F0; --soft:#C9DCCF; --gold:#E2B54C; --leaf:#4FB26A;
+  --ok:#7CD992; --bad:#FFB4A8; --card:#1C4430; --line:#2E5A41; --paper:#F7F9F4; --pink:#E06AA8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));color:var(--ink);font-family:"Tajawal",Tahoma,sans-serif}
+body{padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;margin:0;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding:12px 0}
+.top a{color:var(--soft);text-decoration:none;font-size:15px;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.top .t{flex:1;font-family:"Noto Kufi Arabic";font-weight:700;font-size:16px;color:var(--gold)}
+.steps{display:flex;gap:6px;margin:4px 0 12px}
+.steps i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.steps i.on{background:var(--gold)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;overflow:hidden}
+.q{font-family:"Noto Kufi Arabic";font-weight:700;font-size:clamp(19px,4.8vw,24px);margin:2px 0 8px;line-height:1.6}
+.cap{font-size:18px;line-height:1.85;color:var(--soft);margin:8px 0 0;min-height:3.2em}
+.cap b{color:var(--ink)}
+.src{font-size:13px;color:#9DBBA8;margin-top:6px}
+.view{position:relative;width:100%;aspect-ratio:1/1;max-height:62vh;margin:8px auto 0;border-radius:18px;overflow:hidden;background:#0b2016}
+.view svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.1s cubic-bezier(.6,0,.2,1),opacity .7s ease,filter .6s}
+.view svg.hide{opacity:0;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{font:700 17px "Noto Kufi Arabic",Tahoma,sans-serif;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;background:var(--gold);color:#1d2a12;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.part:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fb{margin-top:10px;padding:12px 14px;border-radius:14px;font-size:18px;line-height:1.8;background:#12301f;border:1px solid var(--line)}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+.fb h3{font-size:18px;margin-bottom:2px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.part{cursor:pointer}
+.part:hover .hl,.part.sel .hl{stroke:#FFE38A;stroke-width:5}
+.tried{opacity:.55}
+.eq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:12px;font-family:"Noto Kufi Arabic";font-size:16px}
+.eq span{background:#12301f;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.eq .arw{background:none;border:0;color:var(--gold)}
+textarea{width:100%;min-height:120px;border-radius:14px;border:1.5px solid var(--line);background:#0f2a1c;color:var(--ink);font:18px/1.8 "Tajawal",Tahoma,sans-serif;padding:12px;margin-top:8px}
+.model{margin-top:10px;padding:12px 14px;border-radius:14px;background:#22492f;font-size:18px;line-height:1.85}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1d2a12;font-family:"Noto Kufi Arabic";font-weight:800;border-radius:999px;padding:8px 18px;font-size:18px}
+.note{font-size:14px;color:#9DBBA8;margin-top:10px}
+.lbl{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-weight:700}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.view svg{transition:none}}
+</style>
+<script>window.__T=(function(){try{var t=JSON.parse(localStorage.getItem("durus:teach")||"null");return !!(t&&t.at&&Date.now()-t.at<43200000)}catch(e){return false}})();</script>
+</head>
+<body>
+<style>
+.view svg .drop{transition:transform 1.3s cubic-bezier(.5,0,.3,1)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{font:600 17px "Tajawal",Tahoma,sans-serif;text-align:right;background:#12301f;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:48px;line-height:1.6}
+.opt.ok{border-color:var(--ok);background:#1d4a2c}.opt.no{border-color:var(--bad);opacity:.75}
+.opt:disabled{cursor:default}
+.cond{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cond .btn{flex:1;min-width:140px}
+.cond .btn.done{background:#7CD992}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:330px;margin:10px auto 0}
+.dots i{aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#6EC6F0;transition:transform 1s,opacity 1s}
+.dots i.out{opacity:.12;transform:rotate(-45deg) translate(0,-10px)}
+.dots i.keep{background:#E2B54C}
+</style>
+<div class="wrap">
+  <div class="top"><a href="explore.html">‹ استكشف</a><span class="t">رحلة قطرة ماء</span><a href="index.html">🏠</a></div>
+  <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- ٠. السؤال -->
+  <section class="stage" id="s0">
+    <p class="q">شجرة طولها عشرات الأمتار، وليس فيها مضخة… <b style="color:var(--gold)">كيف تصل قطرة الماء من التربة إلى أعلى ورقة فيها؟</b></p>
+    <div class="view" id="v0"></div>
+    <p class="cap">فكّر في عمارة عالية: يصل الماء إلى الدور الأرضي، ثم ينتقل عبر أنابيب إلى كل دور. والنبات الوعائي ينقل الماء بطريقة مشابهة. ستكون أنت قطرة الماء، وتختار طريقك بنفسك.</p>
+    <p class="src">الكتاب: ص٨٠ (أفكّر)</p>
+    <div class="row"><button class="btn" id="go0">ابدأ الرحلة من التربة</button></div>
+  </section>
+
+  <!-- ١. الجذر -->
+  <section class="stage" id="s1" hidden>
+    <p class="q">المحطة ١: الجذر. <b style="color:var(--gold)">من أي جزء تدخل القطرة إلى النبات؟</b></p>
+    <div class="view" id="v1"></div>
+    <p class="cap">المس الجزء الذي تعتقد أن القطرة تدخل منه.</p>
+    <div id="fb1"></div>
+    <div id="q1b" hidden>
+      <p class="q" style="font-size:19px;margin-top:12px">لماذا تكثر الشعيرات الجذرية وتتفرع؟</p>
+      <div class="opts" id="o1"></div>
+    </div>
+    <p class="src">الكتاب: ص٨١ (الجذور)</p>
+    <div class="row"><button class="btn" id="go1" hidden>اصعد إلى الساق</button></div>
+  </section>
+
+  <!-- ٢. الساق -->
+  <section class="stage" id="s2" hidden>
+    <p class="q">المحطة ٢: الساق من الداخل. <b style="color:var(--gold)">أي «أنبوب» يحمل القطرة إلى أعلى؟</b></p>
+    <div class="view" id="v2"></div>
+    <p class="cap">هذا مقطع عرضي في ساق. يستعمل النبات نوعين من «الأنابيب». المس الطبقة التي تصعد فيها القطرة.</p>
+    <div id="fb2"></div>
+    <p class="src">الكتاب: ص٨٠ (أجزاء الساق)</p>
+    <div class="row"><button class="btn" id="go2" hidden>اصعد إلى الورقة</button></div>
+  </section>
+
+  <!-- ٣. الورقة والثغر -->
+  <section class="stage" id="s3" hidden>
+    <p class="q" id="q3">المحطة ٣: الورقة</p>
+    <div class="view" id="v3"></div>
+    <p class="cap" id="c3"></p>
+    <div id="pred" hidden>
+      <div class="cond" id="conds"><button class="btn ghost" data-c="wet">النبات فيه ماء كثير</button><button class="btn ghost" data-c="hot">ارتفعت درجة الحرارة</button></div>
+      <div id="ask" hidden><p class="cap" id="askT" style="color:var(--ink)"></p><div class="row"><button class="btn ghost" data-p="open">يُفتح الثغر</button><button class="btn ghost" data-p="close">يُغلق الثغر</button></div></div>
+    </div>
+    <div id="fb3"></div>
+    <p class="src">الكتاب: ص٨٢ (أجزاء الورقة، الثغور والخلايا الحارسة)</p>
+    <div class="row"><button class="btn" id="go3" hidden>التالي</button></div>
+  </section>
+
+  <!-- ٤. النتح -->
+  <section class="stage" id="s4" hidden>
+    <p class="q">المحطة ٤: أين ذهبت القطرات؟</p>
+    <p class="cap">هذه ١٠٠ قطرة امتصتها الجذور. شاهد ماذا يحدث لها.</p>
+    <div class="dots" id="dots"></div>
+    <p class="cap" id="c4"></p>
+    <div id="q4" hidden>
+      <p class="q" style="font-size:19px;margin-top:8px">إذا كان النبات يفقد معظم الماء الذي يمتصه، فلماذا لا يجفّ؟</p>
+      <div class="opts" id="o4"></div>
+    </div>
+    <p class="src">الكتاب: ص٨١ وص٨٢ (النتح)</p>
+    <div class="row"><button class="btn" id="go4" hidden>اختم الرحلة</button></div>
+  </section>
+
+  <!-- ٥. الشرح -->
+  <section class="stage" id="s5" hidden>
+    <p class="q">انتهت رحلتك… <b style="color:var(--gold)">احكِها بكلماتك</b></p>
+    <div class="view" id="v5" style="aspect-ratio:16/11"></div>
+    <label class="cap" for="txt" style="display:block;color:var(--ink)">صف رحلة قطرة الماء من التربة حتى تخرج من النبات، وسمِّ الأجزاء التي مرّت بها.</label>
+    <textarea id="txt" maxlength="500" placeholder="دخلت القطرة من…"></textarea>
+    <div class="row"><button class="btn" id="send">أنهِ المهمّة</button><button class="btn ghost" id="showModel">الإجابة النموذجية</button></div>
+    <div class="model" id="model" hidden>تدخل قطرة الماء مع الأملاح من التربة إلى <b>الشعيرات الجذرية</b>، ثم تنتقل في الساق إلى أعلى عبر <b>الخشب</b> حتى تصل إلى <b>الأوراق</b>، وتخرج إلى الهواء من <b>الثغور</b> في عملية <b>النتح</b>. وكلما فقد النبات الماء بالنتح انتقل ماء جديد من الجذور إلى الساق عبر الخشب، ثم إلى الأوراق. <span class="src">(ص٨٠–٨٢)</span></div>
+    <div id="done" hidden style="margin-top:14px">
+      <span class="badge">🏅 أنجزت المهمّة</span>
+      <p class="note" id="saveNote"></p>
+      <div class="row"><a class="btn" href="explore.html" style="text-decoration:none">مهمّات أخرى</a><button class="btn ghost" id="again">أعد المهمّة</button></div>
+    </div>
+  </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='xmlns="http://www.w3.org/2000/svg"';
+const T=(x,y,t,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||22)+'" fill="'+(o.c||"#F3F6F0")+'" text-anchor="'+(o.a||"middle")+'" class="lbl">'+t+'</text>'};
+const DROP='<path d="M0 -22 C 9 -8 15 0 15 8 A15 15 0 0 1 -15 8 C -15 0 -9 -8 0 -22 Z" fill="#6EC6F0" stroke="#E8F7FF" stroke-width="3"/><circle cx="-5" cy="6" r="3.5" fill="#fff" opacity=".8"/>';
+const fb=(el,ok,h,t)=>{$(el).innerHTML='<div class="fb '+(ok?"ok":"no")+'"><h3>'+(ok?"✓ ":"")+h+'</h3>'+t+'</div>'};
+const moveDrop=(svg,x,y,s)=>{const d=svg.querySelector(".drop");d.style.transform="translate("+x+"px,"+y+"px) scale("+(s||1)+")"};
+
+const LOG={start:Date.now(),root:[],stem:[],hairsWhy:null,stoma:{},why:null,text:""};
+function show(n){for(let i=0;i<6;i++)$("#s"+i).hidden=i!==n;$$("#steps i").forEach((e,i)=>e.classList.toggle("on",i<=n));window.scrollTo({top:0,behavior:"smooth"})}
+function bindParts(root,fn){$$(root+" .part").forEach(g=>{const go=()=>fn(g);g.addEventListener("click",e=>{e.stopPropagation();go()});g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})}
+function mcq(box,items,onPick){const el=$(box);el.innerHTML="";items.forEach((it,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=it[0];b.onclick=()=>{b.classList.add(it[1]?"ok":"no");onPick(it,i,b);if(it[1])$$(box+" .opt").forEach(x=>x.disabled=true)};el.appendChild(b)})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- ٠. النبات كاملًا ---------- */
+function plantSVG(){
+  let s='<svg '+NS+' viewBox="0 0 600 600" role="img" aria-label="نبات بجذوره وساقه وأوراقه"><rect width="600" height="600" fill="#0b2016"/><rect y="360" width="600" height="240" fill="#5A3E26"/><rect y="360" width="600" height="10" fill="#6E4D30"/>';
+  s+='<path d="M300 365 L300 120" stroke="#6F8F3A" stroke-width="16" stroke-linecap="round"/>';
+  [[300,140,-1],[300,190,1],[300,240,-1],[300,290,1]].forEach(([x,y,d])=>{s+='<path d="M'+x+' '+y+' q'+(d*60)+' -30 '+(d*120)+' -10 q'+(d*-50)+' 40 '+(d*-120)+' 10 z" fill="#4FB26A" stroke="#2E7D3E" stroke-width="3"/>'});
+  s+='<path d="M300 365 L300 540 M300 420 L230 500 M300 440 L380 520 M300 480 L250 570 M300 470 L360 580" stroke="#D9C49A" stroke-width="7" stroke-linecap="round" fill="none"/>';
+  for(let i=0;i<26;i++){const t=i/26,x=230+t*150,y=500+Math.sin(i)*30;s+='<path d="M'+x+' '+y+' l'+(i%2?8:-8)+' 10" stroke="#EFE2C4" stroke-width="2"/>'}
+  s+='<g class="drop" style="transform:translate(150px,470px)">'+DROP+'</g>'+T(150,430,"أنت هنا",{s:20,c:"#E2B54C"});
+  return s+'</svg>'}
+$("#v0").innerHTML=plantSVG();
+
+/* ---------- ١. الجذر (ص٨١) ---------- */
+function rootSVG(){
+  let s='<svg '+NS+' viewBox="0 0 600 600" role="img" aria-label="جذر في التربة"><rect width="600" height="600" fill="#5A3E26"/>';
+  for(let i=0;i<70;i++)s+='<circle cx="'+((i*97)%600)+'" cy="'+((i*53)%600)+'" r="'+(3+i%4)+'" fill="#4A321E"/>';
+  s+='<g class="part" data-k="main" tabindex="0" role="button" aria-label="الجذر"><path d="M300 0 C 300 150 310 300 300 470" stroke="transparent" stroke-width="60" fill="none"/><path class="hl" d="M300 0 C 300 150 310 300 300 470" stroke="#D9C49A" stroke-width="34" stroke-linecap="round" fill="none"/></g>';
+  let h='';for(let i=0;i<34;i++){const y=210+i*6.5,side=i%2?1:-1,len=40+(i*37)%45;h+='<path d="M'+(303+side*15)+' '+y+' q'+(side*len*.6)+' '+(-8)+' '+(side*len)+' '+(6-(i%3)*6)+'" stroke="#F3E8CF" stroke-width="3" fill="none" stroke-linecap="round"/>'}
+  s+='<g class="part" data-k="hairs" tabindex="0" role="button" aria-label="الشعيرات الجذرية"><rect x="200" y="195" width="200" height="235" fill="transparent"/>'+h+'</g>';
+  s+='<g class="part" data-k="cap" tabindex="0" role="button" aria-label="القلنسوة"><path class="hl" d="M282 455 Q300 520 318 455 Z" fill="#9C7A45" stroke="#6E5330" stroke-width="3"/><circle cx="300" cy="480" r="40" fill="transparent"/></g>';
+  s+='<g class="drop" style="transform:translate(110px,330px)">'+DROP+'</g>';
+  return s+'</svg>'}
+const ROOT={
+  hairs:{ok:1,n:"الشعيرات الجذرية",t:"صحيح! يمتص النبات الماء والمواد المغذية من التربة عن طريق <b>الشعيرات الجذرية</b> المتفرعة من الجذر."},
+  cap:{n:"القلنسوة",t:"<b>القلنسوة</b> طبقة قاسية تحمي قمة الجذور وتسمح لها باختراق التربة. ليست هي مدخل الماء. جرّب مرة أخرى."},
+  main:{n:"الجذر",t:"الجذر يثبّت النبات في التربة ويخزّن الغذاء، وهو يمتص الماء فعلًا، لكن عن طريق أجزاء دقيقة متفرعة منه. ابحث عنها."}
+};
+function toRoot(){show(1);$("#v1").innerHTML=rootSVG();$("#fb1").innerHTML="";$("#q1b").hidden=true;$("#go1").hidden=true;
+  bindParts("#v1",g=>{const k=g.dataset.k,p=ROOT[k];if(LOG.root[LOG.root.length-1]!==k)LOG.root.push(k);fb("#fb1",p.ok,p.n,p.t);
+    if(p.ok){const sv=$("#v1 svg");moveDrop(sv,230,300,.8);setTimeout(()=>moveDrop(sv,300,120,.8),1400);$$("#v1 .part").forEach(x=>x.style.pointerEvents="none");$("#q1b").hidden=false;
+      mcq("#o1",shuffle([["لأنها تزيد مساحة سطح الجذور، فيمتص النبات كميات أكبر من الماء والأملاح",1],["لأنها تصنع الغذاء للجذر",0],["لأنها تحمي قمة الجذر من الصخور",0],["لأنها تُخرج الماء الزائد إلى التربة",0]]),(it)=>{if(LOG.hairsWhy==null)LOG.hairsWhy=it[1]?1:0;
+        if(it[1]){fb("#fb1",1,"أحسنت","تعمل الشعيرات الجذرية على <b>زيادة مساحة سطح الجذور</b>، وبذلك تسمح للنباتات بامتصاص كميات أكبر من الماء والأملاح.");$("#go1").hidden=false}
+        else fb("#fb1",0,"ليست هذه","فكّر: ماذا يحدث لمساحة السطح الملامس للتربة عندما تتفرع الشعيرات وتكثر؟")})}})}
+$("#go0").onclick=toRoot;
+
+/* ---------- ٢. الساق (ص٨٠) ---------- */
+function stemSVG(){
+  let s='<svg '+NS+' viewBox="0 0 600 600" role="img" aria-label="مقطع عرضي في ساق"><rect width="600" height="600" fill="#0b2016"/>';
+  const ring=(k,n,r,w,c)=>'<g class="part" data-k="'+k+'" tabindex="0" role="button" aria-label="'+n+'"><circle class="hl" cx="300" cy="300" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/></g>';
+  s+=ring("bark","القلف",250,34,"#6B4A2E");
+  s+=ring("phloem","اللحاء",214,38,"#C9A86A");
+  s+=ring("cambium","الكامبيوم",190,10,"#7DBB5A");
+  s+='<g class="part" data-k="xylem" tabindex="0" role="button" aria-label="الخشب"><circle class="hl" cx="300" cy="300" r="184" fill="#E6D3A3" stroke="#E6D3A3" stroke-width="2"/>';
+  for(let i=0;i<60;i++){const a=i*2.4,r=40+(i*29)%135;s+='<circle class="vx" cx="'+(300+Math.cos(a)*r)+'" cy="'+(300+Math.sin(a)*r)+'" r="'+(5+i%3)+'" fill="#B89A5E"/>'}
+  s+='</g>';
+  s+=T(300,28,"القلف",{s:18,c:"#C9DCCF"});
+  return s+'</svg>'}
+const STEM={
+  xylem:{ok:1,n:"الخشب",t:"صحيح! <b>الخشب</b> ينقل الماء والأملاح المعدنية من التربة إلى أعلى. وعندما تمتص الجذور الماء يزداد الضغط داخل الجذر، ويندفع الماء في الساق في اتجاه الأوراق."},
+  phloem:{n:"اللحاء",t:"<b>اللحاء</b> هو «الأنبوب» الآخر، لكنه ينقل <b>الغذاء</b> من الأوراق إلى أسفل وإلى سائر أجزاء النبات. القطرة تريد الصعود."},
+  cambium:{n:"الكامبيوم",t:"<b>الكامبيوم</b> طبقة من الخلايا تفصل بين الخشب واللحاء، وليس هو طريق الماء."},
+  bark:{n:"القلف",t:"<b>القلف</b> طبقة تحمي السيقان الخشبية القاسية، وليس هو طريق الماء."}
+};
+function toStem(){show(2);$("#v2").innerHTML=stemSVG();$("#fb2").innerHTML="";$("#go2").hidden=true;
+  bindParts("#v2",g=>{const k=g.dataset.k,p=STEM[k];if(LOG.stem[LOG.stem.length-1]!==k)LOG.stem.push(k);fb("#fb2",p.ok,p.n,p.t);
+    $$("#v2 .part").forEach(x=>x.classList.remove("sel"));g.classList.add("sel");
+    if(p.ok){$$("#v2 .vx").forEach((c,i)=>{c.setAttribute("fill","#4FA9DA");c.innerHTML='<animate attributeName="r" values="5;8;5" dur="1.4s" begin="'+(i%7)*.2+'s" repeatCount="indefinite"/>'});$$("#v2 .part").forEach(x=>x.style.pointerEvents="none");$("#go2").hidden=false}})}
+$("#go1").onclick=toStem;
+
+/* ---------- ٣. الورقة والثغر (ص٨٢) ---------- */
+function leafSecSVG(){
+  let s='<svg '+NS+' viewBox="0 0 600 600" role="img" aria-label="مقطع في الورقة يبيّن الثغر"><rect width="600" height="600" fill="#0b2016"/>';
+  for(let i=0;i<12;i++)s+='<rect x="'+(32+i*45)+'" y="130" width="41" height="36" rx="8" fill="#CFE6B5" stroke="#6E9C52" stroke-width="2"/>';
+  for(let i=0;i<12;i++){const x=34+i*45;s+='<rect x="'+x+'" y="172" width="38" height="120" rx="14" fill="#A8D58A" stroke="#4E8A3A" stroke-width="2"/>'}
+  for(let i=0;i<14;i++){const x=48+(i%7)*82+(i>6?40:0),y=320+(i>6?56:0);s+='<circle cx="'+x+'" cy="'+y+'" r="24" fill="#B9DD9C" stroke="#4E8A3A" stroke-width="2"/>'}
+  s+='<circle cx="150" cy="350" r="32" fill="#E7D7A2" stroke="#8A6B2E" stroke-width="3"/><circle cx="150" cy="350" r="15" fill="#6EC6F0"/>';
+  for(let i=0;i<12;i++)if(i!==7)s+='<rect x="'+(32+i*45)+'" y="420" width="41" height="32" rx="8" fill="#CFE6B5" stroke="#6E9C52" stroke-width="2"/>';
+  s+='<ellipse cx="350" cy="436" rx="10" ry="18" fill="#7FBF5E" stroke="#3E7A2E" stroke-width="2"/><ellipse cx="374" cy="436" rx="10" ry="18" fill="#7FBF5E" stroke="#3E7A2E" stroke-width="2"/>';
+  s+=T(300,105,"البشرة العليا",{s:22})+T(300,500,"البشرة السفلى",{s:22})+T(362,550,"الثغر",{s:22,c:"#E2B54C"})+T(150,300,"العرق",{s:20,c:"#C9DCCF"});
+  s+='<g class="drop" style="transform:translate(150px,350px) scale(.7)">'+DROP+'</g>';
+  return s+'</svg>'}
+function stomaSVG(open){
+  const g=open?24:4,sw=open?70:52;
+  return '<svg '+NS+' viewBox="0 0 600 600" role="img" aria-label="ثغر تحيط به خليتان حارستان، '+(open?"مفتوح":"مغلق")+'"><rect width="600" height="600" fill="#0b2016"/><rect x="40" y="40" width="520" height="520" rx="30" fill="#CFE6B5" opacity=".35"/>'+
+   '<g style="transition:all .9s"><path d="M'+(300-g)+' 140 C '+(300-g-sw*2.2)+' 180 '+(300-g-sw*2.2)+' 420 '+(300-g)+' 460 C '+(300-g-sw*.6)+' 400 '+(300-g-sw*.6)+' 200 '+(300-g)+' 140 Z" fill="#6DBB55" stroke="#2E6B2A" stroke-width="5"/>'+
+   '<path d="M'+(300+g)+' 140 C '+(300+g+sw*2.2)+' 180 '+(300+g+sw*2.2)+' 420 '+(300+g)+' 460 C '+(300+g+sw*.6)+' 400 '+(300+g+sw*.6)+' 200 '+(300+g)+' 140 Z" fill="#6DBB55" stroke="#2E6B2A" stroke-width="5"/></g>'+
+   (open?'<ellipse cx="300" cy="300" rx="'+(g-2)+'" ry="140" fill="#0b2016"/>':'')+
+   T(300,100,open?"الثغر مفتوح":"الثغر مغلق",{s:28,c:"#E2B54C"})+T(140,540,"خلية حارسة",{s:20,c:"#F3F6F0"})+T(460,540,"خلية حارسة",{s:20,c:"#F3F6F0"})+'</svg>'}
+let leafStep=0,cur=null;
+const COND={wet:{q:"النبات فيه ماء كثير. ماذا يحدث للثغر؟",a:"open",t:"عندما يحتوي النبات على كمية كبيرة من الماء <b>تنتفخ الخلايا الحارسة</b> فتسبب <b>فتح الثغور</b>."},
+            hot:{q:"ارتفعت درجة الحرارة. ماذا يحدث للثغر؟",a:"close",t:"تُغلق الثغور عندما ترتفع درجة الحرارة <b>لتقليل كمية الماء المفقود</b>."}};
+function toLeaf(){show(3);leafStep=0;$("#fb3").innerHTML="";$("#pred").hidden=true;$("#go3").hidden=false;$("#go3").textContent="تابع القطرة";
+  $("#q3").textContent="المحطة ٣: وصلت القطرة إلى الورقة";$("#v3").innerHTML=leafSecSVG();
+  $("#c3").innerHTML="وصلت القطرة عبر <b>العرق</b> إلى داخل الورقة. في البشرة السفلى فتحات صغيرة جدًا تُسمى <b>الثغور</b>، يحيط بكل ثغر <b>خليتان حارستان</b> تضبطان كمية الهواء التي تدخل إلى الورقة وكمية الماء التي تفقدها."}
+$("#go2").onclick=toLeaf;
+$("#go3").onclick=()=>{
+  if(leafStep===0){leafStep=1;const sv=$("#v3 svg");moveDrop(sv,250,360,.7);setTimeout(()=>moveDrop(sv,362,445,.6),1300);setTimeout(()=>moveDrop(sv,362,580,.6),2600);
+    $("#go3").textContent="اقترب من الثغر";$("#c3").innerHTML+=" <b>خرجت القطرة من الثغر إلى الهواء!</b>";return}
+  if(leafStep===1){leafStep=2;$("#q3").textContent="التحدي: متى يُفتح الثغر ومتى يُغلق؟";$("#v3").innerHTML=stomaSVG(false);
+    $("#c3").innerHTML="الخليتان الحارستان تتحكمان في الثغر. اختر حالة، وتوقّع ماذا يحدث، ثم شاهد.";$("#pred").hidden=false;$("#ask").hidden=true;$("#go3").hidden=true;
+    $$("#conds .btn").forEach(b=>{b.classList.remove("done");b.disabled=false});return}
+  toTrans()};
+$$("#conds .btn").forEach(b=>b.onclick=()=>{cur=b.dataset.c;$("#askT").textContent=COND[cur].q;$("#ask").hidden=false;$("#fb3").innerHTML="";$$("#conds .btn").forEach(x=>x.classList.toggle("sel",x===b))});
+$$("#ask [data-p]").forEach(b=>b.onclick=()=>{if(!cur)return;const c=COND[cur],ok=b.dataset.p===c.a;if(LOG.stoma[cur]==null)LOG.stoma[cur]=ok?1:0;
+  $("#v3").innerHTML=stomaSVG(c.a==="open");fb("#fb3",ok,ok?"توقّع صحيح":"شاهد ما حدث",c.t);
+  const bt=$('#conds [data-c="'+cur+'"]');bt.classList.add("done");bt.disabled=true;$("#ask").hidden=true;cur=null;
+  if(LOG.stoma.wet!=null&&LOG.stoma.hot!=null){$("#go3").hidden=false;$("#go3").textContent="التالي"}});
+
+/* ---------- ٤. النتح (ص٨١–٨٢) ---------- */
+function toTrans(){show(4);const d=$("#dots");d.innerHTML="";for(let i=0;i<100;i++)d.appendChild(document.createElement("i"));$("#q4").hidden=true;$("#go4").hidden=true;$("#c4").innerHTML="";
+  setTimeout(()=>{[...d.children].forEach((x,i)=>{if(i<99)setTimeout(()=>x.classList.add("out"),i*18);else x.classList.add("keep")});
+    setTimeout(()=>{$("#c4").innerHTML="في عملية <b>النتح</b> يُخرج النبات الماء إلى الغلاف الجوي عن طريق الأوراق، وقد تصل كمية الماء التي يفقدها عبر الثغور إلى <b>٩٩٪</b> من كمية الماء التي تمتصها جذوره.";$("#q4").hidden=false;
+      mcq("#o4",shuffle([["لأنه كلما فقد الماء بالنتح انتقل ماء جديد من الجذور إلى الساق عبر الخشب، ثم إلى الأوراق",1],["لأن الأوراق تمتص الماء من الهواء",0],["لأن اللحاء ينقل الماء إلى أعلى",0],["لأن الثغور تبقى مغلقة دائمًا",0]]),(it)=>{if(LOG.why==null)LOG.why=it[1]?1:0;
+        if(it[1]){$("#c4").innerHTML+='<div class="fb ok"><h3>✓ صحيح</h3>خروج الماء من الأوراق يجعل الماء ينتقل باستمرار من الجذور عبر <b>الخشب</b> إلى الأوراق.</div>';$("#go4").hidden=false}})},2300)},500)}
+$("#go4").onclick=()=>{show(5);$("#v5").innerHTML=plantSVG().replace('translate(150px,470px)','translate(420px,90px)').replace('أنت هنا','');$("#txt").value="";$("#model").hidden=true;$("#done").hidden=true;$("#send").disabled=false;
+  const sv=$("#v5 svg"),dr=sv.querySelector(".drop");dr.style.transform="translate(150px,470px)";setTimeout(()=>{moveDrop(sv,300,500);setTimeout(()=>moveDrop(sv,300,150),1400);setTimeout(()=>moveDrop(sv,430,90),2800)},300)};
+
+/* ---------- ٥. الإنهاء والحفظ ---------- */
+$("#showModel").onclick=()=>{$("#model").hidden=!$("#model").hidden};
+$("#send").onclick=()=>{const t=$("#txt").value.trim();if(t.length<10){$("#txt").focus();$("#txt").placeholder="اكتب جملة أو جملتين على الأقل…";return}
+  LOG.text=t;$("#send").disabled=true;$("#done").hidden=false;$("#model").hidden=false;save()};
+$("#again").onclick=()=>{LOG.root=[];LOG.stem=[];LOG.hairsWhy=null;LOG.stoma={};LOG.why=null;LOG.start=Date.now();show(0);$("#v0").innerHTML=plantSVG()};
+
+let fdb=null;try{if(window.DURUS_FB&&window.DURUS_FB.apiKey&&window.firebase){if(!firebase.apps.length)firebase.initializeApp(window.DURUS_FB);fdb=firebase.firestore()}}catch(e){fdb=null}
+const STU=(()=>{try{return JSON.parse(localStorage.getItem("durus:stu")||"null")}catch(e){return null}})();
+function save(){const note=$("#saveNote");
+  try{localStorage.setItem("explore:water",JSON.stringify({done:1,at:Date.now()}))}catch(e){}
+  if(window.__T){note.textContent="وضع المعاينة: لا تُحفظ المهمّة.";return}
+  if(!STU||!STU.code||!fdb){note.textContent="سجّل دخولك من الصفحة الرئيسية للمنصة لتُحفظ مهمّتك ويراها معلمك.";return}
+  const mission={done:1,root:LOG.root.slice(0,6),stem:LOG.stem.slice(0,6),hairsWhy:LOG.hairsWhy,stoma:LOG.stoma,why:LOG.why,text:LOG.text.slice(0,500),mins:Math.round((Date.now()-LOG.start)/60000)};
+  note.textContent="جارٍ حفظ مهمّتك…";
+  fdb.collection("durus_results").doc("explore_water__r"+STU.code).set({lesson:"explore_water",sid:"r"+STU.code,name:STU.name,cls:STU.cls,code:String(STU.code),scores:{mission:mission},updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+   .then(()=>{note.textContent="✓ حُفظت مهمّتك ويراها معلمك."}).catch(()=>{note.textContent="تعذّر الحفظ الآن. تحقق من الاتصال ثم اضغط «أنهِ المهمّة» مرة أخرى.";$("#send").disabled=false})}
+})();
+</script>
+</body>
+</html>
