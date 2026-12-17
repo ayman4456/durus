@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورقة عمل «نافس» للطباعة · مِجهر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#1d7a4f;--g2:#1f5f99;--ink:#14232e;--ink2:#4a5a66;--line:#cdd8d2;--soft:#eef5f1}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eeeb;color:var(--ink);font-family:"Tajawal",Tahoma,sans-serif}
+.ctl{max-width:900px;margin:0 auto;padding:16px}
+.ctl h1{font-size:24px;margin:6px 0 4px}.ctl .sub{color:var(--ink2);margin:0 0 12px}
+.box{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.box h3{margin:0 0 8px;font-size:17px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;flex:1;min-width:170px}
+input,select{font:inherit;font-weight:500;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.chk{flex-direction:row;align-items:center;gap:8px;min-width:0;flex:none;font-weight:600}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;max-height:340px;overflow:auto}
+.ls label{flex-direction:row;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:600;min-width:0;cursor:pointer}
+.ls label.on{border-color:var(--g1);background:var(--soft)}.ls small{color:var(--ink2);font-weight:500;margin-inline-start:auto;white-space:nowrap}
+.btn{font:800 17px "Tajawal",Tahoma,sans-serif;border:0;border-radius:12px;padding:10px 22px;cursor:pointer;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.msg{color:#b4232a;font-weight:700}
+details summary{cursor:pointer;font-weight:800}
+.top a{color:var(--g2);font-weight:700;text-decoration:none}
+
+/* ===== صفحة A4 ===== */
+.sheet{width:210mm;margin:14px auto;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.12);padding:0 0 10mm}
+.hd{background:linear-gradient(to left,#4caf6a 0%,#3a9a8a 38%,#2f7fc0 100%);color:#fff;padding:7mm 10mm 8mm;display:flex;align-items:center;gap:6mm;border-bottom-left-radius:18mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hd .moe{display:flex;flex-direction:column;align-items:flex-start;padding-inline-end:6mm;border-inline-end:.6mm solid rgba(255,255,255,.85)}
+.hd .moe b{font-size:19pt;font-weight:900;line-height:1.2}.hd .moe small{font-size:9pt;letter-spacing:.2px;font-family:Arial,sans-serif;opacity:.95}
+.hd .moe img{max-height:18mm;max-width:46mm}
+.hd .r{font-size:14pt;font-weight:800;line-height:1.55}
+.hd .l{margin-inline-start:auto;text-align:left;font-size:9.5pt;line-height:1.7;opacity:.95}
+.ttl{margin:5mm 10mm 0;display:flex;align-items:center;gap:4mm}
+.ttl h2{margin:0;font-size:17pt;font-weight:900;line-height:1.4}
+.ttl .tag{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff;border-radius:99px;padding:1mm 4mm;font-size:10pt;font-weight:800;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.stu{margin:4mm 10mm 2mm;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;border:1.5px solid var(--g1);border-radius:3mm;overflow:hidden}
+.stu div{padding:2.5mm 3mm;border-left:1px solid var(--line);font-size:11pt;font-weight:800;color:var(--g1);min-height:13mm}
+.stu div:last-child{border-left:0}.stu span{display:block;color:var(--ink);font-weight:500;font-size:10pt;margin-top:4mm;border-bottom:1px dotted #9aa}
+.ins{margin:2mm 10mm 3mm;font-size:10.5pt;color:var(--ink2)}
+.qs{margin:0 10mm}
+.q{break-inside:avoid;page-break-inside:avoid;border-bottom:1px solid var(--line);padding:3mm 0}
+.q .t{display:flex;gap:3mm;font-size:12pt;line-height:1.85;font-weight:600}
+.q .n{flex:none;width:8mm;height:8mm;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.q .lv{font-size:8.5pt;color:var(--ink2);font-weight:600;margin-inline-start:2mm}
+.q .o{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 6mm;margin:2mm 11mm 0 0;font-size:11.5pt}
+.q .o.one{grid-template-columns:1fr}
+.q .o div{display:flex;align-items:center;gap:2.5mm;line-height:1.7}
+.q .o b{flex:none;width:6.5mm;height:6.5mm;border:1.5px solid var(--g2);border-radius:50%;display:grid;place-items:center;font-size:9.5pt;color:var(--g2)}
+.q img{max-height:55mm;width:auto!important;max-width:100%}
+.q svg{max-width:100%}
+.ft{margin:4mm 10mm 0;display:flex;justify-content:space-between;font-size:9pt;color:var(--ink2)}
+.key{margin:4mm 10mm;display:grid;grid-template-columns:repeat(5,1fr);gap:2mm}
+.key div{border:1px solid var(--line);border-radius:2mm;padding:1.5mm 2mm;font-size:11pt;text-align:center}.key b{color:var(--g1)}
+@media print{
+  @page{size:A4;margin:8mm 0}
+  body{background:#fff}.ctl{display:none}
+  .sheet{box-shadow:none;margin:0 auto;width:auto;padding:0}
+  .sheet+.sheet{page-break-before:always;break-before:page}
+}
+@media screen and (max-width:820px){.sheet{transform-origin:top right;width:210mm;zoom:.5}}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <div class="top"><a href="index.html?t=1">‹ لوحة المعلم</a></div>
+  <h1>🖨️ ورقة عمل «نافس» للطباعة</h1>
+  <p class="sub">اختر الدروس، فتُجمع أسئلة «نافس» الخاصة بها في ورقة عمل بترويسة المدرسة، وفيها خانة لاسم الطالب وصفه ودرجته، وورقة إجابات منفصلة للمعلم.</p>
+
+  <div class="box">
+    <h3>١. المادة والدروس</h3>
+    <div class="row" style="margin-bottom:8px">
+      <label style="flex:0 0 200px">المادة<select id="subj"><option value="sci">العلوم</option><option value="math">الرياضيات</option></select></label>
+      <button class="btn alt" id="all" type="button">تحديد الكل</button><button class="btn alt" id="none" type="button">إلغاء التحديد</button>
+    </div>
+    <div class="ls" id="ls"></div>
+  </div>
+
+  <div class="box">
+    <h3>٢. بيانات الورقة</h3>
+    <div class="row">
+      <label>عنوان الورقة<input id="ttl" placeholder="تدريبات «نافس»"></label>
+      <label style="flex:0 0 160px">الصف<input id="cls" placeholder="السادس"></label>
+      <label class="chk"><input type="checkbox" id="showLv" checked> إظهار مستوى السؤال</label>
+      <label class="chk"><input type="checkbox" id="key" checked> ورقة إجابات للمعلم</label>
+    </div>
+    <details style="margin-top:10px" id="setBox"><summary>⚙️ بيانات الترويسة (مشتركة مع التقارير الرسمية، وتُحفظ على هذا الجهاز)</summary>
+      <div class="row" style="margin-top:8px">
+        <label>إدارة التعليم<input id="sDir" placeholder="الإدارة العامة للتعليم بمنطقة مكة المكرمة"></label>
+        <label>مكتب التعليم<input id="sOff" placeholder="مكتب التعليم بـ…"></label>
+        <label>المدرسة<input id="sSch" placeholder="اسم المدرسة"></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label>العام الدراسي<input id="sYear" placeholder="١٤٤٨هـ"></label>
+        <label>الفصل الدراسي<input id="sTerm" placeholder="الفصل الدراسي الأول"></label>
+        <label>معلم المادة<input id="sTch" placeholder="اسم المعلم"></label>
+      </div>
+      <div class="row" style="margin-top:8px"><label>الشعار (صورة)<input id="sLogo" type="file" accept="image/*"></label><button class="btn alt" id="sLogoX" type="button">إزالة الشعار</button><button class="btn alt" id="sSave" type="button">حفظ البيانات</button></div>
+    </details>
+  </div>
+
+  <div class="row" style="margin:12px 0"><button class="btn" id="print" type="button">🖨️ اطبع ورقة العمل</button><span class="msg" id="msg"></span></div>
+  <p class="sub">المعاينة:</p>
+</div>
+<div id="out"></div>
+
+<script src="nafes-data.js"></script><script src="nafes-math6.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),ND=window.NAFES_DATA||{};
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SCI=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6"],MATH=["math6l1"].concat(window.MATH6_INDEX||[]);
+const LV=["معرفة","تطبيق","استدلال"],LET=["أ","ب","ج","د","هـ"];
+const SK="mijhar:school";let SET={};try{SET=JSON.parse(localStorage.getItem(SK))||{}}catch(e){}
+const F={sDir:"dir",sOff:"off",sSch:"sch",sYear:"year",sTerm:"term",sTch:"tch"};
+Object.keys(F).forEach(id=>$("#"+id).value=SET[F[id]]||"");if(!SET.sch)$("#setBox").open=true;
+$("#sSave").onclick=()=>{Object.keys(F).forEach(id=>SET[F[id]]=$("#"+id).value.trim());try{localStorage.setItem(SK,JSON.stringify(SET))}catch(e){alert("تعذّر الحفظ؛ قد يكون الشعار كبيرًا جدًا.")}draw()};
+$("#sLogo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,300/im.height);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);SET.logo=c.toDataURL("image/png");$("#sSave").click()};im.src=r.result};r.readAsDataURL(f)};
+$("#sLogoX").onclick=()=>{delete SET.logo;$("#sSave").click()};
+
+let sj="sci";try{const v=JSON.parse(localStorage.getItem("durus:subj")||"null");if(v==="math")sj="math"}catch(e){}
+$("#subj").value=sj;const SEL=new Set();
+function list(){const L=($("#subj").value==="math"?MATH:SCI).filter(k=>ND[k]);SEL.clear();
+  $("#ls").innerHTML=L.map(k=>'<label data-k="'+k+'"><input type="checkbox" value="'+k+'"> '+esc(ND[k].title)+'<small>'+ar(ND[k].Q.length)+' أسئلة</small></label>').join("");draw()}
+$("#subj").onchange=list;
+$("#ls").onchange=e=>{const c=e.target;if(c.checked)SEL.add(c.value);else SEL.delete(c.value);c.closest("label").classList.toggle("on",c.checked);draw()};
+$("#all").onclick=()=>{document.querySelectorAll("#ls input").forEach(c=>{c.checked=true;SEL.add(c.value);c.closest("label").classList.add("on")});draw()};
+$("#none").onclick=()=>{document.querySelectorAll("#ls input").forEach(c=>{c.checked=false;c.closest("label").classList.remove("on")});SEL.clear();draw()};
+["ttl","cls","showLv","key"].forEach(id=>$("#"+id).addEventListener("input",draw));
+
+function head(){const moe=SET.logo?'<img src="'+SET.logo+'" alt="وزارة التعليم">':'<b>وزارة التعليم</b><small>Ministry of Education</small>';
+  const subj=$("#subj").value==="math"?"الرياضيات":"العلوم";
+  return '<div class="hd"><div class="moe">'+moe+'</div><div class="r">'+esc(SET.dir||"الإدارة العامة للتعليم بمنطقة مكة المكرمة")+(SET.off?'<br>'+esc(SET.off):"")+'<br>'+esc(SET.sch||"اسم المدرسة")+'</div><div class="l">المادة: '+subj+'<br>الصف: '+esc($("#cls").value.trim()||"السادس")+'<br>'+esc(SET.year||"١٤٤٨هـ")+' · '+esc(SET.term||"الفصل الدراسي الأول")+'</div></div>'}
+function draw(){const ks=($("#subj").value==="math"?MATH:SCI).filter(k=>SEL.has(k));
+  if(!ks.length){$("#out").innerHTML="";$("#msg").textContent="";return}
+  const Q=[];ks.forEach(k=>ND[k].Q.forEach(q=>Q.push({k,q})));
+  const T=$("#ttl").value.trim()||"تدريبات «نافس»",showLv=$("#showLv").checked,N=Q.length;
+  const lessons=ks.map(k=>ND[k].title).join(" · ");
+  let h='<div class="sheet">'+head()+
+   '<div class="ttl"><h2>'+esc(T)+'</h2><span class="tag">'+ar(N)+' سؤالًا</span></div>'+
+   '<div class="ins">الدروس: '+esc(lessons)+'</div>'+
+   '<div class="stu"><div>اسم الطالب<span>&nbsp;</span></div><div>الصف<span>&nbsp;</span></div><div>التاريخ<span>&nbsp;</span></div><div>الدرجة<span>&nbsp;/ '+ar(N)+'</span></div></div>'+
+   '<div class="ins">ظلّل دائرة الإجابة الصحيحة لكل سؤال.</div><div class="qs">'+
+   Q.map((x,i)=>{const long=x.q.o.some(o=>String(o).replace(/<[^>]+>/g,"").length>34||/<table|<img|<svg/.test(o));
+     return '<div class="q"><div class="t"><span class="n">'+ar(i+1)+'</span><div>'+x.q.q+(showLv?'<span class="lv">('+LV[x.q.lv]+')</span>':'')+'</div></div><div class="o'+(long?" one":"")+'">'+x.q.o.map((o,j)=>'<div><b>'+LET[j]+'</b><span>'+o+'</span></div>').join("")+'</div></div>'}).join("")+
+   '</div><div class="ft"><span>'+(SET.tch?"معلم المادة: "+esc(SET.tch):"")+'</span><span>منصة «مِجهر»</span></div></div>';
+  if($("#key").checked)h+='<div class="sheet">'+head()+'<div class="ttl"><h2>ورقة الإجابات — '+esc(T)+'</h2><span class="tag">للمعلم</span></div><div class="ins">الدروس: '+esc(lessons)+'</div><div class="key">'+
+   Q.map((x,i)=>'<div>'+ar(i+1)+' ← <b>'+LET[x.q.a]+'</b></div>').join("")+'</div><div class="ft"><span></span><span>منصة «مِجهر»</span></div></div>';
+  $("#out").innerHTML=h;$("#msg").textContent=""}
+$("#print").onclick=()=>{if(!SEL.size){$("#msg").textContent="اختر درسًا واحدًا على الأقل.";return}window.print()};
+list();
+})();
+</script>
+</body>
+</html>
