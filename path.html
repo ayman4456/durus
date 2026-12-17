@@ -44,7 +44,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th{background:var(--n
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="nafes-data.js"></script>
+<script src="nafes-data.js"></script><script src="nafes-math6.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),app=$("#app");const AR="٠١٢٣٤٥٦٧٨٩",ar=v=>String(v==null?"":v).replace(/\d/g,d=>AR[d]);
@@ -101,7 +101,7 @@ function result(showAnswers){const C=MY.nafesClass,N=MY.nafes||{},les=N.les||{};
   const cls=p=>p>=80?"good":p>=60?"mid":"bad";
   const weak=Object.keys(les).filter(k=>les[k]<80).sort((a,b)=>les[a]-les[b]);
   app.innerHTML='<div class="card"><div class="big">'+ar(C.got)+' / '+ar(C.total)+'</div><div style="text-align:center">نسبتك <b class="'+cls(C.pct)+'">'+ar(C.pct)+'٪</b>'+(N.lv?' · معرفة '+(N.lv[0]==null?"—":ar(N.lv[0])+"٪")+' · تطبيق '+(N.lv[1]==null?"—":ar(N.lv[1])+"٪")+' · استدلال '+(N.lv[2]==null?"—":ar(N.lv[2])+"٪"):"")+'</div></div>'+
-    '<div class="card"><h3 style="margin:0 0 6px">نتيجتك في كل درس</h3><table><tr><th>الدرس</th><th>النسبة</th><th></th></tr>'+Object.keys(les).map(k=>'<tr><td>'+esc(ND[k]?ND[k].title:k)+'</td><td><b class="'+cls(les[k])+'">'+ar(les[k])+'٪</b></td><td>'+(les[k]<80&&FILE[k]?'<a href="'+FILE[k]+'#plan">راجِع الدرس</a>':'✅')+'</td></tr>').join("")+'</table>'+
+    '<div class="card"><h3 style="margin:0 0 6px">نتيجتك في كل درس</h3><table><tr><th>الدرس</th><th>النسبة</th><th></th></tr>'+Object.keys(les).map(k=>'<tr><td>'+esc(ND[k]?ND[k].title:k)+'</td><td><b class="'+cls(les[k])+'">'+ar(les[k])+'٪</b></td><td>'+(les[k]<80?(FILE[k]?'<a href="'+FILE[k]+'#plan">راجِع الدرس</a>':'راجِعه مع معلمك'):'✅')+'</td></tr>').join("")+'</table>'+
     (weak.length?'<p>📌 <b>خطتك:</b> ابدأ بمراجعة «'+esc(ND[weak[0]].title)+'»، ثم افتح صفحة الخطة العلاجية في الكتاب.</p>':'<p>🌟 أداء متقن في كل الدروس!</p>')+'</div>'+
     (showAnswers&&C.det?'<div class="card"><h3 style="margin:0 0 6px">مراجعة الإجابات</h3>'+Q.map((x,n)=>'<div class="q"><div class="meta"><span>'+ar(n+1)+'</span><span>'+esc(ND[x.k].title)+'</span><span>'+LV[x.q.lv]+'</span></div><div class="qt">'+x.q.q+'</div><div class="opts">'+x.q.o.map((o,j)=>'<div class="opt'+(j===x.q.a?" right":"")+'">'+["أ","ب","ج","د"][j]+'. '+o+'</div>').join("")+'</div>'+(C.det[n]?'<div class="good">✓ أجبت صحيحًا</div>':'<div class="bad">✗ راجع هذا السؤال</div>')+'</div>').join("")+'</div>':'<div class="card note">تظهر الإجابات الصحيحة بعد انتهاء وقت المسار.</div>')+
     '<div style="text-align:center"><a class="btn gold" href="index.html">العودة إلى المنصة</a></div>'}
