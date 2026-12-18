@@ -116,5 +116,37 @@ const D=window.NAFES_DATA=window.NAFES_DATA||{},ORD=[];
 Object.keys(S).forEach((k,i)=>{const s=S[k],h=HIDE[k]||[];
   const Q=s.Q.map((x,n)=>({lv:x[0],std:0,q:x[1],o:x[2],a:x[3],ref:s.code+" س"+(n+1),n:n+1})).filter(x=>h.indexOf(x.n)<0);
   const id="math3_"+k;D[id]={title:"معيار "+N[i]+": "+NAMES[k],subj:"الرياضيات",index:1,Q:Q,DOM:["رياضيات"],SUB:SUBS,STDS:[{code:s.code,dom:0,sub:s.sub,t:s.t}]};ORD.push(id)});
-window.MATH3_INDEX=ORD;
+/* توزيع الأسئلة على دروس الفصل الدراسي الأول (فهرس كتاب الرياضيات) — كل سؤال في درس واحد */
+const LES=[
+ ["1_1","١-١","الجبر: الأنماط العددية",["s6.1","s6.2","s6.6"]],
+ ["1_3","١-٣","القيمة المنزلية ضمن الألوف",["s1.1","s1.3"]],
+ ["1_4","١-٤","القيمة المنزلية ضمن عشرات الألوف",["s1.2","s1.4"]],
+ ["1_6","١-٦","ترتيب الأعداد",["s1.6"]],
+ ["2_1","٢-١","الجبر: خصائص الجمع",["s7.1"]],
+ ["2_2","٢-٢","تقدير نواتج الجمع",["s5.1","s1.5"]],
+ ["2_4","٢-٤","جمع الأعداد المكونة من رقمين",["s3.2"]],
+ ["2_5","٢-٥","مهارة حل المسألة: استعمال الخطوات الأربع",["s7.6"]],
+ ["3_2","٣-٢","تقدير نواتج الطرح",["s5.2","s5.3"]],
+ ["3_3","٣-٣","مهارة حل المسألة: معقولية الجواب",["s3.5"]],
+ ["3_4","٣-٤","طرح الأعداد المكونة من ٣ أرقام مع إعادة التجميع",["s3.1"]],
+ ["3_5","٣-٥","الطرح مع وجود الأصفار",["s3.3","s3.6"]],
+ ["3_6","٣-٦","تحديد العملية المناسبة",["s3.4","s7.3","s8.5"]],
+ ["4_1","٤-١","الشبكات وعملية الضرب",["s4.1","s8.3"]],
+ ["4_3","٤-٣","الضرب في ٤",["s8.4"]],
+ ["4_5","٤-٥","الضرب في ٥",["s5.5"]],
+ ["4_7","٤-٧","استقصاء حل المسألة",["s8.6"]],
+ ["4_8","٤-٨","الضرب في الصفر وفي الواحد",["s7.2","s7.4"]],
+ ["5_1","٥-١","الضرب في ٣",["s4.5"]],
+ ["5_2","٥-٢","الضرب في ٦",["s4.3"]],
+ ["5_3","٥-٣","خطة حل المسألة: البحث عن نمط",["s6.3","s6.4","s6.5"]],
+ ["5_7","٥-٧","الجبر: الخاصية التجميعية",["s5.4"]]];
+const USED={},LORD=[];
+LES.forEach(([id,num,name,refs])=>{const items=refs.map(r=>{const [s,n]=r.split("."),d=D["math3_"+s];const q=d&&d.Q.find(x=>x.n===+n);return q?{s,q,st:d.STDS[0]}:null}).filter(Boolean);if(!items.length)return;
+  const codes=[];items.forEach(x=>{if(codes.indexOf(x.st.code)<0)codes.push(x.st.code)});
+  const k="math3_l"+id;D[k]={title:num+" "+name,subj:"الرياضيات",index:1,DOM:["رياضيات"],SUB:SUBS,STDS:codes.map(c=>Object.assign({},items.find(x=>x.st.code===c).st)),
+    Q:items.map(x=>{USED[x.s+"."+x.q.n]=1;return Object.assign({},x.q,{std:codes.indexOf(x.st.code)})})};LORD.push(k)});
+/* أسئلة الفصل الثاني: تبقى بطاقات معايير حتى يصل فهرسه */
+const SORD=[];ORD.forEach(k=>{const s=k.split("_")[1],d=D[k];const rest=d.Q.filter(q=>!USED[s+"."+q.n]);if(!rest.length)return;
+  const k2=k+"_f2";D[k2]=Object.assign({},d,{title:"الفصل الثاني · "+d.title,Q:rest});SORD.push(k2)});
+window.MATH3_INDEX=LORD.concat(SORD);
 })();
