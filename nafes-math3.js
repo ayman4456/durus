@@ -145,6 +145,9 @@ LES.forEach(([id,num,name,refs])=>{const items=refs.map(r=>{const [s,n]=r.split(
   const codes=[];items.forEach(x=>{if(codes.indexOf(x.st.code)<0)codes.push(x.st.code)});
   const k="math3_l"+id;D[k]={title:num+" "+name,subj:"الرياضيات",index:1,DOM:["رياضيات"],SUB:SUBS,STDS:codes.map(c=>Object.assign({},items.find(x=>x.st.code===c).st)),
     Q:items.map(x=>{USED[x.s+"."+x.q.n]=1;return Object.assign({},x.q,{std:codes.indexOf(x.st.code)})})};LORD.push(k)});
+/* الكتب التفاعلية: كل كتاب يقرأ أسئلة درسه بمعرّف الكتاب (للتقارير والإحصاءات) */
+const BOOKS3={"math3l1_1":"1_1"};
+Object.keys(BOOKS3).forEach(b=>{const d=D["math3_l"+BOOKS3[b]];if(d)D[b]=Object.assign({},d,{title:d.title.replace(/^\S+\s/,"")})});
 /* أسئلة الفصل الثاني: تبقى بطاقات معايير حتى يصل فهرسه */
 const SORD=[];ORD.forEach(k=>{const s=k.split("_")[1],d=D[k];const rest=d.Q.filter(q=>!USED[s+"."+q.n]);if(!rest.length)return;
   const k2=k+"_f2";D[k2]=Object.assign({},d,{title:"الفصل الثاني · "+d.title,Q:rest});SORD.push(k2)});
