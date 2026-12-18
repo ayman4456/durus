@@ -63,6 +63,7 @@ td.m{background:color-mix(in srgb,var(--ok) 20%,var(--card))}td.n{background:col
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="grade.js?v=1218"></script>
 <script src="nafes-data.js"></script><script src="nafes-math6.js"></script><script src="nafes-read6.js?v=1218"></script><script src="nafes-read6-skills.js?v=1218"></script>
 <script>
 (function(){
@@ -136,7 +137,7 @@ auth.onAuthStateChanged(u=>{
   if(!u){app.innerHTML='<div class="card setup"><h2 style="margin:0;color:var(--brand)">دخول المعلم</h2><input type="email" id="em" placeholder="البريد الإلكتروني"><input type="password" id="pw" placeholder="كلمة المرور"><button class="btn primary" id="li">دخول</button><div class="msg" id="lm"></div></div>';
     const go=()=>auth.signInWithEmailAndPassword(document.getElementById("em").value.trim(),document.getElementById("pw").value).catch(()=>document.getElementById("lm").textContent="البريد أو كلمة المرور غير صحيحة.");
     document.getElementById("li").onclick=go;document.getElementById("pw").onkeydown=e=>{if(e.key==="Enter")go()};return}
-  db.collection("durus_roster").get().then(s=>{window.__ros=s.docs.map(d=>d.data());classes=[...new Set(window.__ros.map(x=>x.cls))].sort((a,b)=>a.localeCompare(b,"ar"));if(!ST)setup()}).catch(()=>{classes=[];if(!ST)setup()});
+  db.collection("durus_roster").get().then(s=>{window.__ros=s.docs.map(d=>d.data());classes=[...new Set(window.__ros.map(x=>x.cls))].filter(c=>!window.MJG||MJG.clsOk(c,MJG.ofId(new URLSearchParams(location.search).get("l")))).sort((a,b)=>a.localeCompare(b,"ar"));if(!ST)setup()}).catch(()=>{classes=[];if(!ST)setup()});
 });
 })();
 </script>

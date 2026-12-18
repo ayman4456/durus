@@ -73,6 +73,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="grade.js?v=1218"></script>
 <script>
 (function(){
 const P=new URLSearchParams(location.search),lesson=P.get("l")||"cells6",app=document.getElementById("app");
@@ -91,7 +92,7 @@ function draw(B,demo){
   let when="";try{const d=B.at&&B.at.toDate?B.at.toDate():B.at?new Date(B.at):null;if(d)when=d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
   const item=(x,extra)=>'<div class="it"><span class="rk">'+(x.rank<=3?medal(x.rank):ar(x.rank))+'</span><span class="nm">'+esc(x.name)+'<small>'+cn(x.cls)+(extra||"")+'</small></span>'+(B.showPct&&x.pct!=null?'<span class="badge">'+pc(x.pct)+'</span>':'')+'</div>';
   app.innerHTML='<header class="hero"><div class="cup">🏆</div><h1>لوحة الشرف</h1><div class="sub">المتميزون في «نافس» · '+(/^math/.test(lesson)?"الرياضيات":"العلوم")+' · الصف السادس</div>'+
-    '<select id="lsel" aria-label="اختر الدرس">'+LESSONS.map(l=>'<option value="'+l[0]+'"'+(l[0]===lesson?" selected":"")+'>'+l[1]+'</option>').join("")+'</select>'+(when?'<div class="when">آخر تحديث: '+when+'</div>':'')+'</header>'+
+    '<select id="lsel" aria-label="اختر الدرس">'+LESSONS.filter(l=>!window.MJG||MJG.idOk(l[0],MJG.ofId(lesson))).map(l=>'<option value="'+l[0]+'"'+(l[0]===lesson?" selected":"")+'>'+l[1]+'</option>').join("")+'</select>'+(when?'<div class="when">آخر تحديث: '+when+'</div>':'')+'</header>'+
    '<div class="wrap">'+(demo?'<div class="demo">نسخة تجريبية بأسماء مولّدة للعرض فقط</div>':'')+
    '<nav class="tabs"><button data-s="s1" class="on">🥇 الأبطال</button><button data-s="s2">🏫 الفصول</button><button data-s="s3">🏠 المنزل</button></nav>'+
    '<section class="sec on" id="s1"><div class="card"><div class="h">🎯 أبطال تحدي «نافس» الصفي</div>'+

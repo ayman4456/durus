@@ -86,11 +86,13 @@ td{padding:2.2mm 3mm;border-top:1px solid var(--line)}tr:nth-child(even) td{back
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="grade.js?v=1218"></script>
 <script src="nafes-data.js"></script><script src="nafes-math6.js"></script><script src="nafes-read6.js?v=1218"></script><script src="nafes-read6-skills.js?v=1218"></script>
 <script src="mijhar-data.js"></script>
 <script>
 (function(){
 const {ar,esc,ORDER,TITLE,pct,mean,band,sortCls,hijri}=MJ;const $=s=>document.querySelector(s);
+const TCH=()=>{const L=$("#rL")?$("#rL").value:"";let sj=L&&L[0]==="@"?L.slice(1):L?(/^math/.test(L)?"math":/^(lang|read)/.test(L)?"lang":"sci"):null;if(!sj){try{sj=JSON.parse(localStorage.getItem("durus:subj")||"null")}catch(e){}}return (window.MJG&&sj&&MJG.tchGet(sj))||SET.tch||""};
 const SK="mijhar:school";let SET={};try{SET=JSON.parse(localStorage.getItem(SK))||{}}catch(e){}
 const F={sDir:"dir",sOff:"off",sSch:"sch",sYear:"year",sTerm:"term",sTch:"tch",sPri:"pri"};
 Object.keys(F).forEach(id=>$("#"+id).value=SET[F[id]]||"");
@@ -113,7 +115,7 @@ function page(kind,title,info,summary,body){
    '<div class="bd"><div class="kind">'+kind+'</div><h1 class="ttl">'+title+'</h1><div class="lines"><i></i><i></i></div>'+
    '<div class="info">'+info.map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("")+'</div>'+
    '<div class="sum"><h4>خلاصة تحليلية</h4><p>'+summary+'</p></div>'+body+'</div>'+
-   '<div class="ft"><div><small>معلم المادة</small><b>'+esc(SET.tch||"")+'</b><div class="sig"></div></div><div><small>مدير المدرسة</small><b>'+esc(SET.pri||"")+'</b><div class="sig"></div></div></div></div>'}
+   '<div class="ft"><div><small>معلم المادة</small><b>'+esc(TCH())+'</b><div class="sig"></div></div><div><small>مدير المدرسة</small><b>'+esc(SET.pri||"")+'</b><div class="sig"></div></div></div></div>'}
 const tbl=(h,rows)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join("")+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</table>';
 const cls=p=>p==null?"":p>=80?"good":p>=60?"mid":"bad";
 const P=p=>p==null?"—":'<span class="'+cls(p)+'">'+ar(p)+'٪</span>';

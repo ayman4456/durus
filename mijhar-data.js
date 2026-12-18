@@ -29,7 +29,10 @@ function demo(){const cls=["6/1","6/2","6/3"],R=[],S=[];let seed=7;const rnd=()=
         updatedAt:{toMillis:()=>Date.now()-Math.floor(rnd()*20)*864e5}})})}});
   const SV=S.slice(0,24).map(x=>({lesson:"survey_mijhar",name:x.name,cls:x.cls,code:x.code,survey:{role:"student",a:SURVEY.student.map(()=>rnd()<.7?2:rnd()<.6?1:0),txt:""}}));const TS=[0,1,2].map(i=>({_id:"survey__d"+i,survey:{role:"teacher",a:SURVEY.teacher.map(()=>rnd()<.6?5:4)}}));return {roster:S,results:R,classquiz:[],survey:SV,tsurvey:TS,demo:true}}
 
-function load(cb,onNeedLogin){
+/* الصف: يعرض كل صف (الثالث / السادس) طلابه ودروسه فقط */
+function byGrade(d){if(!window.MJG)return d;const g=MJG.get(),cOk=x=>!x||!x.cls||MJG.clsOk(x.cls,g),lOk=x=>MJG.idOk(x.lesson,g)&&cOk(x);
+  return Object.assign({},d,{grade:g,roster:(d.roster||[]).filter(cOk),results:(d.results||[]).filter(lOk),classquiz:(d.classquiz||[]).filter(lOk),survey:(d.survey||[]).filter(cOk),explore:(d.explore||[]).filter(cOk)})}
+function load(cb0,onNeedLogin){const cb=d=>cb0(byGrade(d));
   const P=new URLSearchParams(location.search);
   if(P.get("demo")==="1"||!(window.DURUS_FB&&window.DURUS_FB.apiKey&&window.firebase)){setTimeout(()=>cb(demo()),0);return}
   if(!firebase.apps.length)firebase.initializeApp(window.DURUS_FB);
@@ -43,5 +46,5 @@ const SURVEY={
   sAxes:["التشويق","الفهم","مهارات «نافس»","الثقة والاستعداد","التشخيص","العلاج","الدافعية","الاستدامة"],
   teacher:["أسهمت المنصة في رفع مستوى الطلاب في مهارات «نافس».","زادت المنصة دافعية الطلاب ومشاركتهم في التعلم.","وفّرت التقارير والتشخيص معلومات واضحة عن مستوى الطالب.","المنصة سهلة الاستخدام للطالب والمعلم.","أؤيد تعميم المبادرة على مواد وصفوف أخرى."],
   sLabels:["غير موافق","محايد","موافق"],tLabels:["غير موافق بشدة","غير موافق","محايد","موافق","موافق بشدة"]};
-window.MJ={SURVEY,ar,esc,ORDER,TITLE,SUBJ,inL,LOPTS,pct,mean,band,sortCls,hijri,load,ND};
+window.MJ={SURVEY,ar,esc,ORDER:window.MJG?ORDER.filter(k=>MJG.idOk(k)):ORDER,TITLE,SUBJ,inL,LOPTS,pct,mean,band,sortCls,hijri,load,ND};
 })();

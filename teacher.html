@@ -84,6 +84,7 @@ input[type=text]{border:1.5px solid var(--line);background:var(--card);border-ra
   <section class="card" id="subjCard" hidden>
     <h2>اختر مادتك</h2>
     <p class="hint">تظهر لك دروس مادتك ونتائجها وأدواتها فقط.</p>
+    <p class="hint" id="gNote"></p>
     <div class="subjs" id="subjs"></div>
   </section>
 
@@ -155,6 +156,7 @@ input[type=text]{border:1.5px solid var(--line);background:var(--card);border-ra
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="grade.js?v=1218"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 (function(){
@@ -182,14 +184,15 @@ let db=null,auth=null,rows=[],unsub=null,lesson=Object.keys(LESSONS)[0];
 /* ---- المادة: لكل معلم لوحته ---- */
 const SUBJS=[{id:"sci",t:"معلم العلوم",n:"العلوم",ic:"🔬"},{id:"math",t:"معلم الرياضيات",n:"الرياضيات",ic:"📐"},{id:"lang",t:"معلم لغتي",n:"لغتي",ic:"📖"}];
 const subjOf=k=>/^math/.test(k)?"math":/^(lang|read)/.test(k)?"lang":"sci";
-const KEYS=sj=>Object.keys(LESSONS).filter(k=>subjOf(k)===sj);
+const GR=MJG.get();MJG.set(GR);const LG=()=>lesson&&LESSONS[lesson]?MJG.ofId(lesson):GR;
+const KEYS=sj=>Object.keys(LESSONS).filter(k=>subjOf(k)===sj&&MJG.idOk(k,GR));
 const okS=x=>SUBJS.some(y=>y.id===x&&KEYS(x).length);
 let SUBJ=new URLSearchParams(location.search).get("s");
 if(!okS(SUBJ)){try{SUBJ=JSON.parse(localStorage.getItem("durus:subj")||"null")}catch(e){SUBJ=null}}
 if(!okS(SUBJ))SUBJ=null;
-$("#subjs").innerHTML=SUBJS.map(x=>{const n=KEYS(x.id).length;return '<button data-subj="'+x.id+'"'+(n?"":" disabled")+'><i>'+x.ic+'</i><b>'+x.t+'</b><span>'+(n?ar(n)+" "+(n===1?"درس":n===2?"درسان":"دروس"):"قريبًا")+'</span></button>'}).join("");
-function fillLessons(){const ks=SUBJ?KEYS(SUBJ):Object.keys(LESSONS);$("#lessonSel").innerHTML=ks.map(k=>'<option value="'+k+'">'+LESSONS[k].title+'</option>').join("");if(ks.indexOf(lesson)<0)lesson=ks[0];$("#lessonSel").value=lesson;
-  const S=SUBJS.find(x=>x.id===SUBJ);$("#topH").textContent="لوحة المعلم · "+(S?S.n:"الكتب التفاعلية")}
+$("#gNote").innerHTML="الصف: <b>"+MJG.name(GR)+" الابتدائي</b>"+(Object.keys(LESSONS).some(k=>MJG.idOk(k,GR))?"":" — لا توجد دروس لهذا الصف بعد.")+' <a href="index.html?t=1">تغيير الصف</a>';$("#subjs").innerHTML=SUBJS.map(x=>{const n=KEYS(x.id).length;return '<button data-subj="'+x.id+'"'+(n?"":" disabled")+'><i>'+x.ic+'</i><b>'+x.t+'</b><span>'+(n?ar(n)+" "+(n===1?"درس":n===2?"درسان":"دروس"):"قريبًا")+'</span></button>'}).join("");
+function fillLessons(){const ks=SUBJ?KEYS(SUBJ):Object.keys(LESSONS).filter(k=>MJG.idOk(k,GR));$("#lessonSel").innerHTML=ks.map(k=>'<option value="'+k+'">'+LESSONS[k].title+'</option>').join("");if(ks.indexOf(lesson)<0)lesson=ks[0];$("#lessonSel").value=lesson;
+  const S=SUBJS.find(x=>x.id===SUBJ);$("#topH").textContent="لوحة المعلم · "+(S?S.n+" · "+MJG.name(GR):"الكتب التفاعلية")}
 fillLessons();
 const pct=s=>s&&s.total?Math.round(s.got/s.total*100):null;
 const avg=a=>{const v=a.filter(x=>x!=null);return v.length?Math.round(v.reduce((p,c)=>p+c,0)/v.length):null};
@@ -216,14 +219,14 @@ function honorData(){const L=LESSONS[lesson],per=+$("#hnPer").value,top=+$("#hnT
   const H=pick(r=>r.nafesHome&&r.nafesHome.best!=null?Object.assign(base(r),{pct:r.nafesHome.best,mast:0,n:r.nafesHome.n||1}):null);
   const cmp=(a,b)=>b.pct-a.pct||b.mast-a.mast||a.t-b.t;
   const rank=(arr,n,extra)=>{let out=[],rk=0,prev=null;arr.filter(x=>x.pct>=min).sort(cmp).forEach(x=>{if(!prev||x.pct!==prev.pct||x.mast!==prev.mast)rk++;prev=x;if(rk<=n)out.push(Object.assign({name:x.name,cls:x.cls,pct:showPct?x.pct:null,rank:rk},extra?extra(x):{}))});return out};
-  const clsSet=[...new Set(C.map(x=>x.cls).concat(ROSTER.map(x=>x.cls)))].sort((a,b)=>a.localeCompare(b,"ar"));
+  const clsSet=[...new Set(C.map(x=>x.cls).concat(ROSTER.map(x=>x.cls)))].filter(c=>MJG.clsOk(c,LG())).sort((a,b)=>a.localeCompare(b,"ar"));
   const classes=clsSet.map(c=>{const cs=C.filter(x=>x.cls===c),imp=cs.filter(x=>x.pre!=null&&x.pct-x.pre>=20).sort((a,b)=>(b.pct-b.pre)-(a.pct-a.pre)||cmp(a,b))[0];
     return {cls:c,n:cs.length,top:rank(cs,per),imp:imp?{name:imp.name,from:showPct?imp.pre:null,to:showPct?imp.pct:null}:null}}).filter(c=>c.n>0);
   let cmpCls=clsSet.map(c=>{const cs=C.filter(x=>x.cls===c),tot=rosCount(c),avgv=cs.length?Math.round(cs.reduce((s,x)=>s+x.pct,0)/cs.length):null,part=tot?Math.min(100,Math.round(cs.length/tot*100)):null;
     return {cls:c,n:cs.length,total:tot||null,avg:avgv,part:part,index:avgv==null?null:part==null?avgv:Math.round(avgv*part/100)}}).filter(x=>x.index!=null).sort((a,b)=>b.index-a.index);
   let rk=0,pv=null;cmpCls.forEach(x=>{if(x.index!==pv)rk++;pv=x.index;x.rank=rk});
   return {lesson:lesson,title:L.title,showPct:showPct,n:C.length,classMode:useClass,grade:rank(C,top),classes:classes,home:rank(H,top,x=>({tries:x.n})),cmp:cmpCls}}
-function renderHonor(){const L=LESSONS[lesson];$("#hnCard").hidden=!L.nafes;if(!L.nafes)return;HB=honorData();
+function renderHonor(){const L=LESSONS[lesson];if(!L)return;$("#hnCard").hidden=!L.nafes;if(!L.nafes)return;HB=honorData();
   const nm=(a,g)=>a.length?a.map(x=>ar(x.rank)+". "+esc(x.name)+(g?" ("+esc(x.cls)+")":"")+(x.pct!=null?" — "+ar(x.pct)+"٪":"")+(x.tries?" · المحاولات: "+ar(x.tries):"")).join("<br>"):"لا يوجد بعد";
   $("#hnPrev").innerHTML='<div><b>🏫 المنافسة بين الفصول</b><br>'+(HB.cmp.length?HB.cmp.map(c=>ar(c.rank)+". فصل "+esc(c.cls)+" — المؤشر "+ar(c.index)+" (متوسط "+ar(c.avg)+"٪"+(c.part!=null?"، مشاركة "+ar(c.part)+"٪":"")+")").join("<br>"):"لا يوجد بعد")+'</div>'+
     '<div><b>أبطال تحدي «نافس» الصفي ('+ar(HB.n)+' طالبًا)</b><br>'+nm(HB.grade,1)+'</div>'+
@@ -232,12 +235,13 @@ function renderHonor(){const L=LESSONS[lesson];$("#hnCard").hidden=!L.nafes;if(!
 
 /* ---------- كشف الطلاب ---------- */
 let XL=null;
-function rosRender(){const cl=[...new Set(ROSTER.map(x=>x.cls))].sort((a,b)=>a.localeCompare(b,"ar"));
+function rosRender(){let cl=[...new Set(ROSTER.map(x=>x.cls))].sort((a,b)=>a.localeCompare(b,"ar"));
+  const clA=cl;{const g=LG();cl=cl.filter(c=>MJG.clsOk(c,g))}
   const chk=new Set([...document.querySelectorAll("#sessCls input:checked")].map(i=>i.value)),first=!document.querySelector("#sessCls input");
   $("#sessCls").innerHTML=cl.length?cl.map(c=>'<label><input type="checkbox" value="'+esc(c)+'"'+(first||chk.has(c)?" checked":"")+'> '+esc(c)+'</label>').join(""):'<span class="hint">ارفع الكشف أولًا</span>';
   const cq=$("#cqCls").value;$("#cqCls").innerHTML=cl.length?cl.map(c=>'<option'+(c===cq?" selected":"")+'>'+esc(c)+'</option>').join(""):'<option value="">ارفع الكشف أولًا</option>';
   const seen={},dups=[];ROSTER.slice().sort((a,b)=>((a.at&&a.at.toMillis?a.at.toMillis():0)-(b.at&&b.at.toMillis?b.at.toMillis():0))||a.code.localeCompare(b.code)).forEach(x=>{const k=x.cls+"|"+x.name;if(seen[k])dups.push(x);else seen[k]=1});
-  $("#rosList").innerHTML=(dups.length?'<div class="sess-state" style="border-color:var(--bad)"><b style="color:var(--bad)">⚠ يوجد '+ar(dups.length)+' اسمًا مكررًا في الكشف</b> (غالبًا من الضغط على زر الحفظ مرتين). يُبقى لكل طالب رمزه الأول ويُحذف المكرر.<div class="row" style="margin-top:6px"><button class="btn primary" id="dupDel">حذف المكرر ('+ar(dups.length)+')</button></div></div>':'')+(cl.length?cl.map(c=>{const st=ROSTER.filter(x=>x.cls===c).sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+  $("#rosList").innerHTML=(dups.length?'<div class="sess-state" style="border-color:var(--bad)"><b style="color:var(--bad)">⚠ يوجد '+ar(dups.length)+' اسمًا مكررًا في الكشف</b> (غالبًا من الضغط على زر الحفظ مرتين). يُبقى لكل طالب رمزه الأول ويُحذف المكرر.<div class="row" style="margin-top:6px"><button class="btn primary" id="dupDel">حذف المكرر ('+ar(dups.length)+')</button></div></div>':'')+(clA.length?clA.map(c=>{const st=ROSTER.filter(x=>x.cls===c).sort((a,b)=>a.name.localeCompare(b.name,"ar"));
     return '<details class="ros-cls"><summary><span class="sp">فصل '+esc(c)+' ('+ar(st.length)+' طالبًا)</span><button class="btn" data-print="'+esc(c)+'">طباعة البطاقات</button></summary><div class="tbl"><table><tr><th>الاسم</th><th>الرمز</th><th></th></tr>'+
       st.map(x=>'<tr><td>'+esc(x.name)+'</td><td class="cd">'+esc(x.code)+'</td><td><button class="xdel" title="حذف" data-del="'+esc(x.code)+'">✕</button></td></tr>').join("")+'</table></div></details>'}).join(""):'<p class="hint">لا يوجد كشف بعد.</p>');
   const dd=$("#dupDel");if(dd)dd.onclick=()=>{if(!confirm("حذف "+dups.length+" رمزًا مكررًا؟ يبقى لكل طالب رمز واحد."))return;dd.disabled=true;dd.textContent="جارٍ الحذف…";
@@ -298,21 +302,21 @@ function printCards(c){const st=ROSTER.filter(x=>x.cls===c).sort((a,b)=>a.name.l
 const untilMs=()=>LIVE&&LIVE.until?(LIVE.until.toMillis?LIVE.until.toMillis():+LIVE.until):0;
 const liveCls=()=>LIVE?(LIVE.classes||(LIVE.cls?[LIVE.cls]:[])):[];
 const fmtT=ms=>{try{return new Date(ms).toLocaleString("ar-SA",{weekday:"long",hour:"numeric",minute:"2-digit"})}catch(e){return ""}};
-function sessRender(){const L=LESSONS[lesson];$("#sessCard").hidden=!L.nafes;$("#cqCard").hidden=!L.nafes;if(!L.nafes)return;
+function sessRender(){const L=LESSONS[lesson];if(!L)return;$("#sessCard").hidden=!L.nafes;$("#cqCard").hidden=!L.nafes;if(!L.nafes)return;
   const u=untilMs(),open=!!(LIVE&&LIVE.open&&Date.now()<u),CL=liveCls(),R=rows.filter(r=>r.lesson===lesson);
   $("#sessStart").hidden=open;$("#sessEnd").hidden=!open;document.querySelectorAll("#sessCls input").forEach(i=>{i.disabled=open;if(open)i.checked=CL.indexOf(i.value)>=0});$("#sessDur").disabled=open;
-  const cl=[...new Set(ROSTER.map(x=>x.cls))].sort((a,b)=>a.localeCompare(b,"ar"));
+  const cl=[...new Set(ROSTER.map(x=>x.cls))].filter(c=>MJG.clsOk(c,LG())).sort((a,b)=>a.localeCompare(b,"ar"));
   const line=c=>{const d=R.filter(r=>r.cls===c&&r.nafesClass),codes=new Set(d.map(r=>r.code)),miss=ROSTER.filter(x=>x.cls===c&&!codes.has(x.code)),a=d.length?Math.round(d.reduce((s,r)=>s+r.nafesClass.pct,0)/d.length):null;
     return '<div><b>فصل '+esc(c)+'</b>: سلّم '+ar(d.length)+' من '+ar(rosCount(c))+(a!=null?' · متوسط '+ar(a)+'٪':'')+(open&&CL.indexOf(c)>=0&&miss.length?'<details><summary class="miss">لم يسلّموا بعد ('+ar(miss.length)+')</summary><span class="miss">'+miss.map(x=>esc(x.name)).join("، ")+'</span></details>':'')+'</div>'};
   $("#sessState").innerHTML=(open?'<span class="on">● تحدي «نافس» الصفي مفتوح لـ '+CL.map(c=>"فصل "+esc(c)).join("، ")+'</span> — ينتهي '+fmtT(u):(LIVE&&CL.length&&u?'انتهى آخر تحدٍّ صفي ('+CL.map(esc).join("، ")+') '+fmtT(LIVE.endedAt&&LIVE.endedAt.toMillis?LIVE.endedAt.toMillis():LIVE.endedAt||u)+'.':'لا يوجد تحدٍّ صفي مفتوح الآن.'))+(cl.length?cl.map(line).join(""):'');
   cqRender()}
 let CQ=[],cqUnsub=null;
-function cqRender(){const by={};CQ.filter(x=>x.lesson===lesson).forEach(x=>{const t=x.at&&x.at.toMillis?x.at.toMillis():0;if(!by[x.cls]||by[x.cls]._t<t)by[x.cls]=Object.assign({_t:t},x)});
+function cqRender(){if(!LESSONS[lesson])return;const by={};CQ.filter(x=>x.lesson===lesson).forEach(x=>{const t=x.at&&x.at.toMillis?x.at.toMillis():0;if(!by[x.cls]||by[x.cls]._t<t)by[x.cls]=Object.assign({_t:t},x)});
   const L=["معرفة","تطبيق","استدلال"],ks=Object.keys(by).sort((a,b)=>a.localeCompare(b,"ar"));
   $("#cqRes").innerHTML=ks.length?ks.map(c=>{const x=by[c];return '<div><b>فصل '+esc(c)+': '+ar(x.pct)+'٪</b>'+(x.present?' ('+ar(x.present)+' حاضرًا)':'')+'<br>'+L.map((l,i)=>l+' '+(x.lv[i]==null?'—':ar(x.lv[i])+'٪')).join(" · ")+'<br><span class="miss">'+(x._t?fmtT(x._t):'')+'</span></div>'}).join(""):''}
 setInterval(()=>{if(LIVE)sessRender()},60000);
-function liveWatch(){if(liveUnsub){liveUnsub();liveUnsub=null}if(demo||!db)return;liveUnsub=db.collection("durus_live").doc(lesson).onSnapshot(d=>{LIVE=d.exists?d.data():null;sessRender()},()=>{})}
-function render(){
+function liveWatch(){if(liveUnsub){liveUnsub();liveUnsub=null}if(demo||!db||!LESSONS[lesson])return;liveUnsub=db.collection("durus_live").doc(lesson).onSnapshot(d=>{LIVE=d.exists?d.data():null;sessRender()},()=>{})}
+function render(){if(!LESSONS[lesson])return;
   const cls=$("#clsSel").value,R=rows.filter(r=>r.lesson===lesson&&(!cls||r.cls===cls));
   const classes=[...new Set(rows.filter(r=>r.lesson===lesson).map(r=>r.cls))].sort();
   const cur=$("#clsSel").value;$("#clsSel").innerHTML='<option value="">كل الفصول</option>'+classes.map(c=>'<option'+(c===cur?" selected":"")+'>'+esc(c)+'</option>').join("");
@@ -392,7 +396,7 @@ $("#hnPub").addEventListener("click",()=>{if(!HB)return;
    .then(()=>{$("#hnMsg").textContent="✓ نُشرت اللوحة، وتتحدّث عند كل نشر جديد.";$("#hnLink").innerHTML='رابط اللوحة للطلاب: <a href="'+honorURL()+'" target="_blank">'+honorURL()+'</a>'})
    .catch(()=>$("#hnMsg").textContent="تعذّر النشر: تحقّق من قواعد Firestore.")});
 $("#subjs").addEventListener("click",e=>{const b=e.target.closest("[data-subj]");if(!b||b.disabled)return;SUBJ=b.dataset.subj;try{localStorage.setItem("durus:subj",JSON.stringify(SUBJ))}catch(err){}
-  fillLessons();LIVE=null;liveWatch();$("#clsSel").value="";$("#subjCard").hidden=true;$("#dash").hidden=false;$("#subjChg").hidden=false;render();sessRender();history.replaceState(null,"","?s="+SUBJ+(demo?"&demo=1":"")+location.hash)});
+  fillLessons();LIVE=null;liveWatch();$("#clsSel").value="";$("#subjCard").hidden=true;$("#dash").hidden=false;$("#subjChg").hidden=false;render();sessRender();history.replaceState(null,"","?s="+SUBJ+"&g="+GR+(demo?"&demo=1":"")+location.hash)});
 $("#subjChg").addEventListener("click",()=>{$("#dash").hidden=true;$("#subjCard").hidden=false;$("#subjChg").hidden=true});
 if(demo){startDemo();if(!SUBJ){$("#dash").hidden=true;$("#subjCard").hidden=false}else $("#subjChg").hidden=false;return}
 if(!(window.DURUS_FB&&window.DURUS_FB.apiKey&&window.firebase)){$("#cfgCard").hidden=false;return}

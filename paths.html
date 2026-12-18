@@ -42,7 +42,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--nav
 </style>
 </head>
 <body>
-<header><h1>🧭 مسار نافس</h1><p>تحدٍّ تدريبي يجمع أسئلة «نافس» لعدة دروس تختارها، ويُرسل لفصولك بضغطة.</p></header>
+<header><h1>🧭 مسار نافس <small id="gNm" style="font-size:.55em;opacity:.9"></small></h1><p>تحدٍّ تدريبي يجمع أسئلة «نافس» لعدة دروس تختارها، ويُرسل لفصولك بضغطة.</p></header>
 <div class="wrap">
   <div id="demoNote" class="demo" hidden>⚠️ وضع تجريبي: لا يُحفظ شيء ولا يُرسل للطلاب.</div>
   <div class="card" id="login" hidden><h2>دخول المعلم</h2><label class="f">البريد<input id="em" type="email" autocomplete="username"></label><label class="f">كلمة المرور<input id="pw" type="password" autocomplete="current-password"></label><button class="btn pri" id="go">دخول</button><div class="msg" id="lm"></div></div>
@@ -69,12 +69,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--nav
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="grade.js?v=1218"></script>
 <script src="nafes-data.js"></script><script src="nafes-math6.js"></script><script src="nafes-read6.js?v=1218"></script><script src="nafes-read6-skills.js?v=1218"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);const AR="٠١٢٣٤٥٦٧٨٩",ar=v=>String(v==null?"":v).replace(/\d/g,d=>AR[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ND=window.NAFES_DATA||{};const ORDER=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6","math6l1"].concat(window.MATH6_INDEX||[],window.READ6_INDEX||[]).filter(k=>ND[k]).filter(k=>{let sj=null;try{sj=JSON.parse(localStorage.getItem("durus:subj")||"null")}catch(e){}const kj=/^math/.test(k)?"math":/^(lang|read)/.test(k)?"lang":"sci";return !sj||sj===kj});
+const ND=window.NAFES_DATA||{};document.getElementById("gNm").textContent="· الصف "+MJG.name()+" الابتدائي";const ORDER=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6","math6l1"].concat(window.MATH6_INDEX||[],window.READ6_INDEX||[]).filter(k=>ND[k]&&MJG.idOk(k)).filter(k=>{let sj=null;try{sj=JSON.parse(localStorage.getItem("durus:subj")||"null")}catch(e){}const kj=/^math/.test(k)?"math":/^(lang|read)/.test(k)?"lang":"sci";return !sj||sj===kj});
 const LV=["معرفة","تطبيق","استدلال"];
 const toMs=v=>!v?0:typeof v==="number"?v:v.toMillis?v.toMillis():v.seconds?v.seconds*1000:0;
 const P=new URLSearchParams(location.search),DEMO=P.get("demo")==="1"||!(window.DURUS_FB&&window.DURUS_FB.apiKey&&window.firebase);
@@ -86,9 +87,9 @@ function boot(){
     $("#login").hidden=true;db.collection("durus_roster").get().then(s=>{ROSTER=s.docs.map(d=>Object.assign({code:d.id},d.data()));show()});
     db.collection("durus_live").where("type","==","path").onSnapshot(s=>{PATHS=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>toMs(b.startedAt||b.created)-toMs(a.startedAt||a.created));list()})})}
 function show(){$("#app").hidden=false;
-  $("#lessons").innerHTML=ORDER.map(k=>{const D=ND[k],lv=[0,1,2].map(i=>D.Q.filter(q=>q.lv===i).length);return '<label class="ls" data-l="'+k+'"><input type="checkbox" value="'+k+'"><span><b>'+esc(D.title)+'</b><small>'+ar(D.Q.length)+' أسئلة · معرفة '+ar(lv[0])+' · تطبيق '+ar(lv[1])+' · استدلال '+ar(lv[2])+'</small></span></label>'}).join("");
+  $("#lessons").innerHTML=ORDER.map(k=>{const D=ND[k],lv=[0,1,2].map(i=>D.Q.filter(q=>q.lv===i).length);return '<label class="ls" data-l="'+k+'"><input type="checkbox" value="'+k+'"><span><b>'+esc(D.title)+'</b><small>'+ar(D.Q.length)+' أسئلة · معرفة '+ar(lv[0])+' · تطبيق '+ar(lv[1])+' · استدلال '+ar(lv[2])+'</small></span></label>'}).join("")+(ORDER.length?"":"<p>لا توجد دروس «نافس» للصف "+MJG.name()+" بعد.</p>");
   $("#lessons").onchange=e=>{const c=e.target;if(c.checked)SEL.add(c.value);else SEL.delete(c.value);c.closest(".ls").classList.toggle("on",c.checked);sum()};
-  const cs=[...new Set(ROSTER.map(r=>r.cls))].filter(Boolean).sort((a,b)=>String(a).localeCompare(String(b),"ar",{numeric:true}));
+  const cs=[...new Set(ROSTER.map(r=>r.cls))].filter(c=>c&&MJG.clsOk(c)).sort((a,b)=>String(a).localeCompare(String(b),"ar",{numeric:true}));
   $("#classes").innerHTML=cs.length?cs.map(c=>'<span class="chip" data-c="'+esc(c)+'">'+esc(c)+'</span>').join(""):'<span style="color:var(--bad)">ارفع كشف الطلاب أولًا من لوحة المعلم.</span>';
   $("#classes").onclick=e=>{const c=e.target.closest("[data-c]");if(!c)return;const v=c.dataset.c;if(CLS.has(v))CLS.delete(v);else CLS.add(v);c.classList.toggle("on");sum()};
   $("#send").onclick=send;sum();if(DEMO)list()}
@@ -105,7 +106,7 @@ function send(){const ls=ORDER.filter(k=>SEL.has(k)),m=$("#sm");m.className="msg
   db.collection("durus_live").doc(id).set(Object.assign(data,{startedAt:firebase.firestore.FieldValue.serverTimestamp(),until:firebase.firestore.Timestamp.fromMillis(Date.now()+h*3600e3),by:auth.currentUser.email}))
    .then(()=>{m.className="ok";m.textContent="✓ أُرسل المسار، ويظهر الآن للطلاب في المنصة.";SEL.clear();CLS.clear();show()}).catch(()=>{m.textContent="تعذّر الإرسال. تحقّق من الاتصال."}).then(()=>$("#send").disabled=false)}
 function list(){if(!PATHS.length){$("#list").textContent="لا توجد مسارات بعد.";return}const now=Date.now();
-  $("#list").innerHTML=PATHS.map(p=>{const open=p.open&&now<toMs(p.until);return '<div class="path"><div class="row"><span class="t" style="flex:1">'+esc(p.title)+'</span><span class="st '+(open?"open":"closed")+'">'+(open?"مفتوح":"مغلق")+'</span></div><div class="m">'+(p.lessons||[]).map(k=>ND[k]?ND[k].title:k).map(esc).join(" · ")+'<br>الفصول: '+(p.classes||[]).map(esc).join("، ")+' · '+ar(p.qn||0)+' سؤالًا'+(open?' · يُغلق '+new Date(toMs(p.until)).toLocaleString("ar-SA",{weekday:"long",hour:"numeric",minute:"2-digit"}):"")+'</div><div class="row" style="margin-top:6px"><button class="btn gold" data-r="'+p.id+'">📊 النتائج</button>'+(open?'<button class="btn danger" data-x="'+p.id+'">إغلاق المسار</button>':'')+'</div></div>'}).join("");
+  $("#list").innerHTML=PATHS.filter(p=>!(p.classes||[]).length||(p.classes||[]).some(c=>MJG.clsOk(c))).map(p=>{const open=p.open&&now<toMs(p.until);return '<div class="path"><div class="row"><span class="t" style="flex:1">'+esc(p.title)+'</span><span class="st '+(open?"open":"closed")+'">'+(open?"مفتوح":"مغلق")+'</span></div><div class="m">'+(p.lessons||[]).map(k=>ND[k]?ND[k].title:k).map(esc).join(" · ")+'<br>الفصول: '+(p.classes||[]).map(esc).join("، ")+' · '+ar(p.qn||0)+' سؤالًا'+(open?' · يُغلق '+new Date(toMs(p.until)).toLocaleString("ar-SA",{weekday:"long",hour:"numeric",minute:"2-digit"}):"")+'</div><div class="row" style="margin-top:6px"><button class="btn gold" data-r="'+p.id+'">📊 النتائج</button>'+(open?'<button class="btn danger" data-x="'+p.id+'">إغلاق المسار</button>':'')+'</div></div>'}).join("");
   $("#list").onclick=e=>{const r=e.target.closest("[data-r]"),x=e.target.closest("[data-x]");
     if(x&&confirm("إغلاق المسار الآن؟ لن يستطيع الطلاب التسليم بعده.")){if(DEMO){DEMOSTORE.live[x.dataset.x].open=false;PATHS.find(p=>p.id===x.dataset.x).open=false;list()}else db.collection("durus_live").doc(x.dataset.x).update({open:false,until:firebase.firestore.Timestamp.fromMillis(Date.now())})}
     if(r)results(PATHS.find(p=>p.id===r.dataset.r))}}

@@ -110,6 +110,9 @@ h2{font-size:21px;font-weight:700;margin:0 0 4px;line-height:1.5}
 .subj button b{font-size:19px}.subj button span{font-size:14px;color:var(--muted)}.subj button i{font-style:normal;font-size:28px}
 .subj button:hover,.subj button:focus-visible{border-color:var(--green)}
 .subj button[disabled]{opacity:.55;cursor:default}
+.gsw{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 4px}.gsw b{font-size:16px}
+.gsw button{flex-direction:row;padding:8px 18px;border-radius:99px;font-weight:800;font-size:16px}.gsw button.on{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+.tname{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:15px}.tname input{flex:1;min-width:180px;max-width:320px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line,#d5ddcc);font:inherit;background:var(--card,#fff);color:inherit}.tname small{color:var(--muted);width:100%}
 .live.s-open,.live.s-done{border-inline-start-color:var(--ok)}.live.s-open .ic{background:var(--green-l)}
 .live.s-wait{border-inline-start-color:var(--warn)}
 .live.s-home{border-inline-start-color:var(--gold)}
@@ -252,11 +255,11 @@ footer b{color:var(--ink);font-weight:600}
       </a>
 
       <div id="sPaths"></div><div id="sSurvey"></div>
-      <div class="sec">
+      <div class="sec g6only">
         <div class="sec-h"><h2>كتب الصف السادس</h2><span>العلوم</span></div>
         <div class="books" id="shelf6"></div>
       </div>
-      <div class="sec">
+      <div class="sec g6only">
         <div class="sec-h"><h2>كتب الصف السادس</h2><span>الرياضيات</span></div>
         <div class="books" id="shelfM6"></div>
       </div>
@@ -290,8 +293,9 @@ footer b{color:var(--ink);font-weight:600}
     </div>
 
     <div id="tHome" hidden>
-      <div class="hello"><h2 id="tHead">أدوات المعلم</h2><span class="who" id="tWho"></span><button class="link" id="tSubjChg" hidden>تغيير المادة</button><button class="link" id="tOut">تسجيل الخروج</button></div>
+      <div class="hello"><h2 id="tHead">أدوات المعلم</h2><span class="who" id="tWho"></span><button class="link" id="tSubjChg" hidden>تغيير المادة أو الصف</button><button class="link" id="tOut">تسجيل الخروج</button></div>
       <div class="subj" id="tSubj"></div>
+      <label class="tname" id="tName" hidden>✍️ <b>اسمك كما يظهر في التقارير وأوراق العمل:</b><input id="tNameIn" placeholder="مثال: أ. محمد أحمد" maxlength="60"><small id="tNameMsg">يُحفظ على هذا الجهاز لهذه المادة وهذا الصف.</small></label>
       <div class="tools" id="tTools">
         <a class="card tool wide" href="teacher.html">
           <span class="ti"><i>🟢</i>تحدي «نافس» الصفي</span>
@@ -396,6 +400,7 @@ footer b{color:var(--ink);font-weight:600}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="grade.js?v=1218"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
@@ -450,10 +455,11 @@ const when=ms=>{try{return new Date(ms).toLocaleString("ar-SA",{weekday:"long",h
 const NFL=[{id:"resources6",file:"resources-book.html",pfx:"er6",t:"موارد الأرض والحفاظ عليها"},{id:"ecosys6",file:"ecosystems-book.html",pfx:"ce6",t:"مقارنة الأنظمة البيئية"},{id:"foodchain6",file:"foodchain-book.html",pfx:"fc6",t:"السلاسل والشبكات الغذائية وهرم الطاقة"},{id:"digestion6",file:"digestion-book.html",pfx:"dg1",t:"الهضم والإخراج والتنفس والدوران"},{id:"microbes6",file:"microbes-book.html",pfx:"mc6",t:"المخلوقات الحية الدقيقة"},{id:"plants6",file:"plants-book.html",pfx:"pl6",t:"عمليات الحياة في النباتات"},{id:"cells6",file:"cells6-book.html",pfx:"c6l2",t:"الخلية النباتية والخلية الحيوانية"},{id:"heredity6",file:"heredity-book.html",pfx:"hr6",t:"الوراثة والصفات"},{id:"math6l1",file:"math1-1-book.html",pfx:"m6l1",t:"الخطوات الأربع لحل المسألة"},{id:"lang6l1",file:"lang1-abubakr-book.html",pfx:"lg6l1",t:"أبو بكر الصديق رضي الله عنه"}];
 let STU=LS.get("durus:stu",null),LIVES={},LIVE=null,MY=null,MYS={},HON=null,liveSubs=[],fails=0,lockUntil=0,CUR=NFL[0];
 const clsOf=L=>L?(L.classes||(L.cls?[L.cls]:[])):[];
+const SNFL=()=>STU?NFL.filter(l=>MJG.idOk(l.id,MJG.ofCls(STU.cls))):NFL;
 function pickLesson(){ // الدرس الأقرب للطالب: اختبار مفتوح لفصله، ثم آخر اختبار لفصله، ثم آخر درس
   if(!STU)return NFL[0];const now=Date.now();let best=null,bs=-1;
-  NFL.forEach((l,i)=>{const L=LIVES[l.id];if(!L)return;const inW=clsOf(L).indexOf(STU.cls)>=0,u=untilMs(L),sc=(L.open&&inW&&now<u?3e13:0)+(inW?u||1:0);if(sc>bs){bs=sc;best=l}});
-  return best||NFL[0]}
+  SNFL().forEach((l,i)=>{const L=LIVES[l.id];if(!L)return;const inW=clsOf(L).indexOf(STU.cls)>=0,u=untilMs(L),sc=(L.open&&inW&&now<u?3e13:0)+(inW?u||1:0);if(sc>bs){bs=sc;best=l}});
+  return best||SNFL()[0]||null}
 function bookStu(){}
 function studentView(){
   if(DEMO&&!STU){STU={name:"سارة أحمد",cls:"6/1",code:"0000",demo:1};LIVES={heredity6:{open:true,classes:["6/1","6/2"],until:Date.now()+(5*60+20)*60000,homeOpen:[]}};HON={cmp:[{cls:"6/2",rank:1},{cls:"6/1",rank:2}],grade:[{name:"سارة أحمد",cls:"6/1",rank:3}],home:[]};CUR=pickLesson();LIVE=LIVES[CUR.id]}
@@ -476,19 +482,20 @@ function signOutStu(){LS.del("durus:stu");try{Object.keys(localStorage).filter(k
 $("#sSwitch").onclick=()=>{signOutStu();studentView();$("#sCode").value="";$("#sCode").focus()};
 /* الدروس التي تظهر للطالب: كل تحدٍّ مفتوح لفصله، وكل تحدٍّ انتهى لفصله خلال ٧ أيام؛ وإن لم يوجد شيء فالدرس الأقرب */
 function shown(){if(!STU)return [];const now=Date.now(),out=[];
-  NFL.forEach(l=>{const L=LIVES[l.id];if(!L)return;const inW=clsOf(L).indexOf(STU.cls)>=0||(L.homeOpen||[]).indexOf(STU.cls)>=0,u=untilMs(L);if(!inW)return;
+  SNFL().forEach(l=>{const L=LIVES[l.id];if(!L)return;const inW=clsOf(L).indexOf(STU.cls)>=0||(L.homeOpen||[]).indexOf(STU.cls)>=0,u=untilMs(L);if(!inW)return;
     const open=L.open&&now<u&&clsOf(L).indexOf(STU.cls)>=0;if(open||now-u<7*864e5)out.push({l,open,u})});
   out.sort((a,b)=>(b.open-a.open)||(a.open?a.u-b.u:b.u-a.u));
-  return out.length?out.map(x=>x.l):[pickLesson()]}
-function choose(){const n=pickLesson();if(n!==CUR||!LIVE){CUR=n;MY=null;HON=null;honor();}LIVE=LIVES[CUR.id]||null;mine()}
-function honor(){if(!db)return;db.collection("durus_honor").doc(CUR.id).get().then(d=>{HON=d.exists?d.data():null;honorRender()}).catch(()=>{})}
+  const pl=pickLesson();return out.length?out.map(x=>x.l):pl?[pl]:[]}
+function choose(){const n=pickLesson();if(!n){CUR=null;LIVE=null;MY=null;liveRender();return}if(n!==CUR||!LIVE){CUR=n;MY=null;HON=null;honor();}LIVE=LIVES[CUR.id]||null;mine()}
+function honor(){if(!db||!CUR)return;db.collection("durus_honor").doc(CUR.id).get().then(d=>{HON=d.exists?d.data():null;honorRender()}).catch(()=>{})}
 function watch(){if(!db||liveSubs.length)return;
-  NFL.forEach(l=>liveSubs.push(db.collection("durus_live").doc(l.id).onSnapshot(d=>{LIVES[l.id]=d.exists?d.data():null;choose()},()=>{choose()})));honor()}
+  SNFL().forEach(l=>liveSubs.push(db.collection("durus_live").doc(l.id).onSnapshot(d=>{LIVES[l.id]=d.exists?d.data():null;choose()},()=>{choose()})));honor()}
 function mine(){if(!STU||!db){liveRender();return}
   const ls=shown();liveRender();
   ls.forEach(l=>db.collection("durus_results").doc(l.id+"__r"+STU.code).get().then(d=>{MYS[l.id]=d.exists?d.data():null;if(l===CUR)MY=MYS[l.id];liveRender()}).catch(()=>{MYS[l.id]=null;liveRender()}))}
 function liveRender(){if(!STU){return}
-  $("#sLive").innerHTML=shown().map(card).join("");$("#sHonor").href="honor.html?l="+CUR.id}
+  if(!SNFL().length)CUR=null;const sh=shown();$("#sLive").innerHTML=sh.length?sh.map(card).join(""):'<div class="card live s-wait"><span class="ic">📚</span><h3>دروسك قادمة قريبًا<small>الصف '+MJG.name(MJG.ofCls(STU.cls))+' الابتدائي</small></h3><p>يضيف معلمك دروسك وتحديات «نافس» قريبًا.</p></div>';if(CUR)$("#sHonor").href="honor.html?l="+CUR.id;$("#sHonor").style.display=CUR?"":"none";
+  const xc=document.querySelector("a.xcard");const g6=MJG.ofCls(STU.cls)==="6";if(xc)xc.style.display=g6?"":"none";document.querySelectorAll(".g6only").forEach(e=>e.style.display=g6?"":"none")}
 function card(CUR){const LIVE=LIVES[CUR.id]||null,MY=MYS[CUR.id]||null;
   const u=untilMs(LIVE),CL=clsOf(LIVE),inWin=CL.indexOf(STU.cls)>=0,now=Date.now(),open=!!(LIVE&&LIVE.open&&inWin&&now<u);
   const OWN=(function(){try{const o=localStorage.getItem(CUR.pfx+":__owner");return o===null||o===String(STU.code)}catch(e){return false}})(),C=(MY&&MY.nafesClass)||(OWN?LS.get(CUR.pfx+":nfClass",null):null),H=MY&&MY.nafesHome;
@@ -499,7 +506,7 @@ function card(CUR){const LIVE=LIVES[CUR.id]||null,MY=MYS[CUR.id]||null;
   else if(open){s="open";ic="🟢";t="تحدي «نافس» الصفي مفتوح الآن";p='لك محاولة واحدة. يُغلق بعد <span class="clock">'+left(u-now)+'</span> ('+when(u)+").";btn="ابدأ التحدي"}
   else if(LIVE&&((LIVE.homeOpen||[]).indexOf(STU.cls)>=0||(inWin&&now>=u))){s="home";ic="🏠";t="تدرّب في المنزل";p="انتهى تحدي «نافس» الصفي. تدرّب الآن بمحاولات مفتوحة، وكل محاولة تُحسب في «أبطال التدريب المنزلي»."}
   else{s="wait";ic="🔒";t="تحدي «نافس» لم يبدأ بعد";p="يفتحه معلمك قريبًا. حتى ذلك الحين اقرأ الدرس وحلّ أنشطته.";btn="افتح الكتاب"}
-  const sj=/^math/.test(CUR.id)?"الرياضيات":"العلوم";
+  const sj=/^math/.test(CUR.id)?"الرياضيات":/^(lang|read)/.test(CUR.id)?"لغتي":"العلوم";
   return '<div class="card live s-'+s+'"><span class="ic">'+ic+'</span><h3>'+t+'<small>'+sj+' · '+CUR.t+'</small></h3><a class="btn solid go" href="'+CUR.file+(s==="wait"||s==="lock"?"":"#nafes")+'">'+btn+'</a><p>'+p+'</p></div>'}
 function honorRender(){const e=$("#hTxt");if(!HON){e.textContent="المتميزون في تدريب «نافس» والمنافسة بين الفصول";return}
   let t="";if(STU){const c=(HON.cmp||[]).find(x=>x.cls===STU.cls);if(c)t="فصلك "+esc(STU.cls)+" في المركز "+ar(c.rank)+" بين الفصول. ";
@@ -513,18 +520,21 @@ let tInit=false,ROS=[],RES=[],CQ=[],TLS={},TCUR=NFL[0];
 const SUBJS=[{id:"sci",t:"معلم العلوم",ic:"🔬"},{id:"math",t:"معلم الرياضيات",ic:"📐"},{id:"lang",t:"معلم لغتي",ic:"📖"}];
 const subjOf=id=>/^math/.test(id)?"math":/^(lang|read)/.test(id)?"lang":"sci";
 let TSUBJ=LS.get("durus:subj",null);if(!SUBJS.some(x=>x.id===TSUBJ))TSUBJ=null;
-const TNFL=()=>NFL.filter(l=>subjOf(l.id)===TSUBJ);
-function subjRender(){const box=$("#tSubj"),has=!!TSUBJ,cnt=id=>NFL.filter(l=>subjOf(l.id)===id).length+(id==="lang"?17:0);
+let TG=MJG.get();
+const TNFL=()=>NFL.filter(l=>subjOf(l.id)===TSUBJ&&MJG.idOk(l.id,TG));
+function subjRender(){const box=$("#tSubj"),has=!!TSUBJ,cnt=id=>NFL.filter(l=>subjOf(l.id)===id&&MJG.idOk(l.id,TG)).length+(id==="lang"&&TG==="6"?17:0);
   box.hidden=has;
-  box.innerHTML='<p class="sub" style="grid-column:1/-1;margin:0">اختر مادتك لتظهر لك دروسها وأدواتها فقط:</p>'+SUBJS.map(x=>{const n=cnt(x.id);return '<button data-subj="'+x.id+'"'+(n?"":" disabled")+'><i>'+x.ic+'</i><b>'+x.t+'</b><span>'+(n?(x.id==="lang"?"درس و١٧ تدريب قراءة":ar(n)+" "+(n===1?"درس":n===2?"درسان":"دروس")):"قريبًا")+'</span></button>'}).join("");
+  box.innerHTML='<div class="gsw"><b>الصف:</b>'+["6","3"].map(g=>'<button data-grade="'+g+'" class="'+(TG===g?"on":"")+'">'+MJG.name(g)+' الابتدائي</button>').join("")+'</div><p class="sub" style="grid-column:1/-1;margin:0">اختر مادتك لتظهر لك دروسها وأدواتها فقط:</p>'+SUBJS.map(x=>{const n=cnt(x.id);return '<button data-subj="'+x.id+'"'+(n?"":" disabled")+'><i>'+x.ic+'</i><b>'+x.t+'</b><span>'+(n?(x.id==="lang"&&TG==="6"?"درس و١٧ تدريب قراءة":ar(n)+" "+(n===1?"درس":n===2?"درسان":"دروس")):"قريبًا")+'</span></button>'}).join("");
   $("#tSubjChg").hidden=!has;$("#tTools").hidden=!has;document.querySelector("#tHome .acts").hidden=!has;$("#tShelf").hidden=!has;
-  $("#tHead").textContent=has?"أدوات "+SUBJS.find(x=>x.id===TSUBJ).t:"أدوات المعلم";
-  document.querySelectorAll('#tHome a.tool[href^="teacher.html"]').forEach(a=>{const h=a.getAttribute("href").split("#");a.href="teacher.html?s="+(TSUBJ||"")+(h[1]?"#"+h[1]:"")});
-  const L=TSUBJ==="lang";document.querySelectorAll("#tTools a.tool").forEach(t=>{t.style.display=L&&/^explore\.html/.test(t.getAttribute("href")||"")?"none":""});
+  $("#tHead").textContent=has?"أدوات "+SUBJS.find(x=>x.id===TSUBJ).t+" · "+MJG.name(TG):"أدوات المعلم";
+  $("#tName").hidden=!has;if(has){$("#tNameIn").value=MJG.tchGet(TSUBJ,TG);$("#tNameMsg").textContent="يُحفظ على هذا الجهاز لـ«"+SUBJS.find(x=>x.id===TSUBJ).t.replace("معلم ","")+" · "+MJG.name(TG)+"»."}
+  document.querySelectorAll('#tHome a.tool[href^="teacher.html"]').forEach(a=>{const h=a.getAttribute("href").split("#");a.href="teacher.html?s="+(TSUBJ||"")+"&g="+TG+(h[1]?"#"+h[1]:"")});
+  const L=TSUBJ==="lang";document.querySelectorAll("#tTools a.tool").forEach(t=>{t.style.display=(L||TG==="3")&&/^explore\.html/.test(t.getAttribute("href")||"")?"none":""});
   if(typeof tShelfDraw==="function")tShelfDraw()}
-$("#tSubj").addEventListener("click",e=>{const b=e.target.closest("[data-subj]");if(!b||b.disabled)return;TSUBJ=b.dataset.subj;LS.set("durus:subj",TSUBJ);tHonFor=null;subjRender();tRender()});
+$("#tNameIn").addEventListener("input",e=>{if(TSUBJ)MJG.tchSet(TSUBJ,TG,e.target.value)});
+$("#tSubj").addEventListener("click",e=>{const gb=e.target.closest("[data-grade]");if(gb){TG=gb.dataset.grade;MJG.set(TG);tHonFor=null;subjRender();tRender();return}const b=e.target.closest("[data-subj]");if(!b||b.disabled)return;TSUBJ=b.dataset.subj;LS.set("durus:subj",TSUBJ);tHonFor=null;subjRender();tRender()});
 $("#tSubjChg").onclick=()=>{TSUBJ=null;LS.del("durus:subj");subjRender()};
-function tPick(){const now=Date.now(),src=TSUBJ?TNFL():NFL;let best=src[0]||NFL[0],bs=-1;src.forEach(l=>{const L=TLS[l.id];if(!L)return;const u=untilMs(L),sc=(L.open&&now<u?3e13:0)+(u||1);if(sc>bs){bs=sc;best=l}});return best}
+function tPick(){const now=Date.now(),src=TSUBJ?TNFL():NFL.filter(l=>MJG.idOk(l.id,TG));let best=src[0]||NFL[0],bs=-1;src.forEach(l=>{const L=TLS[l.id];if(!L)return;const u=untilMs(L),sc=(L.open&&now<u?3e13:0)+(u||1);if(sc>bs){bs=sc;best=l}});return best}
 function teacherInit(){if(tInit)return;tInit=true;subjRender();
   if(DEMO){$("#tGate").hidden=true;$("#tHome").hidden=false;$("#tWho").textContent="teacher@school.sa";
     TLS={heredity6:{open:true,classes:["6/1","6/2"],until:Date.now()+(5*60+20)*60000}};
@@ -544,13 +554,13 @@ let tHonFor=null;
 function tRender(){TCUR=tPick();const L=TLS[TCUR.id],u=untilMs(L),CL=clsOf(L),open=!!(L&&L.open&&Date.now()<u),R=RES.filter(r=>r.lesson===TCUR.id),done=R.filter(r=>r.nafesClass),Q=CQ.filter(x=>x.lesson===TCUR.id);
   $("#tLive").innerHTML='<span style="display:block;margin-bottom:2px">'+TCUR.t+'</span>'+(open?'<span class="pill on">● مفتوح</span> '+CL.map(c=>{const n=done.filter(r=>r.cls===c).length,t=ROS.filter(x=>x.cls===c).length;return "فصل "+esc(c)+": "+ar(n)+" من "+ar(t)}).join("، ")+" · يُغلق "+when(u)
     :'<span class="pill off">مغلق</span> '+(done.length?"سلّم "+ar(done.length)+" طالبًا حتى الآن":"لم يُفتح بعد"));
-  const cls=[...new Set(ROS.map(x=>x.cls))];
-  $("#tRos").textContent=ROS.length?"الطلاب: "+ar(ROS.length)+" · الفصول: "+cls.sort((a,b)=>a.localeCompare(b,"ar")).join("، "):"لا يوجد كشف بعد";
-  const RS=RES.filter(r=>!TSUBJ||subjOf(String(r.lesson))===TSUBJ);$("#tRes").textContent=RS.length?"نتائج الدروس: "+ar(new Set(RS.map(r=>r.lesson+r.sid)).size)+" سجلًا":"لا توجد نتائج بعد";
+  const RG=ROS.filter(x=>MJG.clsOk(x.cls,TG)),cls=[...new Set(RG.map(x=>x.cls))];
+  $("#tRos").textContent=RG.length?"طلاب "+MJG.name(TG)+": "+ar(RG.length)+" · الفصول: "+cls.sort((a,b)=>a.localeCompare(b,"ar")).join("، "):"لا يوجد كشف بعد";
+  const RS=RES.filter(r=>(!TSUBJ||subjOf(String(r.lesson))===TSUBJ)&&MJG.idOk(r.lesson,TG)&&(!r.cls||MJG.clsOk(r.cls,TG)));$("#tRes").textContent=RS.length?"نتائج الدروس: "+ar(new Set(RS.map(r=>r.lesson+r.sid)).size)+" سجلًا":"لا توجد نتائج بعد";
   $("#tCq").textContent=Q.length?"نُفّذ في: "+[...new Set(Q.map(x=>x.cls))].sort((a,b)=>a.localeCompare(b,"ar")).join("، "):"لم يُنفّذ بعد";
-  document.querySelectorAll('a.tool[href^="live.html"]').forEach(a=>a.href="live.html?l="+TCUR.id);
-  document.querySelectorAll('a.tool[href^="honor.html"]').forEach(a=>a.href="honor.html?l="+TCUR.id);
-  document.querySelectorAll('a.tool[href^="class-quiz.html"]').forEach(a=>a.href="class-quiz.html?l="+TCUR.id);
+  document.querySelectorAll('a.tool[href^="live.html"]').forEach(a=>a.href="live.html?l="+TCUR.id+"&g="+TG);
+  document.querySelectorAll('a.tool[href^="honor.html"]').forEach(a=>a.href="honor.html?l="+TCUR.id+"&g="+TG);
+  document.querySelectorAll('a.tool[href^="class-quiz.html"]').forEach(a=>a.href="class-quiz.html?l="+TCUR.id+"&g="+TG);
   if(db&&!DEMO&&tHonFor!==TCUR.id){tHonFor=TCUR.id;db.collection("durus_honor").doc(TCUR.id).get().then(d=>{const h=d.exists?d.data():null;$("#tHon").textContent=h&&h.at&&h.at.toMillis?"آخر نشر: "+when(h.at.toMillis()):"لم تُنشر بعد"}).catch(()=>{})}}
 $("#tGo").onclick=()=>{const m=$("#tMsg");m.textContent="";auth.signInWithEmailAndPassword($("#tEm").value.trim(),$("#tPw").value).catch(()=>m.textContent="البريد أو كلمة المرور غير صحيحة.")};
 $("#tPw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#tGo").click()});
@@ -587,7 +597,7 @@ const P=new URLSearchParams(location.search);door(NEXT?"s":P.get("t")==="1"?"t":
 /* ---------- رف المعلم: عرض الكتب في الحصة ---------- */
 var tShelfDraw=null;
 (function(){const g=document.getElementById("tShelfGrid");if(!g||typeof B6==="undefined")return;
-  tShelfDraw=()=>{const L=TSUBJ==="math"?M6:TSUBJ==="sci"?B6:TSUBJ==="lang"?L6:[];g.innerHTML=L.length?L.map(b=>'<a href="'+b.f+'" style="background:'+b.bg+'"><b>'+b.t+'</b><small>'+b.k+'</small><span class="go">▶ اعرض في الحصة</span></a>').join(""):'<p class="sub">لا توجد كتب لهذه المادة بعد.</p>'};tShelfDraw();
+  tShelfDraw=()=>{const L=TG!=="6"?[]:TSUBJ==="math"?M6:TSUBJ==="sci"?B6:TSUBJ==="lang"?L6:[];g.innerHTML=L.length?L.map(b=>'<a href="'+b.f+'" style="background:'+b.bg+'"><b>'+b.t+'</b><small>'+b.k+'</small><span class="go">▶ اعرض في الحصة</span></a>').join(""):'<p class="sub">لا توجد كتب لهذه المادة'+(TG!=="6"?" في الصف "+MJG.name(TG):"")+' بعد.</p>'};tShelfDraw();
   g.addEventListener("click",e=>{try{const t=JSON.parse(localStorage.getItem("durus:teach")||"null");if(!t)localStorage.setItem("durus:teach",JSON.stringify({at:Date.now()}));else{t.at=Date.now();localStorage.setItem("durus:teach",JSON.stringify(t))}}catch(err){}});
   const tb=document.getElementById("tBooks");if(tb)tb.onclick=()=>document.getElementById("tShelf").scrollIntoView({behavior:"smooth"});})();
 

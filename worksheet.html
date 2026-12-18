@@ -85,7 +85,7 @@ details summary{cursor:pointer;font-weight:800}
     <h3>٢. بيانات الورقة</h3>
     <div class="row">
       <label>عنوان الورقة<input id="ttl" placeholder="تدريبات «نافس»"></label>
-      <label style="flex:0 0 160px">الصف<input id="cls" placeholder="السادس"></label>
+      <label style="flex:0 0 160px">الصف<input id="cls" placeholder="يُكتب الصف المختار تلقائيًا"></label>
       <label class="chk"><input type="checkbox" id="showLv" checked> إظهار مستوى السؤال</label>
       <label class="chk"><input type="checkbox" id="key" checked> ورقة إجابات للمعلم</label>
     </div>
@@ -109,7 +109,7 @@ details summary{cursor:pointer;font-weight:800}
 </div>
 <div id="out"></div>
 
-<script src="nafes-data.js"></script><script src="nafes-math6.js"></script><script src="nafes-read6.js?v=1218"></script><script src="nafes-read6-skills.js?v=1218"></script>
+<script src="grade.js?v=1218"></script><script src="nafes-data.js"></script><script src="nafes-math6.js"></script><script src="nafes-read6.js?v=1218"></script><script src="nafes-read6-skills.js?v=1218"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),ND=window.NAFES_DATA||{};
@@ -126,8 +126,8 @@ $("#sLogoX").onclick=()=>{delete SET.logo;$("#sSave").click()};
 
 let sj="sci";try{const v=JSON.parse(localStorage.getItem("durus:subj")||"null");if(v==="math"||v==="lang")sj=v}catch(e){}
 $("#subj").value=sj;const SEL=new Set();
-function list(){const L=SRC().filter(k=>ND[k]);SEL.clear();
-  $("#ls").innerHTML=L.map(k=>'<label data-k="'+k+'"><input type="checkbox" value="'+k+'"> '+esc(ND[k].title)+'<small>'+ar(ND[k].Q.length)+' أسئلة</small></label>').join("");draw()}
+function list(){const L=SRC().filter(k=>ND[k]&&MJG.idOk(k));SEL.clear();
+  $("#ls").innerHTML=L.map(k=>'<label data-k="'+k+'"><input type="checkbox" value="'+k+'"> '+esc(ND[k].title)+'<small>'+ar(ND[k].Q.length)+' أسئلة</small></label>').join("")+(L.length?"":'<p>لا توجد أسئلة «نافس» لهذه المادة في الصف '+MJG.name()+' بعد.</p>');draw()}
 $("#subj").onchange=list;
 $("#ls").onchange=e=>{const c=e.target;if(c.checked)SEL.add(c.value);else SEL.delete(c.value);c.closest("label").classList.toggle("on",c.checked);draw()};
 $("#all").onclick=()=>{document.querySelectorAll("#ls input").forEach(c=>{c.checked=true;SEL.add(c.value);c.closest("label").classList.add("on")});draw()};
@@ -136,7 +136,7 @@ $("#none").onclick=()=>{document.querySelectorAll("#ls input").forEach(c=>{c.che
 
 function head(){const moe=SET.logo?'<img src="'+SET.logo+'" alt="وزارة التعليم">':'<b>وزارة التعليم</b><small>Ministry of Education</small>';
   const subj=({math:"الرياضيات",lang:"لغتي"})[$("#subj").value]||"العلوم";
-  return '<div class="hd"><div class="moe">'+moe+'</div><div class="r">'+esc(SET.dir||"الإدارة العامة للتعليم بمنطقة مكة المكرمة")+(SET.off?'<br>'+esc(SET.off):"")+'<br>'+esc(SET.sch||"اسم المدرسة")+'</div><div class="l">المادة: '+subj+'<br>الصف: '+esc($("#cls").value.trim()||"السادس")+'<br>'+esc(SET.year||"١٤٤٨هـ")+' · '+esc(SET.term||"الفصل الدراسي الأول")+'</div></div>'}
+  return '<div class="hd"><div class="moe">'+moe+'</div><div class="r">'+esc(SET.dir||"الإدارة العامة للتعليم بمنطقة مكة المكرمة")+(SET.off?'<br>'+esc(SET.off):"")+'<br>'+esc(SET.sch||"اسم المدرسة")+'</div><div class="l">المادة: '+subj+'<br>الصف: '+esc($("#cls").value.trim()||MJG.name())+'<br>'+esc(SET.year||"١٤٤٨هـ")+' · '+esc(SET.term||"الفصل الدراسي الأول")+'</div></div>'}
 function draw(){const ks=SRC().filter(k=>SEL.has(k));
   if(!ks.length){$("#out").innerHTML="";$("#msg").textContent="";return}
   const Q=[];ks.forEach(k=>ND[k].Q.forEach((q,i)=>Q.push({k,q,pass:!!ND[k].passage&&i===0})));
@@ -149,7 +149,7 @@ function draw(){const ks=SRC().filter(k=>SEL.has(k));
    '<div class="ins">ظلّل دائرة الإجابة الصحيحة لكل سؤال.</div><div class="qs">'+
    Q.map((x,i)=>{const pre=x.pass?'<div class="psg"><h3>اقرأ النص الآتي، ثم أجب عن الأسئلة: '+esc(ND[x.k].title)+'</h3>'+ND[x.k].passage+'</div>':'';const long=x.q.o.some(o=>String(o).replace(/<[^>]+>/g,"").length>34||/<table|<img|<svg/.test(o));
      return pre+'<div class="q"><div class="t"><span class="n">'+ar(i+1)+'</span><div>'+x.q.q+(showLv?'<span class="lv">('+LV[x.q.lv]+')</span>':'')+'</div></div><div class="o'+(long?" one":"")+'">'+x.q.o.map((o,j)=>'<div><b>'+LET[j]+'</b><span>'+o+'</span></div>').join("")+'</div></div>'}).join("")+
-   '</div><div class="ft"><span>'+(SET.tch?"معلم المادة: "+esc(SET.tch):"")+'</span><span>منصة «مِجهر»</span></div></div>';
+   '</div><div class="ft"><span>'+((MJG.tchGet($("#subj").value)||SET.tch)?"معلم المادة: "+esc(MJG.tchGet($("#subj").value)||SET.tch):"")+'</span><span>منصة «مِجهر»</span></div></div>';
   if($("#key").checked)h+='<div class="sheet">'+head()+'<div class="ttl"><h2>ورقة الإجابات — '+esc(T)+'</h2><span class="tag">للمعلم</span></div><div class="key">'+
    Q.map((x,i)=>'<div>'+ar(i+1)+' ← <b>'+LET[x.q.a]+'</b></div>').join("")+'</div><div class="ft"><span></span><span>منصة «مِجهر»</span></div></div>';
   $("#out").innerHTML=h;$("#msg").textContent=""}
