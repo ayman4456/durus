@@ -102,5 +102,6 @@ const ORD=[];
 Object.keys(T).forEach(k=>{const t=T[k],h=HIDE[k]||[];
   const Q=[];t.Q.forEach((x,i)=>{if(h.indexOf(i+1)>=0)return;Q.push({lv:x[0],std:i,q:x[1],o:x[2],a:x[3]})});
   D[k]={title:t.title,subj:"لغتي",passage:t.passage,Q:Q,DOM:["القراءة"],SUB:SUBS,STDS:IND.map(s=>({code:s[0],dom:0,sub:s[1],t:s[2]}))};ORD.push(k)});
+D.lang6l1=Object.assign({},D.read6_1,{title:"أبو بكر الصديق · تدريب نافس: نص الذباب"});
 window.READ6_INDEX=ORD;
 })();

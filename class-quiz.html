@@ -63,7 +63,7 @@ td.m{background:color-mix(in srgb,var(--ok) 20%,var(--card))}td.n{background:col
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="nafes-data.js"></script><script src="nafes-math6.js"></script><script src="nafes-read6.js"></script>
+<script src="nafes-data.js"></script><script src="nafes-math6.js"></script><script src="nafes-read6.js"></script><script src="nafes-read6-skills.js"></script>
 <script>
 (function(){
 "use strict";
@@ -94,7 +94,7 @@ function meta(x){const S=NF_STDS[x.std];return '<div class="meta"><span><b>ال�
 function q(){const x=NAFES_Q[ST.i],sh=ST.shown,v=ST.correct[ST.i];
   app.innerHTML='<header><h1>فصل '+esc(ST.cls)+' · التحدي الجماعي<small>أسئلة «نافس» · '+TITLE+'</small></h1><button class="btn" id="fs">ملء الشاشة</button></header>'+
    '<div class="dots">'+NAFES_Q.map((_,k)=>'<i class="'+(ST.correct[k]!=null?'d ':'')+(k===ST.i?'c':'')+'"></i>').join("")+'</div>'+
-   '<div class="card">'+meta(x)+'<div class="qn">السؤال '+ar(ST.i+1)+' من '+ar(N)+'</div><div class="qt">'+x.q+'</div>'+
+   (D.passage?'<details style="margin:0 0 12px;background:#fff;border-radius:14px;padding:10px 16px;font-size:20px;line-height:2"><summary style="cursor:pointer;font-weight:800">📄 النص</summary>'+D.passage+'</details>':'')+'<div class="card">'+meta(x)+'<div class="qn">السؤال '+ar(ST.i+1)+' من '+ar(N)+'</div><div class="qt">'+x.q+'</div>'+
    '<div class="opts">'+ORD[ST.i].map((oj,j)=>'<div class="op'+(sh?(oj===x.a?' ok':' dim'):'')+'"><span class="k">'+KEYS[j]+'</span><span>'+x.o[oj]+'</span></div>').join("")+'</div>'+
    '<div class="ctl">'+(sh?'<div class="lev"><span>كم طالبًا أجاب صحيحًا؟</span>'+LEV.map((L,k)=>'<button class="btn'+(v===L.v?' on':'')+'" data-lv="'+k+'">'+L.e+' '+L.t+'</button>').join("")+'</div>':'<span class="hint">اطلب من الطلاب رفع بطاقة الإجابة، ثم اكشفها.</span>')+
    '<div style="display:flex;gap:10px"><button class="btn" id="prev" '+(ST.i===0?'disabled':'')+'>السابق</button>'+(sh?(v!=null?'<button class="btn primary" id="next">'+(ST.i===N-1?'النتيجة':'التالي')+'</button>':''):'<button class="btn primary" id="show">اكشف الإجابة</button>')+'</div></div></div>';

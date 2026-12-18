@@ -423,6 +423,7 @@ const B6=[{f:"cells6-book.html",t:"الخلية النباتية والخلية 
           {f:"foodchain-book.html",t:"السلاسل والشبكات الغذائية وهرم الطاقة",k:"العلوم · الصف السادس",bg:"#7a5a1f",ic:"fern",tags:["تدريب «نافس»","واقع معزز"]},
           {f:"ecosystems-book.html",t:"مقارنة الأنظمة البيئية",k:"العلوم · الصف السادس",bg:"#1f5a6a",ic:"fern",tags:["تدريب «نافس»","واقع معزز"]},
           {f:"resources-book.html",t:"موارد الأرض والحفاظ عليها",k:"العلوم · الصف السادس",bg:"#5a4a2a",ic:"fern",tags:["تدريب «نافس»","واقع معزز"]}];
+const L6=[{f:"lang1-abubakr-book.html",t:"أبو بكر الصديق رضي الله عنه",k:"لغتي · الصف السادس · نص الفهم القرائي",bg:"#1d4f4b",ic:"book",tags:["تدريب «نافس»","معاينة المعلم"]}];
 const M6=[{f:"math1-1-book.html",t:"الخطوات الأربع لحل المسألة",k:"الرياضيات · الصف السادس · الدرس ١-١",bg:"#1d3a5f",ic:"math",tags:["تدريب «نافس»","حلول موجّهة"]}];
 const SOON=[{t:"القراءة",k:"المرحلة الابتدائية",ic:"read"}];
 const book=b=>b.f?'<a class="card book" href="'+b.f+'"><span class="cover" style="background:'+b.bg+'">'+IC[b.ic]+'</span><span class="bd"><span class="k">'+b.k+'</span><span class="t">'+b.t+'</span><span class="tags">'+b.tags.map(x=>'<span class="tg">'+x+'</span>').join("")+'</span><span class="btn solid go">افتح الكتاب</span></span></a>'
@@ -446,7 +447,7 @@ const left=ms=>{const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60),d=Ma
 const when=ms=>{try{return new Date(ms).toLocaleString("ar-SA",{weekday:"long",hour:"numeric",minute:"2-digit"})}catch(e){return ""}};
 
 /* ---------- الطالب ---------- */
-const NFL=[{id:"resources6",file:"resources-book.html",pfx:"er6",t:"موارد الأرض والحفاظ عليها"},{id:"ecosys6",file:"ecosystems-book.html",pfx:"ce6",t:"مقارنة الأنظمة البيئية"},{id:"foodchain6",file:"foodchain-book.html",pfx:"fc6",t:"السلاسل والشبكات الغذائية وهرم الطاقة"},{id:"digestion6",file:"digestion-book.html",pfx:"dg1",t:"الهضم والإخراج والتنفس والدوران"},{id:"microbes6",file:"microbes-book.html",pfx:"mc6",t:"المخلوقات الحية الدقيقة"},{id:"plants6",file:"plants-book.html",pfx:"pl6",t:"عمليات الحياة في النباتات"},{id:"cells6",file:"cells6-book.html",pfx:"c6l2",t:"الخلية النباتية والخلية الحيوانية"},{id:"heredity6",file:"heredity-book.html",pfx:"hr6",t:"الوراثة والصفات"},{id:"math6l1",file:"math1-1-book.html",pfx:"m6l1",t:"الخطوات الأربع لحل المسألة"}];
+const NFL=[{id:"resources6",file:"resources-book.html",pfx:"er6",t:"موارد الأرض والحفاظ عليها"},{id:"ecosys6",file:"ecosystems-book.html",pfx:"ce6",t:"مقارنة الأنظمة البيئية"},{id:"foodchain6",file:"foodchain-book.html",pfx:"fc6",t:"السلاسل والشبكات الغذائية وهرم الطاقة"},{id:"digestion6",file:"digestion-book.html",pfx:"dg1",t:"الهضم والإخراج والتنفس والدوران"},{id:"microbes6",file:"microbes-book.html",pfx:"mc6",t:"المخلوقات الحية الدقيقة"},{id:"plants6",file:"plants-book.html",pfx:"pl6",t:"عمليات الحياة في النباتات"},{id:"cells6",file:"cells6-book.html",pfx:"c6l2",t:"الخلية النباتية والخلية الحيوانية"},{id:"heredity6",file:"heredity-book.html",pfx:"hr6",t:"الوراثة والصفات"},{id:"math6l1",file:"math1-1-book.html",pfx:"m6l1",t:"الخطوات الأربع لحل المسألة"},{id:"lang6l1",file:"lang1-abubakr-book.html",pfx:"lg6l1",t:"أبو بكر الصديق رضي الله عنه"}];
 let STU=LS.get("durus:stu",null),LIVES={},LIVE=null,MY=null,MYS={},HON=null,liveSubs=[],fails=0,lockUntil=0,CUR=NFL[0];
 const clsOf=L=>L?(L.classes||(L.cls?[L.cls]:[])):[];
 function pickLesson(){ // الدرس الأقرب للطالب: اختبار مفتوح لفصله، ثم آخر اختبار لفصله، ثم آخر درس
@@ -513,15 +514,14 @@ const SUBJS=[{id:"sci",t:"معلم العلوم",ic:"🔬"},{id:"math",t:"معل
 const subjOf=id=>/^math/.test(id)?"math":/^(lang|read)/.test(id)?"lang":"sci";
 let TSUBJ=LS.get("durus:subj",null);if(!SUBJS.some(x=>x.id===TSUBJ))TSUBJ=null;
 const TNFL=()=>NFL.filter(l=>subjOf(l.id)===TSUBJ);
-function subjRender(){const box=$("#tSubj"),has=!!TSUBJ,cnt=id=>NFL.filter(l=>subjOf(l.id)===id).length+(id==="lang"?3:0);
+function subjRender(){const box=$("#tSubj"),has=!!TSUBJ,cnt=id=>NFL.filter(l=>subjOf(l.id)===id).length+(id==="lang"?17:0);
   box.hidden=has;
-  box.innerHTML='<p class="sub" style="grid-column:1/-1;margin:0">اختر مادتك لتظهر لك دروسها وأدواتها فقط:</p>'+SUBJS.map(x=>{const n=cnt(x.id);return '<button data-subj="'+x.id+'"'+(n?"":" disabled")+'><i>'+x.ic+'</i><b>'+x.t+'</b><span>'+(n?(x.id==="lang"?ar(n)+" نصوص قرائية":ar(n)+" "+(n===1?"درس":n===2?"درسان":"دروس")):"قريبًا")+'</span></button>'}).join("");
+  box.innerHTML='<p class="sub" style="grid-column:1/-1;margin:0">اختر مادتك لتظهر لك دروسها وأدواتها فقط:</p>'+SUBJS.map(x=>{const n=cnt(x.id);return '<button data-subj="'+x.id+'"'+(n?"":" disabled")+'><i>'+x.ic+'</i><b>'+x.t+'</b><span>'+(n?(x.id==="lang"?"درس و١٧ تدريب قراءة":ar(n)+" "+(n===1?"درس":n===2?"درسان":"دروس")):"قريبًا")+'</span></button>'}).join("");
   $("#tSubjChg").hidden=!has;$("#tTools").hidden=!has;document.querySelector("#tHome .acts").hidden=!has;$("#tShelf").hidden=!has;
   $("#tHead").textContent=has?"أدوات "+SUBJS.find(x=>x.id===TSUBJ).t:"أدوات المعلم";
   document.querySelectorAll('#tHome a.tool[href^="teacher.html"]').forEach(a=>{const h=a.getAttribute("href").split("#");a.href="teacher.html?s="+(TSUBJ||"")+(h[1]?"#"+h[1]:"")});
-  const L=TSUBJ==="lang";document.querySelectorAll("#tTools a.tool").forEach(t=>{t.style.display=L&&/^(teacher|class-quiz|live|honor|explore)\.html/.test(t.getAttribute("href")||"")?"none":""});
-  if(L){$("#tShelf").hidden=true;document.querySelector("#tHome .acts").hidden=true}
-  if(typeof tShelfDraw==="function"&&!L)tShelfDraw()}
+  const L=TSUBJ==="lang";document.querySelectorAll("#tTools a.tool").forEach(t=>{t.style.display=L&&/^explore\.html/.test(t.getAttribute("href")||"")?"none":""});
+  if(typeof tShelfDraw==="function")tShelfDraw()}
 $("#tSubj").addEventListener("click",e=>{const b=e.target.closest("[data-subj]");if(!b||b.disabled)return;TSUBJ=b.dataset.subj;LS.set("durus:subj",TSUBJ);tHonFor=null;subjRender();tRender()});
 $("#tSubjChg").onclick=()=>{TSUBJ=null;LS.del("durus:subj");subjRender()};
 function tPick(){const now=Date.now(),src=TSUBJ?TNFL():NFL;let best=src[0]||NFL[0],bs=-1;src.forEach(l=>{const L=TLS[l.id];if(!L)return;const u=untilMs(L),sc=(L.open&&now<u?3e13:0)+(u||1);if(sc>bs){bs=sc;best=l}});return best}
@@ -587,7 +587,7 @@ const P=new URLSearchParams(location.search);door(NEXT?"s":P.get("t")==="1"?"t":
 /* ---------- رف المعلم: عرض الكتب في الحصة ---------- */
 var tShelfDraw=null;
 (function(){const g=document.getElementById("tShelfGrid");if(!g||typeof B6==="undefined")return;
-  tShelfDraw=()=>{const L=TSUBJ==="math"?M6:TSUBJ==="sci"?B6:[];g.innerHTML=L.length?L.map(b=>'<a href="'+b.f+'" style="background:'+b.bg+'"><b>'+b.t+'</b><small>'+b.k+'</small><span class="go">▶ اعرض في الحصة</span></a>').join(""):'<p class="sub">لا توجد كتب لهذه المادة بعد.</p>'};tShelfDraw();
+  tShelfDraw=()=>{const L=TSUBJ==="math"?M6:TSUBJ==="sci"?B6:TSUBJ==="lang"?L6:[];g.innerHTML=L.length?L.map(b=>'<a href="'+b.f+'" style="background:'+b.bg+'"><b>'+b.t+'</b><small>'+b.k+'</small><span class="go">▶ اعرض في الحصة</span></a>').join(""):'<p class="sub">لا توجد كتب لهذه المادة بعد.</p>'};tShelfDraw();
   g.addEventListener("click",e=>{try{const t=JSON.parse(localStorage.getItem("durus:teach")||"null");if(!t)localStorage.setItem("durus:teach",JSON.stringify({at:Date.now()}));else{t.at=Date.now();localStorage.setItem("durus:teach",JSON.stringify(t))}}catch(err){}});
   const tb=document.getElementById("tBooks");if(tb)tb.onclick=()=>document.getElementById("tShelf").scrollIntoView({behavior:"smooth"});})();
 

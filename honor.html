@@ -78,7 +78,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 const P=new URLSearchParams(location.search),lesson=P.get("l")||"cells6",app=document.getElementById("app");
 const AR="٠١٢٣٤٥٦٧٨٩",ar=v=>String(v).replace(/\d/g,d=>AR[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const LESSONS=[["cells6","الخلية النباتية والخلية الحيوانية"],["heredity6","الوراثة والصفات"],["plants6","عمليات الحياة في النباتات"],["microbes6","المخلوقات الحية الدقيقة"],["digestion6","الهضم والإخراج والتنفس والدوران"],["foodchain6","السلاسل والشبكات الغذائية وهرم الطاقة"],["ecosys6","مقارنة الأنظمة البيئية"],["resources6","موارد الأرض والحفاظ عليها"],["math6l1","الخطوات الأربع لحل المسألة (رياضيات)"]];
+const LESSONS=[["lang6l1","أبو بكر الصديق"],["cells6","الخلية النباتية والخلية الحيوانية"],["heredity6","الوراثة والصفات"],["plants6","عمليات الحياة في النباتات"],["microbes6","المخلوقات الحية الدقيقة"],["digestion6","الهضم والإخراج والتنفس والدوران"],["foodchain6","السلاسل والشبكات الغذائية وهرم الطاقة"],["ecosys6","مقارنة الأنظمة البيئية"],["resources6","موارد الأرض والحفاظ عليها"],["math6l1","الخطوات الأربع لحل المسألة (رياضيات)"]];
 const medal=r=>r===1?"🥇":r===2?"🥈":r===3?"🥉":"⭐";
 const pc=v=>v==null?"":ar(v)+"٪";
 const ini=n=>esc(String(n||"؟").trim().charAt(0));
