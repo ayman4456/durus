@@ -53,6 +53,7 @@ details summary{cursor:pointer;font-weight:800}
 .q .o b{flex:none;width:6.5mm;height:6.5mm;border:1.5px solid var(--g2);border-radius:50%;display:grid;place-items:center;font-size:9.5pt;color:var(--g2)}
 .q img{max-height:55mm;width:auto!important;max-width:100%}
 .q svg{max-width:100%}
+.psg{border:1.2px solid var(--g1);border-radius:3mm;padding:3mm 5mm;margin:3mm 0;font-size:11.5pt;line-height:1.95;text-align:justify}.psg h3{margin:0 0 1.5mm;font-size:12pt;color:var(--g1)}.psg p{margin:0 0 1.5mm}
 .ft{margin:4mm 10mm 0;display:flex;justify-content:space-between;font-size:9pt;color:var(--ink2)}
 .key{margin:4mm 10mm;display:grid;grid-template-columns:repeat(5,1fr);gap:2mm}
 .key div{border:1px solid var(--line);border-radius:2mm;padding:1.5mm 2mm;font-size:11pt;text-align:center}.key b{color:var(--g1)}
@@ -74,7 +75,7 @@ details summary{cursor:pointer;font-weight:800}
   <div class="box">
     <h3>١. المادة والدروس</h3>
     <div class="row" style="margin-bottom:8px">
-      <label style="flex:0 0 200px">المادة<select id="subj"><option value="sci">العلوم</option><option value="math">الرياضيات</option></select></label>
+      <label style="flex:0 0 200px">المادة<select id="subj"><option value="sci">العلوم</option><option value="math">الرياضيات</option><option value="lang">لغتي</option></select></label>
       <button class="btn alt" id="all" type="button">تحديد الكل</button><button class="btn alt" id="none" type="button">إلغاء التحديد</button>
     </div>
     <div class="ls" id="ls"></div>
@@ -108,13 +109,13 @@ details summary{cursor:pointer;font-weight:800}
 </div>
 <div id="out"></div>
 
-<script src="nafes-data.js"></script><script src="nafes-math6.js"></script>
+<script src="nafes-data.js"></script><script src="nafes-math6.js"></script><script src="nafes-read6.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),ND=window.NAFES_DATA||{};
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SCI=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6"],MATH=["math6l1"].concat(window.MATH6_INDEX||[]);
+const SCI=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6"],MATH=["math6l1"].concat(window.MATH6_INDEX||[]),LANG=window.READ6_INDEX||[];const SRC=()=>({sci:SCI,math:MATH,lang:LANG})[$("#subj").value]||SCI;
 const LV=["معرفة","تطبيق","استدلال"],LET=["أ","ب","ج","د","هـ"];
 const SK="mijhar:school";let SET={};try{SET=JSON.parse(localStorage.getItem(SK))||{}}catch(e){}
 const F={sDir:"dir",sOff:"off",sSch:"sch",sYear:"year",sTerm:"term",sTch:"tch"};
@@ -123,9 +124,9 @@ $("#sSave").onclick=()=>{Object.keys(F).forEach(id=>SET[F[id]]=$("#"+id).value.t
 $("#sLogo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,300/im.height);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);SET.logo=c.toDataURL("image/png");$("#sSave").click()};im.src=r.result};r.readAsDataURL(f)};
 $("#sLogoX").onclick=()=>{delete SET.logo;$("#sSave").click()};
 
-let sj="sci";try{const v=JSON.parse(localStorage.getItem("durus:subj")||"null");if(v==="math")sj="math"}catch(e){}
+let sj="sci";try{const v=JSON.parse(localStorage.getItem("durus:subj")||"null");if(v==="math"||v==="lang")sj=v}catch(e){}
 $("#subj").value=sj;const SEL=new Set();
-function list(){const L=($("#subj").value==="math"?MATH:SCI).filter(k=>ND[k]);SEL.clear();
+function list(){const L=SRC().filter(k=>ND[k]);SEL.clear();
   $("#ls").innerHTML=L.map(k=>'<label data-k="'+k+'"><input type="checkbox" value="'+k+'"> '+esc(ND[k].title)+'<small>'+ar(ND[k].Q.length)+' أسئلة</small></label>').join("");draw()}
 $("#subj").onchange=list;
 $("#ls").onchange=e=>{const c=e.target;if(c.checked)SEL.add(c.value);else SEL.delete(c.value);c.closest("label").classList.toggle("on",c.checked);draw()};
@@ -134,22 +135,22 @@ $("#none").onclick=()=>{document.querySelectorAll("#ls input").forEach(c=>{c.che
 ["ttl","cls","showLv","key"].forEach(id=>$("#"+id).addEventListener("input",draw));
 
 function head(){const moe=SET.logo?'<img src="'+SET.logo+'" alt="وزارة التعليم">':'<b>وزارة التعليم</b><small>Ministry of Education</small>';
-  const subj=$("#subj").value==="math"?"الرياضيات":"العلوم";
+  const subj=({math:"الرياضيات",lang:"لغتي"})[$("#subj").value]||"العلوم";
   return '<div class="hd"><div class="moe">'+moe+'</div><div class="r">'+esc(SET.dir||"الإدارة العامة للتعليم بمنطقة مكة المكرمة")+(SET.off?'<br>'+esc(SET.off):"")+'<br>'+esc(SET.sch||"اسم المدرسة")+'</div><div class="l">المادة: '+subj+'<br>الصف: '+esc($("#cls").value.trim()||"السادس")+'<br>'+esc(SET.year||"١٤٤٨هـ")+' · '+esc(SET.term||"الفصل الدراسي الأول")+'</div></div>'}
-function draw(){const ks=($("#subj").value==="math"?MATH:SCI).filter(k=>SEL.has(k));
+function draw(){const ks=SRC().filter(k=>SEL.has(k));
   if(!ks.length){$("#out").innerHTML="";$("#msg").textContent="";return}
-  const Q=[];ks.forEach(k=>ND[k].Q.forEach(q=>Q.push({k,q})));
+  const Q=[];ks.forEach(k=>ND[k].Q.forEach((q,i)=>Q.push({k,q,pass:!!ND[k].passage&&i===0})));
   const T=$("#ttl").value.trim()||"تدريبات «نافس»",showLv=$("#showLv").checked,N=Q.length;
   const lessons=ks.map(k=>ND[k].title).join(" · ");
   let h='<div class="sheet">'+head()+
    '<div class="ttl"><h2>'+esc(T)+'</h2><span class="tag">'+ar(N)+' سؤالًا</span></div>'+
-   '<div class="ins">الدروس: '+esc(lessons)+'</div>'+
+   
    '<div class="stu"><div>اسم الطالب<span>&nbsp;</span></div><div>الصف<span>&nbsp;</span></div><div>التاريخ<span>&nbsp;</span></div><div>الدرجة<span>&nbsp;/ '+ar(N)+'</span></div></div>'+
    '<div class="ins">ظلّل دائرة الإجابة الصحيحة لكل سؤال.</div><div class="qs">'+
-   Q.map((x,i)=>{const long=x.q.o.some(o=>String(o).replace(/<[^>]+>/g,"").length>34||/<table|<img|<svg/.test(o));
-     return '<div class="q"><div class="t"><span class="n">'+ar(i+1)+'</span><div>'+x.q.q+(showLv?'<span class="lv">('+LV[x.q.lv]+')</span>':'')+'</div></div><div class="o'+(long?" one":"")+'">'+x.q.o.map((o,j)=>'<div><b>'+LET[j]+'</b><span>'+o+'</span></div>').join("")+'</div></div>'}).join("")+
+   Q.map((x,i)=>{const pre=x.pass?'<div class="psg"><h3>اقرأ النص الآتي، ثم أجب عن الأسئلة: '+esc(ND[x.k].title)+'</h3>'+ND[x.k].passage+'</div>':'';const long=x.q.o.some(o=>String(o).replace(/<[^>]+>/g,"").length>34||/<table|<img|<svg/.test(o));
+     return pre+'<div class="q"><div class="t"><span class="n">'+ar(i+1)+'</span><div>'+x.q.q+(showLv?'<span class="lv">('+LV[x.q.lv]+')</span>':'')+'</div></div><div class="o'+(long?" one":"")+'">'+x.q.o.map((o,j)=>'<div><b>'+LET[j]+'</b><span>'+o+'</span></div>').join("")+'</div></div>'}).join("")+
    '</div><div class="ft"><span>'+(SET.tch?"معلم المادة: "+esc(SET.tch):"")+'</span><span>منصة «مِجهر»</span></div></div>';
-  if($("#key").checked)h+='<div class="sheet">'+head()+'<div class="ttl"><h2>ورقة الإجابات — '+esc(T)+'</h2><span class="tag">للمعلم</span></div><div class="ins">الدروس: '+esc(lessons)+'</div><div class="key">'+
+  if($("#key").checked)h+='<div class="sheet">'+head()+'<div class="ttl"><h2>ورقة الإجابات — '+esc(T)+'</h2><span class="tag">للمعلم</span></div><div class="key">'+
    Q.map((x,i)=>'<div>'+ar(i+1)+' ← <b>'+LET[x.q.a]+'</b></div>').join("")+'</div><div class="ft"><span></span><span>منصة «مِجهر»</span></div></div>';
   $("#out").innerHTML=h;$("#msg").textContent=""}
 $("#print").onclick=()=>{if(!SEL.size){$("#msg").textContent="اختر درسًا واحدًا على الأقل.";return}window.print()};

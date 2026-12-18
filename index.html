@@ -513,13 +513,15 @@ const SUBJS=[{id:"sci",t:"معلم العلوم",ic:"🔬"},{id:"math",t:"معل
 const subjOf=id=>/^math/.test(id)?"math":/^(lang|read)/.test(id)?"lang":"sci";
 let TSUBJ=LS.get("durus:subj",null);if(!SUBJS.some(x=>x.id===TSUBJ))TSUBJ=null;
 const TNFL=()=>NFL.filter(l=>subjOf(l.id)===TSUBJ);
-function subjRender(){const box=$("#tSubj"),has=!!TSUBJ,cnt=id=>NFL.filter(l=>subjOf(l.id)===id).length;
+function subjRender(){const box=$("#tSubj"),has=!!TSUBJ,cnt=id=>NFL.filter(l=>subjOf(l.id)===id).length+(id==="lang"?3:0);
   box.hidden=has;
-  box.innerHTML='<p class="sub" style="grid-column:1/-1;margin:0">اختر مادتك لتظهر لك دروسها وأدواتها فقط:</p>'+SUBJS.map(x=>{const n=cnt(x.id);return '<button data-subj="'+x.id+'"'+(n?"":" disabled")+'><i>'+x.ic+'</i><b>'+x.t+'</b><span>'+(n?ar(n)+" "+(n===1?"درس":n===2?"درسان":"دروس"):"قريبًا")+'</span></button>'}).join("");
+  box.innerHTML='<p class="sub" style="grid-column:1/-1;margin:0">اختر مادتك لتظهر لك دروسها وأدواتها فقط:</p>'+SUBJS.map(x=>{const n=cnt(x.id);return '<button data-subj="'+x.id+'"'+(n?"":" disabled")+'><i>'+x.ic+'</i><b>'+x.t+'</b><span>'+(n?(x.id==="lang"?ar(n)+" نصوص قرائية":ar(n)+" "+(n===1?"درس":n===2?"درسان":"دروس")):"قريبًا")+'</span></button>'}).join("");
   $("#tSubjChg").hidden=!has;$("#tTools").hidden=!has;document.querySelector("#tHome .acts").hidden=!has;$("#tShelf").hidden=!has;
   $("#tHead").textContent=has?"أدوات "+SUBJS.find(x=>x.id===TSUBJ).t:"أدوات المعلم";
   document.querySelectorAll('#tHome a.tool[href^="teacher.html"]').forEach(a=>{const h=a.getAttribute("href").split("#");a.href="teacher.html?s="+(TSUBJ||"")+(h[1]?"#"+h[1]:"")});
-  if(typeof tShelfDraw==="function")tShelfDraw()}
+  const L=TSUBJ==="lang";document.querySelectorAll("#tTools a.tool").forEach(t=>{t.style.display=L&&/^(teacher|class-quiz|live|honor|explore)\.html/.test(t.getAttribute("href")||"")?"none":""});
+  if(L){$("#tShelf").hidden=true;document.querySelector("#tHome .acts").hidden=true}
+  if(typeof tShelfDraw==="function"&&!L)tShelfDraw()}
 $("#tSubj").addEventListener("click",e=>{const b=e.target.closest("[data-subj]");if(!b||b.disabled)return;TSUBJ=b.dataset.subj;LS.set("durus:subj",TSUBJ);tHonFor=null;subjRender();tRender()});
 $("#tSubjChg").onclick=()=>{TSUBJ=null;LS.del("durus:subj");subjRender()};
 function tPick(){const now=Date.now(),src=TSUBJ?TNFL():NFL;let best=src[0]||NFL[0],bs=-1;src.forEach(l=>{const L=TLS[l.id];if(!L)return;const u=untilMs(L),sc=(L.open&&now<u?3e13:0)+(u||1);if(sc>bs){bs=sc;best=l}});return best}
