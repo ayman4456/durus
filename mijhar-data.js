@@ -4,7 +4,7 @@
 const AR="٠١٢٣٤٥٦٧٨٩";
 const ar=v=>String(v==null?"":v).replace(/\d/g,d=>AR[d]);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ORDER=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6","math6l1","lang6l1","sci3l1","lang3l1","lang3l2"];
+const ORDER=["cells6","heredity6","plants6","microbes6","digestion6","foodchain6","ecosys6","resources6","math6l1","lang6l1","sci3l1","lang3l1","lang3l2","lang3l3"];
 const SUBJ=id=>/^math/.test(String(id||""))?"الرياضيات":/^(lang|read)/.test(String(id||""))?"لغتي":"العلوم";
 /* فلتر الدروس: درس محدد، أو كل دروس مادة (@sci / @math) */
 const inL=(id,L)=>!L||(L==="@sci"?SUBJ(id)==="العلوم":L==="@math"?SUBJ(id)==="الرياضيات":L==="@lang"?SUBJ(id)==="لغتي":id===L);
