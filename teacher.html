@@ -115,6 +115,8 @@ input[type=text]{border:1.5px solid var(--line);background:var(--card);border-ra
       <div class="row"><input type="file" id="xlFile" accept=".xlsx,.xls,.csv"><label>الفصل لكل الملف (اختياري) <input type="text" id="xlCls" placeholder="مثال: 6أ" style="width:90px"></label></div>
       <div id="xlPrev"></div>
       <div class="row" style="margin-top:10px"><input type="text" id="addNm" placeholder="إضافة طالب: الاسم"><input type="text" id="addCls" placeholder="الفصل" style="width:80px"><button class="btn" id="addBtn">إضافة</button><span class="hint" id="rosMsg"></span></div>
+      <div class="row" style="margin-top:10px"><input type="search" id="rosQ" placeholder="🔍 ابحث عن طالب بالاسم أو الرمز لإرسال رابط دخوله" style="flex:1;min-width:220px"></div>
+      <p class="hint" style="margin:4px 0 0">🔗 <b>رابط الدخول</b>: يضغطه الطالب فيدخل مباشرة دون كتابة الرمز. 💬 زر واتساب يفتح رسالة جاهزة لولي الأمر. أرقام أولياء الأمور تُحفظ <b>على هذا الجهاز فقط</b> ولا تُرفع إلى المنصة.</p>
       <div id="rosList"></div>
     </section>
     <div class="kpis" id="kpis"></div>
@@ -244,6 +246,14 @@ function renderHonor(){const L=LESSONS[lesson];if(!L)return;$("#hnCard").hidden=
 
 /* ---------- كشف الطلاب ---------- */
 let XL=null;
+/* جوالات أولياء الأمور: تُحفظ في هذا المتصفح فقط (لا تُرفع إلى Firestore) */
+const PHK="mijhar:phones",PH=(()=>{try{return JSON.parse(localStorage.getItem(PHK)||"{}")}catch(e){return {}}})();
+const phSave=()=>{try{localStorage.setItem(PHK,JSON.stringify(PH))}catch(e){}};
+const phNorm=v=>{let d=String(v||"").replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g,"");if(/^05\d{8}$/.test(d))d="966"+d.slice(1);else if(/^5\d{8}$/.test(d))d="966"+d;else if(/^009665\d{8}$/.test(d))d=d.slice(2);return /^9665\d{8}$/.test(d)?d:""};
+const phOf=x=>PH[x.cls+"|"+x.name]||"";
+const loginUrl=c=>new URL("./",location.href).href+"?k="+c;
+const waMsg=x=>"السلام عليكم ورحمة الله 🌿\nولي أمر الطالب: "+x.name+" (فصل "+x.cls+")\n\nهذا رابط دخول ابنكم إلى منصة «مِجهر» للكتب التفاعلية:\n"+loginUrl(x.code)+"\n\nيضغط الطالب الرابط فيدخل مباشرة. ورمزه لمن يحب كتابته: "+x.code+"\nنرجو الاحتفاظ بهذه الرسالة.";
+const waUrl=x=>{const p=phOf(x);return "https://wa.me/"+(p||"")+"?text="+encodeURIComponent(waMsg(x))};
 function rosRender(){let cl=[...new Set(ROSTER.map(x=>x.cls))].sort((a,b)=>a.localeCompare(b,"ar"));
   const clA=cl;{const g=LG();cl=cl.filter(c=>MJG.clsOk(c,g))}
   const chk=new Set([...document.querySelectorAll("#sessCls input:checked")].map(i=>i.value)),first=!document.querySelector("#sessCls input");
@@ -251,26 +261,27 @@ function rosRender(){let cl=[...new Set(ROSTER.map(x=>x.cls))].sort((a,b)=>a.loc
   const cq=$("#cqCls").value;$("#cqCls").innerHTML=cl.length?cl.map(c=>'<option'+(c===cq?" selected":"")+'>'+esc(c)+'</option>').join(""):'<option value="">ارفع الكشف أولًا</option>';
   const seen={},dups=[];ROSTER.slice().sort((a,b)=>((a.at&&a.at.toMillis?a.at.toMillis():0)-(b.at&&b.at.toMillis?b.at.toMillis():0))||a.code.localeCompare(b.code)).forEach(x=>{const k=x.cls+"|"+x.name;if(seen[k])dups.push(x);else seen[k]=1});
   $("#rosList").innerHTML=(dups.length?'<div class="sess-state" style="border-color:var(--bad)"><b style="color:var(--bad)">⚠ يوجد '+ar(dups.length)+' اسمًا مكررًا في الكشف</b> (غالبًا من الضغط على زر الحفظ مرتين). يُبقى لكل طالب رمزه الأول ويُحذف المكرر.<div class="row" style="margin-top:6px"><button class="btn primary" id="dupDel">حذف المكرر ('+ar(dups.length)+')</button></div></div>':'')+(clA.length?clA.map(c=>{const st=ROSTER.filter(x=>x.cls===c).sort((a,b)=>a.name.localeCompare(b.name,"ar"));
-    return '<details class="ros-cls"><summary><span class="sp">فصل '+esc(c)+' ('+ar(st.length)+' طالبًا)</span><button class="btn" data-print="'+esc(c)+'">طباعة البطاقات</button></summary><div class="tbl"><table><tr><th>الاسم</th><th>الرمز</th><th></th></tr>'+
-      st.map(x=>'<tr><td>'+esc(x.name)+'</td><td class="cd">'+esc(x.code)+'</td><td><button class="xdel" title="حذف" data-del="'+esc(x.code)+'">✕</button></td></tr>').join("")+'</table></div></details>'}).join(""):'<p class="hint">لا يوجد كشف بعد.</p>');
+    return '<details class="ros-cls"><summary><span class="sp">فصل '+esc(c)+' ('+ar(st.length)+' طالبًا)</span><button class="btn" data-print="'+esc(c)+'">طباعة البطاقات</button></summary><div class="tbl"><table><tr><th>الاسم</th><th>الرمز</th><th>رابط الدخول</th><th></th></tr>'+
+      st.map(x=>'<tr data-q="'+esc(x.name+' '+x.code)+'"><td>'+esc(x.name)+'</td><td class="cd">'+esc(x.code)+'</td><td style="white-space:nowrap"><button class="btn" data-copy="'+esc(x.code)+'" title="نسخ رابط الدخول">🔗 نسخ</button> <a class="btn" target="_blank" rel="noopener" href="'+esc(waUrl(x))+'" title="'+(phOf(x)?'إرسال إلى ولي الأمر':'اختر جهة الاتصال في واتساب')+'">💬 واتساب'+(phOf(x)?'':' <small>(بلا رقم)</small>')+'</a></td><td><button class="xdel" title="حذف" data-del="'+esc(x.code)+'">✕</button></td></tr>').join("")+'</table></div></details>'}).join(""):'<p class="hint">لا يوجد كشف بعد.</p>');
   const dd=$("#dupDel");if(dd)dd.onclick=()=>{if(!confirm("حذف "+dups.length+" رمزًا مكررًا؟ يبقى لكل طالب رمز واحد."))return;dd.disabled=true;dd.textContent="جارٍ الحذف…";
     if(demo||!db){const del=new Set(dups.map(x=>x.code));ROSTER=ROSTER.filter(x=>!del.has(x.code));rosRender();return}
     const ch=[];for(let i=0;i<dups.length;i+=400)ch.push(dups.slice(i,i+400));
     Promise.all(ch.map(c=>{const b=db.batch();c.forEach(x=>b.delete(db.collection("durus_roster").doc(x.code)));return b.commit()})).then(()=>{$("#rosMsg").textContent="✓ حُذف المكرر"}).catch(()=>{$("#rosMsg").textContent="تعذّر الحذف.";dd.disabled=false})};
-  sessRender();if(rows.length||demo)render()}
+  rosFilter();sessRender();if(rows.length||demo)render()}
+function rosFilter(){const q=($("#rosQ")||{}).value;const t=String(q||"").trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));document.querySelectorAll("#rosList details.ros-cls").forEach(d=>{let n=0;d.querySelectorAll("tr[data-q]").forEach(r=>{const ok=!t||r.dataset.q.indexOf(t)>=0;r.style.display=ok?"":"none";if(ok)n++});d.style.display=t&&!n?"none":"";if(t&&n)d.open=true})}
 const ORD={"الأول":1,"الثاني":2,"الثالث":3,"الرابع":4,"الخامس":5,"السادس":6};
 const cleanNm=n=>String(n||"").replace(/\s*-\s*/g," ").replace(/\s+/g," ").trim();
 function gradeKey(g){const m=Object.keys(ORD).find(k=>g.indexOf(k)===0);const n=m?ORD[m]:"";return /المتوسط/.test(g)?n+"م":/الثانوي/.test(g)?n+"ث":String(n)}
 /* كشف نظام نور: أوراق متعددة، وفي كل ورقة «الصف» و«الفصل» ثم جدول «م · اسم الطالب …». نأخذ الاسم والفصل فقط */
-function parseNoor(aoa){const out=[];let g="",c="",ni=-1,mi=-1,fi=-1;
+function parseNoor(aoa){const out=[];let g="",c="",ni=-1,mi=-1,fi=-1,pi=-1;
   aoa.forEach(r0=>{const r=(r0||[]).map(x=>String(x==null?"":x).trim());if(!r.some(Boolean))return;
-    if(r.indexOf("اسم الطالب")>=0){ni=r.indexOf("اسم الطالب");mi=r.indexOf("م");fi=r.indexOf("الفصل");return}
+    if(r.indexOf("اسم الطالب")>=0){ni=r.indexOf("اسم الطالب");mi=r.indexOf("م");fi=r.indexOf("الفصل");pi=r.findIndex(x=>/جوال/.test(x));return}
     const isRow=ni>=0&&mi>=0&&/^\d+$/.test(r[mi]||"")&&r[ni];
     if(!isRow){if(r.indexOf("الصف")>=0){const v=r.find(x=>/الابتدائي|المتوسط|الثانوي/.test(x));if(v){g=v;ni=-1}}
       if(r.indexOf("الفصل")>=0){const v=r.find(x=>/^\d{1,2}$/.test(x));if(v)c=v}return}
     const cc=fi>=0&&/^\d{1,2}$/.test(r[fi]||"")?r[fi]:c;
-    out.push({name:cleanNm(r[ni]),grade:g,cls:gradeKey(g)+"/"+cc})});
-  return out.filter(x=>x.name.length>2)}
+    out.push({name:cleanNm(r[ni]),grade:g,cls:gradeKey(g)+"/"+cc,ph:pi>=0?phNorm(r[pi]):""})});
+  const sn={};return out.filter(x=>{const k=x.cls+"|"+x.name;if(x.name.length<3||sn[k])return false;sn[k]=1;return true})}
 function parseSheet(aoa){
   const flat=aoa.map(r=>(r||[]).map(x=>String(x==null?"":x).trim()));
   if(flat.some(r=>r.indexOf("اسم الطالب")>=0)&&flat.some(r=>r.indexOf("الصف")>=0&&r.some(x=>/الابتدائي|المتوسط|الثانوي/.test(x))))return parseNoor(flat);
@@ -280,16 +291,17 @@ function parseSheet(aoa){
   return rows.slice(h+1).map(r=>({name:cleanNm(r[ni]),cls:fixed||(ci>=0?String(r[ci]||"").trim():"")})).filter(x=>x.name.length>2&&!/^\d+$/.test(x.name))}
 let XN=null,XSRC="";
 function xlPreview(){if(!XL&&!XN){$("#xlPrev").innerHTML="";return}
-  const L=XN||parseSheet(XL),noCls=L.filter(x=>!x.cls||/\/$/.test(x.cls)||/^\//.test(x.cls));
+  const L=XN||parseSheet(XL),nph=L.filter(x=>x.ph).length,noCls=L.filter(x=>!x.cls||/\/$/.test(x.cls)||/^\//.test(x.cls));
   const groups={};L.forEach(x=>{const k=x.cls||"؟";(groups[k]=groups[k]||{k:k,g:x.grade||"",n:0,d:0}).n++;if(ROSTER.some(y=>y.name===x.name&&y.cls===x.cls))groups[k].d++});
   const keys=Object.keys(groups).sort((a,b)=>a.localeCompare(b,"ar",{numeric:true})),has6=keys.some(k=>/^6\//.test(k));
   $("#xlPrev").innerHTML='<div class="sess-state">'+(XSRC?'<b>'+XSRC+'</b><br>':'')+'وُجد '+ar(L.length)+' اسمًا في '+ar(keys.length)+' فصول. اختر الفصول التي تريد إضافتها:'+
     '<div class="row" style="margin:6px 0;flex-wrap:wrap">'+keys.map(k=>{const G=groups[k];return '<label style="border:1px solid var(--line);border-radius:10px;padding:4px 10px"><input type="checkbox" data-xg="'+esc(k)+'"'+((!has6||/^6\//.test(k))?" checked":"")+'> فصل '+esc(k)+(G.g?' <span class="miss">'+esc(G.g)+'</span>':'')+' ('+ar(G.n)+(G.d?' · '+ar(G.d)+' موجودون':'')+')</label>'}).join("")+'</div>'+
-    '<span class="miss">نأخذ الاسم والفصل فقط؛ لا يُحفظ رقم الهوية ولا جوال ولي الأمر.</span>'+
+    '<span class="miss">نرفع إلى المنصة الاسم والفصل فقط. لا يُحفظ رقم الهوية'+(nph?'. وجوال ولي الأمر (موجود لـ'+ar(nph)+' طالبًا) يُحفظ للفصول المختارة <b>على هذا الجهاز فقط</b> لإرسال روابط الدخول.':'، ولا جوال ولي الأمر.')+'</span>'+
     (noCls.length?'<br><b style="color:var(--bad)">لم أجد الفصل لبعض الأسماء؛ اكتب اسم الفصل في الخانة أعلاه.</b>':'<div class="row" style="margin-top:6px"><button class="btn primary" id="xlSave">حفظ الفصول المختارة وتوليد الرموز</button><span class="miss" id="xlCount"></span></div>')+'</div>';
   const sel=()=>{const ks=new Set([...document.querySelectorAll("[data-xg]:checked")].map(i=>i.dataset.xg));return L.filter(x=>ks.has(x.cls)&&!ROSTER.some(y=>y.name===x.name&&y.cls===x.cls))};
   const upd=()=>{const c=$("#xlCount");if(c)c.textContent=ar(sel().length)+" طالبًا جديدًا"};document.querySelectorAll("[data-xg]").forEach(i=>i.onchange=upd);upd();
-  const b=$("#xlSave");if(b)b.onclick=()=>{const nw=sel();if(!nw.length||b.disabled)return;b.disabled=true;b.textContent="جارٍ الحفظ…";rosAdd(nw);XN=null;XSRC=""}}
+  const b=$("#xlSave");if(b)b.onclick=()=>{const ks=new Set([...document.querySelectorAll("[data-xg]:checked")].map(i=>i.dataset.xg));let np=0;L.forEach(x=>{if(x.ph&&ks.has(x.cls)){PH[x.cls+"|"+x.name]=x.ph;np++}});if(np){phSave();rosRender()}const nw=sel();if(!nw.length||b.disabled){if(np)$("#rosMsg").textContent="✓ حُفظت أرقام أولياء الأمور ("+ar(np)+") على هذا الجهاز.";return}b.disabled=true;b.textContent="جارٍ الحفظ…";rosAdd(nw);XN=null;XSRC=""}}
+if(location.protocol==="file:")window.__T={parseSheet:parseSheet,load:a=>{XL=a;xlPreview()},ros:()=>ROSTER,wa:x=>waUrl(x)};
 /* استقبال الكشف من إضافة «مِجهر — نور» عبر رابط محلي (#noor=…) دون إرساله إلى أي خادم */
 (function(){const h=location.hash;if(h.indexOf("#noor=")!==0)return;
   try{const raw=decodeURIComponent(escape(atob(h.slice(6).replace(/-/g,"+").replace(/_/g,"/"))));const d=JSON.parse(raw);
@@ -302,10 +314,10 @@ function rosAdd(list){if(!list.length)return;const used=new Set(ROSTER.map(x=>x.
   $("#rosMsg").textContent="جارٍ الحفظ…";const chunks=[];for(let i=0;i<add.length;i+=400)chunks.push(add.slice(i,i+400));
   Promise.all(chunks.map(ch=>{const b=db.batch();ch.forEach(x=>b.set(db.collection("durus_roster").doc(x.code),{name:x.name,cls:x.cls,at:firebase.firestore.FieldValue.serverTimestamp()}));return b.commit()}))
    .then(()=>{$("#rosMsg").textContent="✓ أُضيف "+ar(add.length)+" طالبًا.";XL=null;$("#xlFile").value="";xlPreview()}).catch(()=>$("#rosMsg").textContent="تعذّر الحفظ: تحقّق من قواعد Firestore.")}
-function printCards(c){const st=ROSTER.filter(x=>x.cls===c).sort((a,b)=>a.name.localeCompare(b.name,"ar")),url=new URL("./",location.href).href,w=window.open("","_blank");if(!w)return;
-  w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بطاقات الدخول · فصل '+esc(c)+'</title><style>@page{size:A4;margin:8mm}body{font-family:Tahoma,sans-serif;margin:0}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.c{border:1.5px dashed #888;border-radius:8px;padding:8px 10px;break-inside:avoid;display:flex;gap:8px;align-items:center}.c .t{flex:1}.c small{color:#555;display:block;font-size:11px}.c b{font-size:14px;display:block;margin:2px 0}.cd{font-size:26px;font-weight:700;letter-spacing:6px;direction:ltr;text-align:center;border:2px solid #2f5f3c;border-radius:6px;margin-top:4px;color:#2f5f3c}.q{width:74px;height:74px;flex:none}.q img,.q canvas{width:74px!important;height:74px!important}.n{text-align:center;font-size:12px;color:#555;margin:0 0 4mm}</style></head><body><p class="n">بطاقات دخول الكتاب التفاعلي · فصل '+esc(c)+' · قصّ البطاقات وسلّم كل طالب بطاقته · امسح الباركود، ثم اختر «أنا طالب» واكتب الرمز</p><div class="g">'+
-    st.map(x=>'<div class="c"><div class="t"><small>رمز دخولك لمنصة «مِجهر»</small><b>'+esc(x.name)+'</b><small>فصل '+esc(c)+'</small><div class="cd">'+esc(x.code)+'</div></div><div class="q"></div></div>').join("")+
-    '</div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>(function(){var u='+JSON.stringify(url)+';try{var d=document.createElement("div");new QRCode(d,{text:u,width:148,height:148,correctLevel:QRCode.CorrectLevel.M});setTimeout(function(){var cv=d.querySelector("canvas"),src=cv?cv.toDataURL():(d.querySelector("img")||{}).src;document.querySelectorAll(".q").forEach(function(q){q.innerHTML=\'<img src="\'+src+\'">\'});setTimeout(print,300)},300)}catch(e){setTimeout(print,300)}})();<\/script></body></html>');w.document.close()}
+function printCards(c){const st=ROSTER.filter(x=>x.cls===c).sort((a,b)=>a.name.localeCompare(b.name,"ar")),w=window.open("","_blank");if(!w)return;
+  w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بطاقات الدخول · فصل '+esc(c)+'</title><style>@page{size:A4;margin:8mm}body{font-family:Tahoma,sans-serif;margin:0}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.c{border:1.5px dashed #888;border-radius:8px;padding:8px 10px;break-inside:avoid;display:flex;gap:8px;align-items:center}.c .t{flex:1}.c small{color:#555;display:block;font-size:11px}.c b{font-size:14px;display:block;margin:2px 0}.cd{font-size:26px;font-weight:700;letter-spacing:6px;direction:ltr;text-align:center;border:2px solid #2f5f3c;border-radius:6px;margin-top:4px;color:#2f5f3c}.q{width:74px;height:74px;flex:none}.q img,.q canvas{width:74px!important;height:74px!important}.n{text-align:center;font-size:12px;color:#555;margin:0 0 4mm}</style></head><body><p class="n">بطاقات الدخول إلى منصة «مِجهر» · فصل '+esc(c)+' · قصّ البطاقات وسلّم كل طالب بطاقته · يمسح الطالب الباركود بكاميرا الجوال فيدخل المنصة مباشرة، أو يكتب الرمز</p><div class="g">'+
+    st.map(x=>'<div class="c"><div class="t"><small>رمز دخولك لمنصة «مِجهر»</small><b>'+esc(x.name)+'</b><small>فصل '+esc(c)+'</small><div class="cd">'+esc(x.code)+'</div></div><div class="q" data-u="'+esc(loginUrl(x.code))+'"></div></div>').join("")+
+    '</div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>(function(){try{document.querySelectorAll(".q").forEach(function(q){new QRCode(q,{text:q.getAttribute("data-u"),width:148,height:148,correctLevel:QRCode.CorrectLevel.M})});setTimeout(print,700)}catch(e){setTimeout(print,300)}})();<\/script></body></html>');w.document.close()}
 
 /* ---------- جلسة الحصة ---------- */
 const untilMs=()=>LIVE&&LIVE.until?(LIVE.until.toMillis?LIVE.until.toMillis():+LIVE.until):0;
@@ -379,7 +391,10 @@ $("#xlFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)retur
 $("#xlCls").addEventListener("input",xlPreview);
 $("#xlFile").addEventListener("click",()=>{XN=null;XSRC=""});
 $("#addBtn").addEventListener("click",()=>{const n=$("#addNm").value.trim().replace(/\s+/g," "),c=$("#addCls").value.trim();if(n.length<3||!c){$("#rosMsg").textContent="اكتب الاسم والفصل.";return}if(ROSTER.some(x=>x.name===n&&x.cls===c)){$("#rosMsg").textContent="الطالب موجود في الكشف.";return}rosAdd([{name:n,cls:c}]);$("#addNm").value=""});
+$("#rosQ").addEventListener("input",rosFilter);
 $("#rosList").addEventListener("click",e=>{const p=e.target.closest("[data-print]");if(p){e.preventDefault();printCards(p.dataset.print);return}
+  const cp=e.target.closest("[data-copy]");if(cp){const u=loginUrl(cp.dataset.copy),done=()=>{const o=cp.textContent;cp.textContent="✓ نُسخ";setTimeout(()=>cp.textContent=o,1500)};
+    if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>prompt("انسخ الرابط:",u));else prompt("انسخ الرابط:",u);return}
   const d=e.target.closest("[data-del]");if(!d)return;const x=ROSTER.find(y=>y.code===d.dataset.del);if(!x||!confirm("حذف "+x.name+" من الكشف؟ لن يستطيع الدخول برمزه."))return;
   if(demo||!db){ROSTER=ROSTER.filter(y=>y!==x);rosRender();return}db.collection("durus_roster").doc(x.code).delete()});
 $("#sessStart").addEventListener("click",()=>{const cls=[...document.querySelectorAll("#sessCls input:checked")].map(i=>i.value);if(!cls.length){$("#sessState").textContent="اختر فصلًا واحدًا على الأقل.";return}

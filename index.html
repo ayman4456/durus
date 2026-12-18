@@ -241,7 +241,7 @@ footer b{color:var(--ink);font-weight:600}
       <label for="sCode">رمز الدخول</label>
       <input id="sCode" class="code" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="sMsg">
       <div class="row"><button class="btn solid" id="sGo">ادخل</button></div>
-      <p class="sub" style="margin:10px 0 0">نسيت رمزك؟ اطلبه من معلمك، فهو مكتوب في بطاقتك.</p>
+      <p class="sub" style="margin:10px 0 0">نسيت رمزك؟ امسح الباركود في بطاقتك فتدخل مباشرة، أو اطلب من معلمك أن يرسل رابط دخولك إلى واتساب ولي أمرك.</p>
       <div class="msg" id="sMsg" role="status"></div>
     </div>
 
@@ -595,11 +595,15 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 /* ---------- البدء ---------- */
 const Q=new URLSearchParams(location.search),NX=Q.get("next")||"",NEXT=/^[\w-]+\.html(#[\w-]*)?$/.test(NX)?NX:"";
 if(Q.get("switch")==="1"&&FB){signOutStu();history.replaceState(null,"",location.pathname+(NEXT?"?next="+encodeURIComponent(NEXT):""))}
+/* رابط الدخول الشخصي: ?k=1234 يُدخل الطالب مباشرة ثم يُحذف الرمز من شريط العنوان */
+const KC=(Q.get("k")||"").replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/\D/g,"");
+if(Q.has("k")){const q2=new URLSearchParams(location.search);q2.delete("k");history.replaceState(null,"",location.pathname+(q2.toString()?"?"+q2:""))}
+if(/^\d{4}$/.test(KC)&&FB&&!(STU&&String(STU.code)===KC)){if(STU)signOutStu();setTimeout(()=>{$("#sCode").value=KC;codeLogin()},0)}
 if(STU&&NEXT&&FB){bookStu();location.replace(NEXT)}
 if(NEXT&&FB&&!STU)setTimeout(()=>{$("#sMsg").style.color="var(--muted)";$("#sMsg").textContent="سجّل دخولك برمزك، ثم يُفتح لك الكتاب مباشرة."},0);
 if(STU)bookStu();
 studentView();
-const P=new URLSearchParams(location.search);door(NEXT?"s":P.get("t")==="1"?"t":LS.get("durus:role","s"));
+const P=new URLSearchParams(location.search);door(NEXT||KC?"s":P.get("t")==="1"?"t":LS.get("durus:role","s"));
 
 /* ---------- رف المعلم: عرض الكتب في الحصة ---------- */
 var tShelfDraw=null;
