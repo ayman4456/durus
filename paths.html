@@ -28,6 +28,13 @@ input,select,button{font:inherit;font-weight:800;color:var(--ink);background:var
 .ls.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,transparent)}
 .ls small{display:block;color:var(--ink2);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qmode{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px}.qmode label{display:flex;gap:6px;align-items:center;cursor:pointer}.qmode input{width:18px;height:18px;accent-color:var(--teal)}
+.qtools{margin:6px 0 10px}.qtools .btn{padding:6px 12px}
+.qles{border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}.qles>summary{cursor:pointer;padding:10px 12px;font-weight:900;background:color-mix(in srgb,var(--teal) 6%,transparent);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qles>summary small{color:var(--ink2);font-weight:700}.qles .acts{margin-inline-start:auto;display:flex;gap:6px}.qles .acts button{padding:2px 10px;font-size:13px;border-radius:99px}
+.qi{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-top:1px solid var(--line);cursor:pointer}.qi input{width:18px;height:18px;margin-top:4px;accent-color:var(--teal);flex:none}
+.qi .qt{font-weight:700;line-height:1.7}.qi .qt img{max-height:70px;vertical-align:middle}.qi .qm{display:block;color:var(--ink2);font-size:13px;font-weight:700}
+.qi.off .qt{opacity:.55}
 .sum{background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:14px;padding:10px 12px;margin:10px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .path{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
@@ -49,8 +56,16 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--nav
   <div id="app" hidden>
     <div class="card">
       <h2>١. اختر الدروس</h2>
-      <p style="margin:0;color:var(--ink2)">تدخل في المسار <b>جميع أسئلة «نافس»</b> للدروس المحددة.</p>
+      <p style="margin:0;color:var(--ink2)">حدّد الدروس، ثم اختر: كل أسئلتها، أو أسئلة تنتقيها بنفسك حتى لا يطول المسار على الطالب.</p>
       <div class="lessons" id="lessons"></div>
+      <div class="qmode" id="qmode">
+        <label><input type="radio" name="qm" value="all" checked> كل أسئلة الدروس المحددة</label>
+        <label><input type="radio" name="qm" value="pick"> أختار الأسئلة بنفسي</label>
+      </div>
+      <div id="qbox" hidden>
+        <div class="row qtools"><b>اختيار سريع متوازن:</b><button type="button" class="btn ghost" data-rnd="10">١٠ أسئلة</button><button type="button" class="btn ghost" data-rnd="15">١٥ سؤالًا</button><button type="button" class="btn ghost" data-rnd="20">٢٠ سؤالًا</button><span style="color:var(--ink2);font-size:14px">يوزّع الأسئلة على الدروس والمؤشرات، ثم عدّل بنفسك.</span></div>
+        <div id="qlist"></div>
+      </div>
       <h2 style="margin-top:14px">٢. الفصول</h2>
       <div class="chips" id="classes"></div>
       <h2 style="margin-top:14px">٣. التفاصيل</h2>
@@ -79,7 +94,7 @@ const ND=window.NAFES_DATA||{};document.getElementById("gNm").textContent="· ا
 const LV=["معرفة","تطبيق","استدلال"];
 const toMs=v=>!v?0:typeof v==="number"?v:v.toMillis?v.toMillis():v.seconds?v.seconds*1000:0;
 const P=new URLSearchParams(location.search),DEMO=P.get("demo")==="1"||!(window.DURUS_FB&&window.DURUS_FB.apiKey&&window.firebase);
-let db=null,auth=null,ROSTER=[],SEL=new Set(),CLS=new Set(),PATHS=[],DEMOSTORE={live:{},res:{}};
+let db=null,auth=null,ROSTER=[],SEL=new Set(),PICK={},PMODE="all",CLS=new Set(),PATHS=[],DEMOSTORE={live:{},res:{}};
 function boot(){
   if(DEMO){$("#demoNote").hidden=false;ROSTER=[{name:"طالب ١",cls:"6/1",code:"1001"},{name:"طالب ٢",cls:"6/2",code:"1002"},{name:"طالب ٣",cls:"6/3",code:"1003"}];show();return}
   if(!firebase.apps.length)firebase.initializeApp(window.DURUS_FB);db=firebase.firestore();auth=firebase.auth();
@@ -88,23 +103,42 @@ function boot(){
     db.collection("durus_live").where("type","==","path").onSnapshot(s=>{PATHS=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>toMs(b.startedAt||b.created)-toMs(a.startedAt||a.created));list()})})}
 function show(){$("#app").hidden=false;
   $("#lessons").innerHTML=ORDER.map(k=>{const D=ND[k],lv=[0,1,2].map(i=>D.Q.filter(q=>q.lv===i).length);return '<label class="ls" data-l="'+k+'"><input type="checkbox" value="'+k+'"><span><b>'+esc(D.title)+'</b><small>'+ar(D.Q.length)+' أسئلة · معرفة '+ar(lv[0])+' · تطبيق '+ar(lv[1])+' · استدلال '+ar(lv[2])+'</small></span></label>'}).join("")+(ORDER.length?"":"<p>لا توجد دروس «نافس» للصف "+MJG.name()+" بعد.</p>");
-  $("#lessons").onchange=e=>{const c=e.target;if(c.checked)SEL.add(c.value);else SEL.delete(c.value);c.closest(".ls").classList.toggle("on",c.checked);sum()};
+  $("#lessons").onchange=e=>{const c=e.target;if(c.checked){SEL.add(c.value);if(!PICK[c.value])PICK[c.value]=new Set(ND[c.value].Q.map((q,i)=>i))}else SEL.delete(c.value);c.closest(".ls").classList.toggle("on",c.checked);qlist();sum()};
+  $("#qmode").onchange=e=>{PMODE=e.target.value;$("#qbox").hidden=PMODE!=="pick";qlist();sum()};
+  $("#qbox").onclick=e=>{const r=e.target.closest("[data-rnd]");if(r){rnd(+r.dataset.rnd);return}
+    const a=e.target.closest("[data-all]");if(a){e.preventDefault();const k=a.dataset.all;PICK[k]=new Set(a.dataset.v==="1"?ND[k].Q.map((q,i)=>i):[]);qlist();sum()}};
+  $("#qlist").onchange=e=>{const c=e.target;if(!c.dataset.k)return;const S=PICK[c.dataset.k];if(c.checked)S.add(+c.dataset.i);else S.delete(+c.dataset.i);c.closest(".qi").classList.toggle("off",!c.checked);const h=c.closest(".qles").querySelector(".cnt");if(h)h.textContent=ar(S.size)+" من "+ar(ND[c.dataset.k].Q.length);sum()};
   const cs=[...new Set(ROSTER.map(r=>r.cls))].filter(c=>c&&MJG.clsOk(c)).sort((a,b)=>String(a).localeCompare(String(b),"ar",{numeric:true}));
   $("#classes").innerHTML=cs.length?cs.map(c=>'<span class="chip" data-c="'+esc(c)+'">'+esc(c)+'</span>').join(""):'<span style="color:var(--bad)">ارفع كشف الطلاب أولًا من لوحة المعلم.</span>';
   $("#classes").onclick=e=>{const c=e.target.closest("[data-c]");if(!c)return;const v=c.dataset.c;if(CLS.has(v))CLS.delete(v);else CLS.add(v);c.classList.toggle("on");sum()};
   $("#send").onclick=send;sum();if(DEMO)list()}
+/* انتقاء الأسئلة: PICK[k] = أرقام الأسئلة المختارة من الدرس k (حسب ترتيبها في البنك) */
+const LVN=["معرفة","تطبيق","استدلال"];
+function picked(k){const D=ND[k];return PMODE==="pick"&&PICK[k]?D.Q.map((q,i)=>i).filter(i=>PICK[k].has(i)):D.Q.map((q,i)=>i)}
+function qlist(){if(PMODE!=="pick"){return}const ls=ORDER.filter(k=>SEL.has(k));
+  if(!ls.length){$("#qlist").innerHTML='<p style="color:var(--ink2)">حدّد درسًا أولًا لتظهر أسئلته هنا.</p>';return}
+  $("#qlist").innerHTML=ls.map((k,j)=>{const D=ND[k],S=PICK[k];return '<details class="qles"'+(ls.length===1||j===ls.length-1?" open":"")+'><summary>'+esc(D.title)+' <small class="cnt">'+ar(S.size)+' من '+ar(D.Q.length)+'</small><span class="acts"><button type="button" class="btn ghost" data-all="'+k+'" data-v="1">الكل</button><button type="button" class="btn ghost" data-all="'+k+'" data-v="0">لا شيء</button></span></summary>'+
+    (D.passage?'<p style="margin:6px 12px;color:var(--ink2);font-size:13px">📖 يظهر النص للطالب قبل أول سؤال تختاره من هذا الدرس.</p>':'')+
+    D.Q.map((q,i)=>{const on=S.has(i),st=D.STDS[q.std]||{};return '<label class="qi'+(on?"":" off")+'"><input type="checkbox" data-k="'+k+'" data-i="'+i+'"'+(on?" checked":"")+'><span><span class="qt">'+ar(i+1)+'. '+q.q+'</span><span class="qm">'+LVN[q.lv]+' · <span dir="ltr">'+esc(st.code||"")+'</span> '+esc(st.t||"")+'</span></span></label>'}).join("")+'</details>'}).join("")}
+function rnd(n){const ls=ORDER.filter(k=>SEL.has(k));if(!ls.length)return;
+  /* توزيع متوازن: دورة على الدروس، وداخل كل درس دورة على المؤشرات */
+  const pools=ls.map(k=>{const D=ND[k],by={};D.Q.forEach((q,i)=>{(by[q.std]=by[q.std]||[]).push(i)});Object.values(by).forEach(a=>a.sort(()=>Math.random()-.5));return {k,lists:Object.values(by).sort(()=>Math.random()-.5),p:0}});
+  ls.forEach(k=>PICK[k]=new Set());let left=Math.min(n,ls.reduce((a,k)=>a+ND[k].Q.length,0)),guard=0;
+  while(left>0&&guard++<5000){for(const P of pools){if(left<=0)break;const L=P.lists.filter(a=>a.length);if(!L.length)continue;const a=L[P.p++%L.length];PICK[P.k].add(a.pop());left--}}
+  qlist();sum()}
 function sum(){const ls=ORDER.filter(k=>SEL.has(k));if(!ls.length){$("#sum").textContent="اختر درسًا واحدًا على الأقل.";return}
-  const Q=ls.reduce((a,k)=>a.concat(ND[k].Q),[]),lv=[0,1,2].map(i=>Q.filter(q=>q.lv===i).length),std=new Set();ls.forEach(k=>ND[k].STDS.forEach(s=>std.add(s.code)));
-  $("#sum").innerHTML='📋 المسار: <b>'+ar(ls.length)+'</b> دروس · <b>'+ar(Q.length)+'</b> سؤالًا · <b>'+ar(std.size)+'</b> معايير<br>معرفة '+ar(lv[0])+' · تطبيق '+ar(lv[1])+' · استدلال '+ar(lv[2])+' · الفصول: '+(CLS.size?[...CLS].map(esc).join("، "):"لم تُحدد")}
+  const Q=ls.reduce((a,k)=>a.concat(picked(k).map(i=>ND[k].Q[i])),[]),lv=[0,1,2].map(i=>Q.filter(q=>q.lv===i).length),std=new Set();ls.forEach(k=>picked(k).forEach(i=>{const s=ND[k].STDS[ND[k].Q[i].std];if(s)std.add(s.code)}));
+  $("#sum").innerHTML=(PMODE==="pick"&&Q.length>25?'<span style="color:var(--bad)">⚠️ أكثر من ٢٥ سؤالًا قد يُتعب الطالب؛ يُفضَّل ١٠–٢٠.</span><br>':'')+'📋 المسار: <b>'+ar(ls.length)+'</b> دروس · <b>'+ar(Q.length)+'</b> سؤالًا · <b>'+ar(std.size)+'</b> معايير<br>معرفة '+ar(lv[0])+' · تطبيق '+ar(lv[1])+' · استدلال '+ar(lv[2])+' · الفصول: '+(CLS.size?[...CLS].map(esc).join("، "):"لم تُحدد")}
 function send(){const ls=ORDER.filter(k=>SEL.has(k)),m=$("#sm");m.className="msg";
-  if(!ls.length){m.textContent="اختر الدروس.";return}if(!CLS.size){m.textContent="اختر فصلًا واحدًا على الأقل.";return}
+  if(!ls.length){m.textContent="اختر الدروس.";return}const use=ls.filter(k=>picked(k).length);if(!use.length){m.textContent="اختر سؤالًا واحدًا على الأقل.";return}if(!CLS.size){m.textContent="اختر فصلًا واحدًا على الأقل.";return}
   const h=+$("#hours").value,title=$("#title").value.trim()||("مسار نافس: "+ls.map(k=>ND[k].title).join(" + ")),id="path_"+Date.now().toString(36);
-  const std=[];ls.forEach(k=>ND[k].STDS.forEach(s=>{if(!std.some(x=>x.code===s.code))std.push({code:s.code,t:s.t})}));
-  const data={type:"path",title:title.slice(0,120),lessons:ls,classes:[...CLS],open:true,sid:id,stds:std,qn:ls.reduce((a,k)=>a+ND[k].Q.length,0)};
+  const std=[];use.forEach(k=>picked(k).forEach(i=>{const s=ND[k].STDS[ND[k].Q[i].std];if(s&&!std.some(x=>x.code===s.code))std.push({code:s.code,t:s.t})}));
+  const data={type:"path",title:title.slice(0,120),lessons:use,classes:[...CLS],open:true,sid:id,stds:std,qn:use.reduce((a,k)=>a+picked(k).length,0)};
+  if(PMODE==="pick"){const pk={};use.forEach(k=>{if(picked(k).length<ND[k].Q.length)pk[k]=picked(k)});if(Object.keys(pk).length)data.pick=pk}
   if(DEMO){DEMOSTORE.live[id]=Object.assign({},data,{startedAt:Date.now(),until:Date.now()+h*3600e3});PATHS=Object.keys(DEMOSTORE.live).map(k=>Object.assign({id:k},DEMOSTORE.live[k])).reverse();m.className="ok";m.textContent="✓ أُرسل (تجريبيًا).";list();return}
   $("#send").disabled=true;
   db.collection("durus_live").doc(id).set(Object.assign(data,{startedAt:firebase.firestore.FieldValue.serverTimestamp(),until:firebase.firestore.Timestamp.fromMillis(Date.now()+h*3600e3),by:auth.currentUser.email}))
-   .then(()=>{m.className="ok";m.textContent="✓ أُرسل المسار، ويظهر الآن للطلاب في المنصة.";SEL.clear();CLS.clear();show()}).catch(()=>{m.textContent="تعذّر الإرسال. تحقّق من الاتصال."}).then(()=>$("#send").disabled=false)}
+   .then(()=>{m.className="ok";m.textContent="✓ أُرسل المسار، ويظهر الآن للطلاب في المنصة.";SEL.clear();CLS.clear();PICK={};show();qlist()}).catch(()=>{m.textContent="تعذّر الإرسال. تحقّق من الاتصال."}).then(()=>$("#send").disabled=false)}
 function list(){if(!PATHS.length){$("#list").textContent="لا توجد مسارات بعد.";return}const now=Date.now();
   $("#list").innerHTML=PATHS.filter(p=>!(p.classes||[]).length||(p.classes||[]).some(c=>MJG.clsOk(c))).map(p=>{const open=p.open&&now<toMs(p.until);return '<div class="path"><div class="row"><span class="t" style="flex:1">'+esc(p.title)+'</span><span class="st '+(open?"open":"closed")+'">'+(open?"مفتوح":"مغلق")+'</span></div><div class="m">'+(p.lessons||[]).map(k=>ND[k]?ND[k].title:k).map(esc).join(" · ")+'<br>الفصول: '+(p.classes||[]).map(esc).join("، ")+' · '+ar(p.qn||0)+' سؤالًا'+(open?' · يُغلق '+new Date(toMs(p.until)).toLocaleString("ar-SA",{weekday:"long",hour:"numeric",minute:"2-digit"}):"")+'</div><div class="row" style="margin-top:6px"><button class="btn gold" data-r="'+p.id+'">📊 النتائج</button>'+(open?'<button class="btn danger" data-x="'+p.id+'">إغلاق المسار</button>':'')+'</div></div>'}).join("");
   $("#list").onclick=e=>{const r=e.target.closest("[data-r]"),x=e.target.closest("[data-x]");

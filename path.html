@@ -63,7 +63,8 @@ const LK="path:"+pid+":"+STU.code;
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let db=null,PATH=null,MY=null,Q=[];
 function seeded(a,seed){let s=0;for(const c of String(seed))s=(s*31+c.charCodeAt(0))%2147483647;const r=()=>(s=(s*16807)%2147483647)/2147483647;a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function build(){const all=[],blk=[];(PATH.lessons||[]).forEach(k=>{const D=ND[k];if(!D)return;const blk1=!!(D.passage||D.ordered),g=blk1?[]:all;D.Q.forEach((q,i)=>g.push({k,i,q,code:D.STDS[q.std].code,st:D.STDS[q.std].t,pass:!!D.passage&&i===0}));if(blk1)blk.push(g)});Q=seeded(all,pid+STU.code).concat(...blk)}
+function build(){const all=[],blk=[];(PATH.lessons||[]).forEach(k=>{const D=ND[k];if(!D)return;const blk1=!!(D.passage||D.ordered),g=blk1?[]:all;const PK=PATH.pick&&PATH.pick[k];let first=true;D.Q.forEach((q,i)=>{if(PK&&PK.indexOf(i)<0)return;g.push({k,i,q,code:D.STDS[q.std].code,st:D.STDS[q.std].t,pass:!!D.passage&&first});first=false});if(blk1)blk.push(g)});Q=seeded(all,pid+STU.code).concat(...blk)}
+if(location.protocol==="file:")window.__P={run:(ls,pk)=>{PATH=Object.assign({},PATH||{},{lessons:ls,pick:pk});build();return Q}};
 function load(){
   if(DEMO){PATH={type:"path",title:"مسار نافس التجريبي",lessons:["cells6","heredity6"],classes:["6/1"],open:true,until:Date.now()+3600e3,stds:[]};
     ["cells6","heredity6"].forEach(k=>ND[k].STDS.forEach(s=>{if(!PATH.stds.some(x=>x.code===s.code))PATH.stds.push({code:s.code,t:s.t})}));MY=lsGet(LK+":demoRes",null);start();return}

@@ -256,8 +256,16 @@ footer b{color:var(--ink);font-weight:600}
 
       <div id="sPaths"></div><div id="sSurvey"></div>
       <div class="sec g3only" style="display:none">
-        <div class="sec-h"><h2>كتب الصف الثالث</h2><span>العلوم · لغتي</span></div>
+        <div class="sec-h"><h2>كتب الصف الثالث</h2><span>العلوم</span></div>
         <div class="books" id="shelf3"></div>
+      </div>
+      <div class="sec g3only" style="display:none">
+        <div class="sec-h"><h2>كتب الصف الثالث</h2><span>الرياضيات</span></div>
+        <div class="books" id="shelfM3"></div>
+      </div>
+      <div class="sec g3only" style="display:none">
+        <div class="sec-h"><h2>كتب الصف الثالث</h2><span>لغتي · القراءة</span></div>
+        <div class="books" id="shelfL3"></div>
       </div>
       <div class="sec g6only">
         <div class="sec-h"><h2>كتب الصف السادس</h2><span>العلوم</span></div>
@@ -440,7 +448,7 @@ const M6=[{f:"math1-1-book.html",t:"الخطوات الأربع لحل المس�
 const SOON=[{t:"القراءة",k:"المرحلة الابتدائية",ic:"read"}];
 const book=b=>b.f?'<a class="card book" href="'+b.f+'"><span class="cover" style="background:'+b.bg+'">'+(IC[b.ic]||IC.read)+'</span><span class="bd"><span class="k">'+b.k+'</span><span class="t">'+b.t+'</span><span class="tags">'+b.tags.map(x=>'<span class="tg">'+x+'</span>').join("")+'</span><span class="btn solid go">افتح الكتاب</span></span></a>'
   :'<div class="card book soon"><span class="cover">'+(IC[b.ic]||IC.read)+'</span><span class="bd"><span class="k">'+b.k+'</span><span class="t">'+b.t+'</span><span class="st">قريبًا · قيد الإعداد</span></span></div>';
-$("#shelf6").innerHTML=B6.map(book).join("");$("#shelf3").innerHTML=B3.concat(M3,L3).map(book).join("");$("#shelfM6").innerHTML=M6.map(book).join("");$("#shelfSoon").innerHTML=SOON.map(book).join("");
+$("#shelf6").innerHTML=B6.map(book).join("");$("#shelf3").innerHTML=B3.map(book).join("");$("#shelfM3").innerHTML=M3.map(book).join("");$("#shelfL3").innerHTML=L3.map(book).join("");$("#shelfM6").innerHTML=M6.map(book).join("");$("#shelfSoon").innerHTML=SOON.map(book).join("");
 
 /* ---------- البابان ---------- */
 function door(t){const T=t==="t";$("#tabS").setAttribute("aria-selected",!T);$("#tabT").setAttribute("aria-selected",T);$("#vS").hidden=T;$("#vT").hidden=!T;LS.set("durus:role",t);if(T)teacherInit()}
