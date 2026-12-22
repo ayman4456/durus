@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أبو بكر الصديق رضي الله عنه — كتاب تفاعلي · لغتي</title>
+<title>أبو بكر الصديق رضي الله عنه — كتاب تفاعلي · لغتي الصف السادس</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#eaf3f1; --sheet:#fcfefd; --sheet-2:#eef6f3; --ink:#18302c; --muted:#4f6a64; --line:#cfe0da;
-  --moss:#1f5f5b; --fern:#2a7f78; --leaf:#4fb3a6; --spore:#c4871a; --water:#2a6c8c; --dry:#8b6a45;
+  --paper:#edf1e7; --sheet:#fbfcf8; --sheet-2:#f2f5ec; --ink:#1d3428; --muted:#55685b; --line:#d5ddcc;
+  --moss:#2f5f3c; --fern:#3e7c4a; --leaf:#7aa84a; --spore:#c4871a; --water:#2a6c8c; --dry:#8b6a45;
   --ok:#24804f; --ok-bg:#e1f2e6; --bad:#b9412d; --bad-bg:#f8e4df; --sel:#2a6c8c; --sel-bg:#e0edf3;
-  --bar:#1a2533; --bar-ink:#f1f5ec; --desk:#28323f; --edge:#d9d4c4; --page:#fdfcf7; --gold:#c9a24a;
+  --bar:#1f2a24; --bar-ink:#f1f5ec; --desk:#2c3832; --edge:#d9d4c4; --page:#fdfcf7; --gold:#c9a24a;
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -576,88 +576,54 @@ table.data th{background:var(--sheet-2);font-weight:600}
 try{var P="lg6l1:",s=JSON.parse(localStorage.getItem("durus:stu")||"null"),me=s&&s.code?String(s.code):"",own=localStorage.getItem(P+"__owner");
 if(window.__T||!me)return;if(own===null){localStorage.setItem(P+"__owner",me);return}if(own!==me){Object.keys(localStorage).filter(function(k){return k.indexOf(P)===0}).forEach(function(k){localStorage.removeItem(k)});localStorage.setItem(P+"__owner",me)}}catch(e){}})();</script>
 <style>.home-btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}</style><style>
-/* ===== درس الرياضيات ===== */
-
-.tbl-wrap{overflow-x:auto;margin:10px 0}
-.tbl{border-collapse:collapse;width:100%;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:15px;line-height:1.6;background:var(--sheet)}
-.tbl caption{font-weight:700;padding:4px 0 8px;color:var(--ink)}
-.tbl th,.tbl td{border:1px solid #e3b14a;padding:6px 8px;text-align:center}
-.tbl th{background:#f6c445;color:#2a1f00}
-.tbl tr:nth-child(odd) td{background:rgba(246,196,69,.10)}
-.tbl td.blank{color:#9aa3ad;font-size:18px}
-.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
-.steps4.mini{grid-template-columns:repeat(4,1fr);gap:6px}
-.steps4.mini .s4{padding:8px 4px;text-align:center}.steps4.mini h4{margin:0}
-.s4{border-radius:14px;padding:10px 12px;background:var(--sheet-2);border-top:6px solid var(--c)}
-.s4 h4{margin:0 0 4px;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:18px;color:var(--c)}
-.s4 ul{margin:0;padding-right:18px;font-size:17px;line-height:1.8}
-.k1{--c:#2f7d4a}.k2{--c:#2c66a3}.k3{--c:#b8700f}.k4{--c:#8a4f9c}
-.tipbox{margin:12px 0;padding:10px 14px;border-radius:12px;background:var(--sel-bg);border:1px solid var(--line);font-size:17px;line-height:1.85}
-.nq .q-t svg{max-width:100%}
-.nq{padding:10px 0;border-bottom:1px dashed var(--line)}
-.nq:last-of-type{border-bottom:0}
-.nq-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:6px 0}
-.nb{display:inline-flex;align-items:center;gap:6px;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:15px}
-.nb input{width:120px;font:600 20px "Noto Kufi Arabic",Tahoma,sans-serif;text-align:center;border:2px solid var(--line);border-radius:10px;padding:4px 6px;background:var(--sheet);color:var(--ink)}
-.nb input:focus{outline:3px solid var(--sel-bg);border-color:var(--sel)}
-.nb input.ok{border-color:var(--ok);background:var(--ok-bg)}
-.nb input.bad{border-color:var(--bad);background:var(--bad-bg)}
-.nq-act{display:flex;gap:6px;flex-wrap:wrap}
-.btn.sm{padding:4px 12px;font-size:14px;min-height:34px}
-.nq .fb,.stage .fb{margin-top:6px;padding:6px 10px;border-radius:10px;font-size:16px;line-height:1.8}
-.fb.ok{background:var(--ok-bg);color:var(--ok)}.fb.bad{background:var(--bad-bg);color:var(--bad)}
-.tipline,.solline{margin-top:6px;padding:6px 10px;border-radius:10px;font-size:16px;background:var(--sheet-2);border-inline-start:4px solid var(--spore)}
-.solline{border-inline-start-color:var(--sel)}
-.stage{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--sheet-2);border-inline-start:6px solid var(--c)}
-.stage .st-tag{display:inline-block;font:700 15px "Noto Kufi Arabic",Tahoma,sans-serif;color:#fff;background:var(--c);border-radius:999px;padding:1px 12px;margin-bottom:4px}
-.stage .st-q{font-size:18px;margin-bottom:6px}
-.stage .after{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--sheet);border:1px solid var(--line);font-size:17px;line-height:1.85}
-.g-end{align-items:center;gap:10px;flex-wrap:wrap}
-table.ca{border-collapse:collapse;margin:6px auto;font:600 22px "Noto Kufi Arabic",Tahoma,sans-serif;line-height:1.25}
-table.ca td{width:30px;height:32px;text-align:center;padding:0 2px}
-table.ca tr.cr td{font-size:13px;color:var(--spore);height:18px}
-table.ca tr.ul td{border-bottom:2px solid var(--ink)}
-table.ca tr.ol td:not(:first-child){border-top:2px solid var(--ink)}
-table.ca td.dv{border-left:2px solid var(--ink);padding-left:6px}
-table.ca tr.st td{text-decoration:line-through;text-decoration-color:var(--bad)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tbl th{background:#7a5a10;color:#fff3cf}:root:not([data-theme="light"]) .tbl td.blank{color:#c0c8d0}}
-:root[data-theme="dark"] .tbl th{background:#7a5a10;color:#fff3cf}
+/* الصف الثالث: خط أكبر وصور وبطاقات واضحة */
+.page{font-size:19.5px}
+.page p,.page li{line-height:2}
+.simple.big3{font-size:21px}
+.ph3{display:block;width:100%;height:auto;border-radius:16px;margin:10px 0;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.ph3.sm{max-width:220px;margin:4px 0}
+.row3{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.row3>p,.row3>div{flex:1;min-width:220px;margin:0}
+.h3{margin:18px 0 6px;font-size:21px;color:var(--moss)}
+.trio3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.tc3{border-radius:16px;padding:12px;text-align:center;border:2px solid}.tc3 i{display:block;font-style:normal;font-size:38px}.tc3 b{display:block;font-size:21px}.tc3 span{font-size:15.5px;line-height:1.7;display:block}
+.tc3.g{border-color:#3e9a3e;background:#eef8ea}.tc3.o{border-color:#e0902a;background:#fff4e6}.tc3.p{border-color:#9b4fc4;background:#f6eefb}
+.needs4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.needs4 div{text-align:center;border-radius:14px;padding:10px 4px;background:#eaf5fb;border:2px solid #9ccbe6}.needs4 i{font-style:normal;font-size:34px;display:block}.needs4 b{font-size:17px}
+@media (max-width:520px){.tc3{padding:8px 4px}.tc3 i{font-size:30px}.tc3 b{font-size:18px}.tc3 span{font-size:13.5px}.needs4{grid-template-columns:repeat(2,1fr)}}
+.verse3{display:block;max-width:100%;margin:8px auto;background:#fff;border-radius:10px;padding:4px}
+.sum3{display:grid;gap:10px}.sum3 div{display:flex;gap:10px;align-items:center;background:#fffbe9;border:1.5px solid #e6c56a;border-radius:14px;padding:8px}.sum3 img{width:96px;height:70px;object-fit:cover;border-radius:10px;flex:none}.sum3 span{font-size:17px;line-height:1.8}
+.mz{max-width:360px;margin:10px auto;border-radius:50%;overflow:hidden;aspect-ratio:1;border:10px solid #2b3a42;background:#fff;display:grid;place-items:center}.mz svg,.mz img{width:100%;height:100%;object-fit:cover}
+.chip{font-size:17px}
+.idea{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#fff8e1,#fffdf5);border:2px solid #f1c75a;border-radius:18px;padding:12px 14px;margin:12px 0;font-size:21px;line-height:1.8}.idea>i{font-style:normal;font-size:40px;flex:none}.idea b{color:#b4530a}.idea>div>b:first-child:only-child{display:inline}
+.path3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.path3 div{text-align:center;border-radius:16px;padding:10px 6px;background:#eef8ea;border:2px dashed #7cbf6a}.path3 i{font-style:normal;font-size:36px;display:block}.path3 b{display:block;color:#2a6a3a}.path3 span{font-size:16px}
+.pics3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}.pics3 figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)}.pics3 img{display:block;width:100%;height:120px;object-fit:cover}.pics3 figcaption{font-size:15.5px;padding:6px 8px;text-align:center;line-height:1.6}
+.needs4 span{display:block;font-size:14px;line-height:1.6;margin-top:2px}
+.act.game{border:2px solid #9ad3ec;background:linear-gradient(180deg,#f2fbff,#fff)}.act.game .act-h h3{color:#1d5f86}
+details.book3{margin:14px 0;background:#f7f5ee;border-radius:12px;padding:6px 12px;font-size:17px}details.book3 summary{cursor:pointer;font-weight:700;color:#6a5a2a}
+.path3.p5{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.path3.p5 i{font-size:28px}.path3.p5 span{font-size:14.5px}
+.story3{background:#fffdf6;border:2px solid #e9d9a8;border-radius:18px;padding:12px 16px;margin:12px 0}.story3 p{font-size:22px;line-height:2.15;margin:0 0 10px;text-align:justify}.story3 .ph3{max-width:520px;margin:6px auto 12px}.story3 .fn{font-size:14px;color:#5a4a2a}
+.ph3.story{max-width:620px;margin:10px auto}
+.verse3t{font-size:26px;line-height:1.9;text-align:center;color:#0b4f6c;font-weight:700;background:#fffdf6;border:2px dashed #e9d9a8;border-radius:14px;padding:12px;margin:8px 0}
+.hz-cover{display:flex;align-items:center;justify-content:center;gap:28px;padding:34px 10px;font-size:110px;font-weight:900;line-height:1}
+.hz-cover b{display:inline-flex;align-items:center;justify-content:center;width:150px;height:150px;border-radius:30px;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.hz-cover b.q{color:#c0392b}.hz-cover b.w{color:#1f6fb2}
+.ex6{background:#fffdf6;border:2px solid #e9d9a8;border-radius:18px;padding:12px 16px;font-size:21px;line-height:2.1}
+.ex6 .q{color:#c0392b;font-weight:800}.ex6 .w{color:#1f6fb2;font-weight:800}.ex6 .b{color:#2e8b57;font-weight:800}
+.chat6{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.chat6 .m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:19px;line-height:1.9;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.chat6 .m small{display:block;font-weight:900;font-size:14px;margin-bottom:2px}
+.chat6 .m.w{align-self:flex-start;background:#e8f2fb;border-top-right-radius:4px}.chat6 .m.w small{color:#1f6fb2}
+.chat6 .m.q{align-self:flex-end;background:#fdecea;border-top-left-radius:4px}.chat6 .m.q small{color:#c0392b}
+.chat6 .m .r{color:#c0392b;font-weight:800}.chat6 .m .bl{color:#1f6fb2;font-weight:800}
+.rule6{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.rule6>div{border-radius:16px;padding:10px 14px;font-size:17px;line-height:1.9}
+.rule6 .del{background:#fdecea}.rule6 .keep{background:#e9f6ee}.rule6 h4{margin:0 0 4px;font-size:19px}
+@media(max-width:560px){.rule6{grid-template-columns:1fr}}
 </style>
 <style>
-/* ===== درس لغتي ===== */
-.page[data-page="cover"],.book.spread .page.pos-l[data-page="cover"]{background-color:#1d4f4b}
-.bookpg{margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.bookpg img{display:block;width:100%;height:auto;border-radius:8px}
-.bookpg figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
-.bookpg.ay{background:#fff}
-.timer{font:700 20px "Noto Kufi Arabic",Tahoma,sans-serif;color:var(--fern);margin-inline-start:10px}
-.gloss{display:flex;flex-wrap:wrap;gap:8px}
-.gw{font:700 18px "Noto Kufi Arabic",Tahoma,sans-serif;border:2px solid currentColor;background:var(--sheet);border-radius:999px;padding:4px 14px;cursor:pointer;min-height:44px}
-.gw.r{color:#c0392b}.gw.b{color:#1f6fb2}.gw.on{background:currentColor}.gw.on{color:#fff}.gw.r.on{background:#c0392b}.gw.b.on{background:#1f6fb2}
-.gdef{flex-basis:100%;margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--sheet-2);font-size:18px;line-height:1.9}
-.gdef b.r{color:#c0392b}.gdef b.b{color:#1f6fb2}
-b.blue{color:#1f6fb2}
-.ctx{margin:6px 0 10px;padding-inline-start:20px;font-size:18px;line-height:2}
-.wq{padding:8px 0;border-bottom:1px dashed var(--line)}
-.wq .nb input{width:170px;font-size:18px}
-.wq .sent{width:100%;margin-top:6px;font:500 17px "Tajawal",Tahoma,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--sheet)}
-.wq .fb{margin-top:6px;padding:6px 10px;border-radius:10px;font-size:16px;line-height:1.8}
-.psg{margin:10px 0;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--sheet-2)}
-.psg summary{cursor:pointer;font-weight:800;font-size:17px}
-.ptxt{line-height:2;font-size:17px;max-height:55vh;overflow:auto;margin-top:6px}.ptxt p{margin:0 0 10px}
-.madh3{margin:8px 0}
-.m3{display:flex;gap:10px;justify-content:center;font:800 24px "Noto Kufi Arabic",Tahoma,sans-serif;margin:6px 0}
-.m3 span,.m3l span{color:var(--c)}
-.m3l{display:grid;gap:2px;font-size:16px}
-.fillg p{margin:6px 0;font-size:18px}
-.fillg input{font:600 17px "Tajawal",Tahoma,sans-serif;width:150px;border:none;border-bottom:2px dotted var(--muted);background:transparent;text-align:center;padding:2px 4px}
-.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:17px;line-height:1.8}
-.chk input{width:22px;height:22px;flex:none;margin-top:5px}
-table.sc{border-collapse:collapse;width:100%;margin-top:8px;font-size:16px}
-table.sc th,table.sc td{border:1px solid var(--line);padding:4px 6px;text-align:center}
-.scb{font-size:20px;background:none;border:0;cursor:pointer;color:var(--fern);min-width:40px;min-height:36px}
-.nf-code{font-weight:700;color:var(--fern)}
-textarea[data-save]{width:100%;min-height:70px}
+.story3.ab .r{color:#c0392b;font-weight:800}.story3.ab .bl{color:#1f6fb2;font-weight:800}.story3.ab .g{color:#2e8b3e;font-weight:800}
+.story3.ab .ay{color:#1d6b3a;font-weight:700}.story3.ab .rz{font-size:.62em;color:#7a6a3a;white-space:nowrap}
+.story3.ab h4{font-size:24px;margin:16px 0 6px;color:#7a4b12;border-bottom:2px dashed #e9d9a8;padding-bottom:4px}
+.cover-win img{display:block}
+b.r{color:#c0392b}
 </style>
 </head>
 <body>
@@ -667,7 +633,7 @@ textarea[data-save]{width:100%;min-height:70px}
     <button class="icon-btn" id="menuBtn" aria-label="فهرس الكتاب">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-    <a class="icon-btn home-btn" id="homeBtn" href="index.html" aria-label="الرجوع إلى الصفحة الرئيسية" title="الصفحة الرئيسية"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5M5 8v8.5h3.8v-5h2.4v5H15V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="top-title" id="topTitle">أبو بكر الصديق رضي الله عنه</div>
+    <a class="icon-btn home-btn" id="homeBtn" href="index.html" aria-label="الرجوع إلى الصفحة الرئيسية" title="الصفحة الرئيسية"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5M5 8v8.5h3.8v-5h2.4v5H15V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="top-title" id="topTitle">السلاسل والشبكات الغذائية</div>
     <div class="top-count" id="topCount"></div>
     <button class="icon-btn" id="sndBtn" aria-label="صوت تقليب الصفحات" aria-pressed="true"></button>
   </div>
@@ -684,234 +650,185 @@ textarea[data-save]{width:100%;min-height:70px}
 
 <main class="desk"><div class="book" id="book">
 
-
 <!-- ============ COVER ============ -->
 <section class="page" data-page="cover" data-title="الغلاف">
   <div class="cover-frame">
     <div class="orn">❖ ❖ ❖</div>
     <div class="kick">لغتي الجميلة · الصف السادس الابتدائي</div>
-    <div class="cover-win"><svg id="coverArt" viewBox="0 0 800 300" aria-hidden="true"></svg></div>
-    <h1 style="font-size:clamp(26px,6.5vw,42px)">أبو بكر الصديق رضي الله عنه</h1>
-    <p class="sub">الوحدة الأولى: قدوات ومثل عليا · نص الفهم القرائي · ص٤١ · مع تدريب على أسئلة «نافس» للقراءة</p>
+    <div class="cover-win"><img src="lang6-img/ab-kaaba.jpg" alt="مكة المكرمة قديمًا" style="width:100%;height:100%;object-fit:cover"></div>
+    <h1 style="font-size:clamp(28px,6.5vw,46px)">أَبو بَكْرٍ الصِّدّيقُ <span style="font-size:.5em">رضي الله عنه</span></h1>
+    <p class="sub">الوحدة الأولى: قدوات ومُثُل عليا · نص الفهم القرائي</p>
     <div class="orn">❖ ❖ ❖</div>
     <button class="open" data-go="goals">افتح الكتاب</button>
+    <div class="kick" style="margin-top:8px">تصميم: أيمن الصاعدي</div>
   </div>
 </section>
 
 <!-- ============ GOALS ============ -->
-<section class="page" data-page="goals" data-title="أهداف الدرس">
-  <header class="pg-h"><div class="where">نص الفهم القرائي · ص٤١–٥٣</div><h2>ماذا سأتعلم؟</h2></header>
-  <div class="sheet">
-    <ul class="objs">
-      <li><b>١</b><span>أقرأ النص قراءة صامتة وجهرية مع مراعاة مهاراتهما، وأجيب عن أسئلة المعلومات المباشرة فيه.</span></li>
-      <li><b>٢</b><span>أنمّي لغتي: المفرد والجمع والمثنى، والضد والمرادف، ومعنى الكلمة من السياق ومن معجمي اللغوي.</span></li>
-      <li><b>٣</b><span>أفهم النص وأحلّله: أستخرج صفات أبي بكر رضي الله عنه ومواقفه، وأستدل عليها من النص، وأنظّم أفكاره.</span></li>
-      <li><b>٤</b><span>أحاكي الأسلوب اللغوي: أسلوب المدح والذم، وأسلوب التحذير والإغراء.</span></li>
-    </ul>
+<section class="page" data-page="goals" data-title="رحلتي في الدرس">
+  <header class="pg-h"><div class="where">نص الفهم القرائي · ص٤١</div><h2>رحلتي في هذا الدرس 🕌</h2></header>
+  <div class="idea"><i>⭐</i><div>نتعرّف على <b>أبي بكر الصديق</b> رضي الله عنه: مولده وصفاته، ومواقفه العظام، وصحبته للنبي ﷺ في الهجرة، وخلافته.</div></div>
+  <div class="path3 p5">
+    <div><i>📖</i><b>محطة ١</b><span>أقرأ النص</span></div>
+    <div><i>💡</i><b>محطة ٢</b><span>أفهم وأجيب</span></div>
+    <div><i>🌱</i><b>محطة ٣</b><span>أنمّي لغتي</span></div>
+    <div><i>🔍</i><b>محطة ٤</b><span>أحلّل ونعم وبئس</span></div>
+    <div><i>✍️</i><b>محطة ٥</b><span>التحذير والإغراء</span></div>
   </div>
   <div class="sheet">
-    <h3 style="margin:0 0 6px">كيف أتعلّم في هذا الدرس؟</h3>
-    <p style="margin:0">أقرأ النص من صفحات الكتاب نفسها، وألمس الكلمات الملوّنة لأعرف معانيها من «المعجم المساعد» و«معجمي اللغوي». ثم أجيب عن أنشطة الكتاب: أختار وأصنّف وأرتّب وأستدل من النص، وأكتب إجاباتي في الخانات فتُحفظ على جهازي.</p>
+    <h3 style="margin:0 0 6px">📘 المعجم المساعد</h3>
+    <p class="hint" style="margin:0">اضغط على الكلمة لترى معناها.</p>
+    <div class="vocab" id="vocab"></div>
+    <div class="vocab-def" id="vocabDef">…</div>
   </div>
 </section>
 
 <!-- ============ PRE-TEST ============ -->
-<section class="page" data-page="pretest" data-title="التقويم القبلي">
-  <header class="pg-h"><div class="where">قبل أن أبدأ</div><h2>تقويم قبلي بأسئلة «نافس»</h2></header>
-  <p>ثلاثة أسئلة من بنك «نافس» للقراءة على نص «الذباب»: سؤال في المعرفة، وسؤال في التطبيق، وسؤال في الاستدلال. اقرأ النص أولًا. لا تُحسب عليك، وستقارن نتيجتك بها بعد الدرس.</p>
-  <details class="psg"><summary>📄 نص «الذباب» (من بنك «نافس»)</summary><div class="ptxt" id="psgPre"></div></details>
+<section class="page" data-page="pretest" data-title="قبل أن أبدأ">
+  <header class="pg-h"><div class="where">قبل أن أبدأ</div><h2>ماذا أعرف؟</h2></header>
+  <p>ثلاثة أسئلة سريعة، لا تُحسب عليك.</p>
   <div class="act" data-kind="pre">
-    <div class="act-h"><span class="badge b-pre">تقويم قبلي</span><h3>أسئلة نافس</h3></div>
+    <div class="act-h"><span class="badge b-pre">تقويم قبلي</span><h3>ثلاثة أسئلة</h3></div>
     <div id="q-pre"></div>
   </div>
 </section>
 
-<!-- ============ READ: TEXT ============ -->
+<!-- ============ READ ============ -->
 <section class="page" data-page="read" data-title="أقرأ النص">
-  <header class="pg-h"><div class="where">نص الفهم القرائي · ص٤١–٤٣</div><h2>أقرأ: أبو بكر الصديق رضي الله عنه</h2></header>
-  <div class="tipbox"><b>القراءة الصامتة (٥ دقائق):</b> أنظر بالعينين دون تحريك الشفتين أو الإشارة بالإصبع، وألتزم بالوقت المحدد، وأمسك بالقلم لتسجيل الملحوظات. <span class="hint">(من مهارات القراءة الصامتة · ص٤٤)</span>
-    <div class="row" style="margin-top:6px"><button class="btn primary" id="silentBtn">⏱️ ابدأ القراءة الصامتة</button><span class="timer" id="silentT"></span></div>
-  </div>
-  <figure class="bookpg"><a href="lang-img/l1-p41.jpg" target="_blank" rel="noopener" title="افتح الصفحة بحجم أكبر"><img src="lang-img/l1-p41.jpg" alt="نص أبو بكر الصديق من الكتاب، صفحة ٤١" loading="lazy"></a><figcaption>ص٤١ · المس الصفحة لتكبيرها</figcaption></figure>
-  <figure class="bookpg"><a href="lang-img/l1-p42.jpg" target="_blank" rel="noopener" title="افتح الصفحة بحجم أكبر"><img src="lang-img/l1-p42.jpg" alt="تكملة النص والمعجم المساعد، صفحة ٤٢" loading="lazy"></a><figcaption>ص٤٢</figcaption></figure>
-  <figure class="bookpg"><a href="lang-img/l1-p43.jpg" target="_blank" rel="noopener" title="افتح الصفحة بحجم أكبر"><img src="lang-img/l1-p43.jpg" alt="تكملة النص: أول الخلفاء الراشدين، صفحة ٤٣" loading="lazy"></a><figcaption>ص٤٣</figcaption></figure>
-  <div class="act" data-kind="act">
-    <div class="act-h"><span class="badge b-act">المعجم</span><h3>ألمس الكلمة الملوّنة لأعرف معناها</h3></div>
-    <p class="hint">الكلمات الحمراء من «المعجم المساعد» ص٤٢، والزرقاء من «معجمي اللغوي» (ص١٦١–١٦٤).</p>
-    <div class="gloss" id="gloss"></div>
-  </div>
-</section>
+  <header class="pg-h"><div class="where">محطة ١ · ص٤١–٤٣</div><h2>أقرأ النص 📖</h2></header>
+  <div class="idea"><i>🤫</i><div><b>القراءة الصامتة:</b> أنظر بالعينين دون تحريك الشفتين أو الإشارة بالإصبع، وألتزم بالوقت المحدّد، وأمسك القلم لتسجيل الملحوظات.</div></div>
+  <div class="story3 ab">
+    <h4>🌴 مَوْلِدُهُ وَصِفاتُهُ</h4>
+    <img class="ph3" src="lang6-img/ab-kaaba.jpg" alt="مكة المكرمة قديمًا" style="max-width:440px">
+    <p>مِنْ <span class="g">دَوْحَةٍ</span> عالِيَةِ النَّسَبِ، طَيِّبَةِ العُنْصُرِ، شَريفَةِ الأَصْلِ، انْحَدَرَ هَذا الفَتى الَّذي وُلِدَ بِمَكَّةَ، بَعْدَ عامِ الفيلِ بِعامَيْنِ، وَاسْمُهُ: عَبْدُاللهِ بْنُ أَبي قُحافَةَ ابْنِ عامِرٍ، وَكُنْيَتُهُ: أَبو بَكْرٍ، وَلَقَبُهُ: الصِّدّيقُ؛ لِأَنَّهُ اشْتُهِرَ بِالصِّدْقِ، وَلِأَنَّهُ صَدَّقَ النَّبِيَّ ﷺ في البِعْثَةِ، وَفي حادِثَةِ الإِسْراءِ.</p>
+    <p>كانَ أَبو بَكْرٍ <small class="rz">رضي الله عنه</small> نَحيفًا، أَبْيَضَ الوَجْهِ، خَفيفَ العارِضَيْنِ، كَثيفَ الشَّعْرِ، وَكانَ عالِمًا بِأَنْسابِ العَرَبِ وَتاريخِهِم، وَكانَ مَحْبوبًا يَأْلَفُهُ النّاسُ وَيُحِبّونَهُ، وَكانَ تاجِرًا لِلقُماشِ، بَلَغَ رَأْسُ مالِهِ أَرْبَعينَ أَلْفَ دِرْهَمٍ، أَنْفَقَها كُلَّها في نُصْرَةِ الإِسْلامِ فيما بَعْدُ، وَقيلَ لَهُ: ماذا أَبْقَيْتَ لِعِيالِكَ؟ قالَ: أَبْقَيْتُ لَهُمُ اللهَ وَرَسولَهُ. وَكانَ <span class="r">أَسيفًا</span> رَقيقَ القَلْبِ، أَسْلَمَ عَلى يَدَيْهِ كَثيرونَ، مِنْهُم عُثْمانُ بْنُ عَفّانَ، وَالزُّبَيْرُ بْنُ العَوّامِ، وَسَعْدُ بْنُ أَبي وَقّاصٍ، وَغَيْرُهُم <small class="rz">رضي الله عنهم</small>.</p>
 
-<!-- ============ READ: QUESTIONS ============ -->
-<section class="page" data-page="readq" data-title="أقرأ: الأسئلة">
-  <header class="pg-h"><div class="where">أقرأ · ص٤٤</div><h2>أقرأ ثم أجيب</h2></header>
-  <p>أقرأ الفقرة الأولى والثانية من النص قراءة صامتة مدة خمس دقائق، ثم أجيب عن الآتي:</p>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">أ، ب</span><h3>أضع ✓ أو ✗، وأختار الإجابة الصحيحة</h3></div>
-    <div id="q-read1"></div>
+    <h4>🐪 مَواقِفُ الصِّدّيقِ العِظامُ</h4>
+    <p>كانَ أَبو بَكْرٍ <small class="rz">رضي الله عنه</small> قَريرَ العَيْنِ بِالدَّعْوَةِ النَّبَوِيَّةِ، يَنْتَظِرُ اللَّحْظَةَ الَّتي يُخْبِرُهُ فيها الرَّسولُ ﷺ بِالهِجْرَةِ إِلى المَدينَةِ.</p>
+    <p>فَاسْتَعَدَّ لِذَلِكَ، وَ<span class="r">ابْتاعَ</span> راحِلَتَيْنِ وَاعْتَنى بِهِما؛ وَكانَ <span class="r">يَعْلِفُهُما</span> صَباحَ مَساءَ بِنَباتِ الصَّحْراءِ الَّذي يُقَوّي الإِبِلَ وَيَجْعَلُها أَكْثَرَ احْتِمالًا لِلمَسيرِ.</p>
+    <p>وَبَعْدَ أَرْبَعَةِ أَشْهُرٍ أُذِنَ لِلرَّسولِ ﷺ بِالهِجْرَةِ، فَخَرَجا لَيْلًا مِنْ بَيْتِ أَبي بَكْرٍ <small class="rz">رضي الله عنه</small>، وَانْطَلَقَتْ أَعْظَمُ رِحْلَةٍ لِلهِجْرَةِ؛ لِأَنَّ الإِسْلامَ بَعْدَها لَمْ يَعُدْ مَحْصورًا في قُلوبٍ واجِفَةٍ، بَلْ بَدَأَ انْتِشارُ النّورِ وَالطُّمَأْنينَةِ.</p>
+
+    <h4>⛰️ ثانِيَ اثْنَيْنِ</h4>
+    <img class="ph3" src="lang6-img/ab-cave.jpg" alt="غار ثور" style="max-width:420px">
+    <p>وَفي الغارِ كانَ أَبو بَكْرٍ <small class="rz">رضي الله عنه</small> رَفيقًا وَحارِسًا لِلنَّبِيِّ ﷺ، قالَ تَعالى: <span class="ay">﴿إِلَّا تَنصُرُوهُ فَقَدْ نَصَرَهُ اللَّهُ إِذْ أَخْرَجَهُ الَّذِينَ كَفَرُوا ثَانِيَ اثْنَيْنِ إِذْ هُمَا فِي الْغَارِ إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾</span><sup>(١)</sup>. وَكانَتِ ابْنَتُهُ أَسْماءُ <small class="rz">رضي الله عنها</small> تَأْتيهِما بِالطَّعامِ. وَبَعْدَ مُغادَرَتِهِما الغارَ ظَلَّ أَبو بَكْرٍ <small class="rz">رضي الله عنه</small> صَديقًا حَريصًا عَلى صاحِبِهِ ﷺ، مُحِبًّا لَهُ، مِنْ ذَلِكَ أَنَّهُ أَثْناءَ سَيْرِهِما في <span class="r">القِفارِ</span> في الطَّريقِ إِلى المَدينَةِ، وَفي ظَهيرَةٍ <span class="r">قائِظَةٍ</span>، حَلَبَ شاةً وَقَدَّمَ لِلنَّبِيِّ ﷺ اللَّبَنَ، قالَ أَبو بَكْرٍ <small class="rz">رضي الله عنه</small>: «فَشَرِبَ حَتّى رَضيتُ».</p>
+
+    <h4>🕌 في المَدينَةِ النَّبَوِيَّةِ</h4>
+    <p>أَسْهَمَ أَبو بَكْرٍ <small class="rz">رضي الله عنه</small> في بِناءِ مَسْجِدِ قُباءَ، وَالمَسْجِدِ النَّبَوِيِّ، وَفي غَزْوَةِ بَدْرٍ صارَ أَبو بَكْرٍ <small class="rz">رضي الله عنه</small> مُدافِعًا عَنِ الرَّسولِ ﷺ، وَفي الغَزَواتِ بَعْدَها كانَ قائِدًا شُجاعًا يَذودُ عَنِ النَّبِيِّ ﷺ، وَعَنْ كَلِمَةِ الحَقِّ.</p>
+    <p>وَتَزَوَّجَ النَّبِيُّ ﷺ ابْنَتَهُ عائِشَةَ <small class="rz">رضي الله عنها</small>، فَكانَتْ هِيَ وَأَبوها أَحَبَّ النّاسِ إِلَيْهِ ﷺ.</p>
+
+    <h4>👑 أَوَّلُ الخُلَفاءِ الرّاشِدينَ</h4>
+    <img class="ph3" src="lang6-img/ab-mosque.jpg" alt="المسجد النبوي قديمًا" style="max-width:420px">
+    <p>وَلَمّا تَوَلّى أَبو بَكْرٍ <small class="rz">رضي الله عنه</small> الخِلافَةَ صَعِدَ المِنْبَرَ، فَكانَ مِمّا قالَ: «أَيُّها النّاسُ، إِنّي قَدْ وُلّيتُ عَلَيْكُم، وَلَسْتُ بِخَيْرِكُم، فَإِنْ أَحْسَنْتُ فَأَعينوني، وَإِنْ أَسَأْتُ <span class="r">فَقَوِّموني</span>، الصِّدْقُ أَمانَةٌ، وَالكَذِبُ خِيانَةٌ».</p>
+    <p>وَظَلَّ هَذا الصِّدْقُ وَالعَدْلُ وَالتَّواضُعُ وَالزُّهْدُ مَنْهَجًا لِأَبي بَكْرٍ <small class="rz">رضي الله عنه</small> حَتّى وَفاتِهِ في الثّاني وَالعِشْرينَ مِنْ شَهْرِ جُمادى الآخِرَةِ في السَّنَةِ الثّالِثَةَ عَشْرَةَ مِنَ الهِجْرَةِ، وَعُمُرُهُ ثَلاثَةٌ وَسِتّونَ عامًا، وَكانَتْ خِلافَتُهُ سَنَتَيْنِ وَثَلاثَةَ أَشْهُرٍ تَقْريبًا، وَدُفِنَ بِجِوارِ رَسولِ اللهِ ﷺ.</p>
+    <p>وَمِمّا قالَ عَلِيُّ بْنُ أَبي طالِبٍ <small class="rz">رضي الله عنه</small> في <span class="bl">تَأْبينِ</span> أَبي بَكْرٍ <small class="rz">رضي الله عنه</small>: «رَحِمَكَ اللهُ يا أَبا بَكْرٍ، كُنْتَ وَاللهِ لِلإِسْلامِ حِصْنًا، لَمْ <span class="r">تَضْلِلْ</span> <span class="bl">حُجَّتُكَ</span>، وَلَمْ تَضْعُفْ <span class="bl">بَصيرَتُكَ</span>، كُنْتَ قَوِيًّا في دينِكَ، مُتَواضِعًا في نَفْسِكَ، فَجَزاكَ اللهُ عَنِ الإِسْلامِ وَالمُسْلِمينَ خَيْرًا».</p>
+    <p class="fn">(١) سورة التوبة، الآية ٤٠.</p>
   </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">ج</span><h3>أجيب عن الأسئلة الآتية</h3></div>
-    <p><b>■ ما نسب أبي بكر رضي الله عنه؟</b></p>
-    <div class="reveal"><textarea data-save="nasab" placeholder="من دوحة…"></textarea><div class="row"><button class="btn" data-reveal>اعرض الإجابة النموذجية</button></div><div class="model" hidden>من دوحة عالية النسب، طيبة العنصر، شريفة الأصل. واسمه: عبدالله بن أبي قحافة بن عامر. <span class="hint">(ص٤١)</span></div></div>
-    <p><b>■ عُرف عن أبي بكر رضي الله عنه حبه للصدقة، أدلل على ذلك.</b></p>
-    <div class="reveal"><textarea data-save="sadaqa" placeholder="الدليل من النص…"></textarea><div class="row"><button class="btn" data-reveal>اعرض الإجابة النموذجية</button></div><div class="model" hidden>بلغ رأس ماله أربعين ألف درهم، أنفقها كلها في نصرة الإسلام، وقيل له: ماذا أبقيت لعيالك؟ قال: «أبقيت لهم الله ورسوله». <span class="hint">(ص٤١)</span></div></div>
-  </div>
-  <div class="act" data-kind="act">
-    <div class="act-h"><span class="badge b-act">٢</span><h3>أقرأ النص قراءة جهرية مع مراعاة مهاراتها</h3></div>
-    <p class="hint">مهارات القراءة الجهرية (ص٤٥): وضوح الصوت، الطلاقة، تمثيل المعنى، سلامة النطق، صحة الضبط. سجّل قراءتك واستمع إليها، ثم قيّم نفسك. التسجيل يبقى على جهازك ولا يُرسل.</p>
+  <details class="book3"><summary>📖 صفحات النص من كتابي (ص٤١–٤٣)</summary><img class="ph3" src="lang6-img/ab-p41.jpg" alt="صفحة ٤١"><img class="ph3" src="lang6-img/ab-p42.jpg" alt="صفحة ٤٢"><img class="ph3" src="lang6-img/ab-p43.jpg" alt="صفحة ٤٣"></details>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🎙️ القراءة الجهرية · ص٤٤</span><h3>أقرأ النص بصوتي وأسجّل قراءتي</h3></div>
+    <p class="hint">مهارات القراءة الجهرية: وضوح الصوت، الطلاقة، تمثيل المعنى، سلامة النطق، صحة الضبط.</p>
     <div class="row"><button class="btn primary" id="recBtn">🎙️ سجّل قراءتي</button><span class="timer" id="recT"></span></div>
     <audio id="recAudio" controls hidden style="width:100%;margin:8px 0"></audio>
-    <div class="selfchk" id="selfchk"></div>
-  </div>
-</section>
-
-<!-- ============ VOCAB ============ -->
-<section class="page" data-page="vocab" data-title="أنمّي لغتي">
-  <header class="pg-h"><div class="where">أنمّي لغتي · ص٤٥</div><h2>أنمّي لغتي</h2></header>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">١</span><h3>آتي بالمطلوب، ثم أضعه في جملة مفيدة</h3></div>
-    <div id="w-vocab1"></div>
-  </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">٢</span><h3>أبيّن معنى الكلمات الملوّنة مستعينًا بالسياق</h3></div>
-    <ul class="ctx">
-      <li>«لأنَّ الإسلامَ بعدَها لمْ يَعُد محصورًا في قلوبٍ <b class="blue">واجفة</b>»</li>
-      <li>«كانَ قائدًا شجاعًا <b class="blue">يذود</b> عن النبيِّ ﷺ»</li>
-      <li>«كانَ أبو بكرٍ رضي الله عنه <b class="blue">قريرَ</b> العين»</li>
-    </ul>
-    <div id="m-vocab2"></div>
-  </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">٣</span><h3>أكتب معنى الفعل (انحدر) بالاستعانة بالسياق</h3></div>
-    <div id="m-vocab3"></div>
-  </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">٤</span><h3>أعود إلى معجمي اللغوي لأعرف معاني الكلمات الزرقاء في ص٤٣</h3></div>
-    <div id="m-vocab4"></div>
+    <p class="hint">التسجيل يبقى على جهازك فقط.</p>
   </div>
 </section>
 
 <!-- ============ UNDERSTAND ============ -->
 <section class="page" data-page="understand" data-title="أفهم وأجيب">
-  <header class="pg-h"><div class="where">أفهم وأجيب · ص٤٦</div><h2>أفهم وأجيب</h2></header>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">١</span><h3>أعدّد صفات أبي بكر رضي الله عنه الخَلقية والخُلقية</h3></div>
-    <p class="hint">الصفات <b>الخَلقية</b>: صفات الجسم والشكل. الصفات <b>الخُلقية</b>: صفات الأخلاق والسلوك. صنّف الصفات الواردة في النص:</p>
-    <div id="s-traits"></div>
+  <header class="pg-h"><div class="where">محطة ٢ · أقرأ · أفهم وأجيب · ص٤٤ و٤٦</div><h2>أفهم وأجيب 💡</h2></header>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🤫 القراءة الصامتة · ص٤٤</span><h3>بعد قراءة الفقرتين الأولى والثانية</h3></div>
+    <div id="q-silent"></div>
   </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">٢–٤</span><h3>أجيب، وأدلّل على إجابتي من النص</h3></div>
-    <div id="q-evid"></div>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🎮 لعبة</span><h3>الموقف وما يدل عليه</h3></div>
+    <p class="hint">اضغط الموقف، ثم اضغط ما يدلّ عليه من صفات أبي بكر رضي الله عنه.</p>
+    <div id="a-match"></div>
   </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">٥</span><h3>أدلّل من النص على نصرة أبي بكر رضي الله عنه للإسلام</h3></div>
-    <p class="hint">اختر <b>كل</b> العبارات التي تدل على نصرته للإسلام.</p>
-    <div id="x-nusra"></div>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">⚡ ص٤٦</span><h3>أفهم وأجيب</h3></div>
+    <div id="q-und"></div>
   </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">٦</span><h3>أضع عنوانًا آخر للنص</h3></div>
-    <div class="reveal"><textarea data-save="title2" placeholder="عنواني…"></textarea><div class="row"><button class="btn" data-reveal>نصيحة</button></div><div class="model" hidden>العنوان الجيد قصير، ويدل على الفكرة العامة للنص كله لا على فقرة واحدة منه: حياة أبي بكر رضي الله عنه وصفاته ومواقفه في نصرة الإسلام.</div></div>
-  </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">٧</span><h3>أكمل الخريطة المعرفية بأهم الأفكار التي دار حولها النص</h3></div>
-    <p class="hint">رتّب أفكار النص كما وردت فيه، من الأولى إلى الأخيرة.</p>
-    <div id="o-map"></div>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🧩 الخريطة المعرفية · ص٤٦</span><h3>أرتّب أفكار النص كما وردت</h3></div>
+    <div id="a-map"></div>
   </div>
 </section>
 
-<!-- ============ ANALYZE ============ -->
-<section class="page" data-page="analyze" data-title="أحلّل">
-  <header class="pg-h"><div class="where">أحلّل · ص٤٧</div><h2>أحلّل</h2></header>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">١، ٣، ٤</span><h3>أختار الإجابة الصحيحة</h3></div>
-    <div id="q-an"></div>
+<!-- ============ WORDS ============ -->
+<section class="page" data-page="words" data-title="أنمّي لغتي">
+  <header class="pg-h"><div class="where">محطة ٣ · أنمّي لغتي · ص٤٥</div><h2>أنمّي لغتي 🌱</h2></header>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🎮 لعبة</span><h3>المعجم المساعد</h3></div>
+    <div id="a-mean"></div>
   </div>
-  <div class="act" data-kind="act">
-    <div class="act-h"><span class="badge b-act">٢، ٥</span><h3>أكتب إجابتي</h3></div>
-    <p><b>٢. حدث الهجرة من أعظم الأحداث في تاريخ الإسلام؛ لذلك جُعل منطلقًا للتاريخ عند المسلمين. أذكر الدور البارز لأبي بكر رضي الله عنه فيه، غير ما ورد في النص.</b></p>
-    <textarea data-save="hijra" placeholder="من دوره في الهجرة…"></textarea>
-    <p class="hint">هذا السؤال يحتاج إلى معلومات من خارج النص؛ ناقش إجابتك مع معلمك.</p>
-    <p><b>٥. ما الثمرات المستفادة من النص؟</b></p>
-    <div class="reveal"><textarea data-save="fruits" placeholder="أستفيد من النص…"></textarea><div class="row"><button class="btn" data-reveal>اعرض أمثلة</button></div><div class="model" hidden>من الثمرات التي يدل عليها النص: الصدق أمانة والكذب خيانة، والتواضع مع القدرة («وُلّيت عليكم ولست بخيركم»)، والإنفاق في سبيل الله، ومحبة النبي ﷺ والحرص عليه، والشجاعة في قول الحق.</div></div>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">⚡ ص٤٥</span><h3>آتي بالمطلوب</h3></div>
+    <div id="q-gram"></div>
   </div>
-  <div class="act" data-kind="act">
-    <div class="act-h"><span class="badge b-act">٦</span><h3>أبحث</h3></div>
-    <p><b>هاجر الرسول ﷺ إلى المدينة على ناقة. ما اسمها؟</b> (أستعين بمحركات البحث لإيجاد الإجابة).</p>
-    <textarea data-save="naqa" placeholder="اسم الناقة…"></textarea>
-    <p class="hint">ابحث مع أحد أفراد أسرتك، وشارك مصدر إجابتك مع معلمك.</p>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🔍 ص٤٥</span><h3>معنى الكلمة الملوّنة من السياق</h3></div>
+    <div id="q-ctx"></div>
+  </div>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🎮 ص٤٥</span><h3>معنى (انحدر) في كل جملة</h3></div>
+    <div id="a-inh"></div>
   </div>
 </section>
 
-<!-- ============ STYLE: MADH ============ -->
-<section class="page" data-page="madh" data-title="المدح والذم">
-  <header class="pg-h"><div class="where">أحاكي الأسلوب اللغوي · ص٤٨–٤٩</div><h2>أسلوب المدح والذم</h2></header>
-  <div class="tipbox">تضم اللغة العربية كثيرًا من الأساليب الإنشائية والجمالية التي تؤكد المعنى، وتلفت انتباه السامع. ومنها: <b>أسلوب المدح والذم</b>. وله ثلاثة عناصر أساسية، تتضح في المثال: (نِعْمَ الطالبُ عليٌّ):
-    <div class="madh3" id="madh3"></div>
-    <b>نِعْمَ وبئسَ فعلان ماضيان جامدان، لا يأتي منهما المضارع والأمر.</b>
+<!-- ============ STRUCT ============ -->
+<section class="page" data-page="struct" data-title="أحلّل ونعم وبئس">
+  <header class="pg-h"><div class="where">محطة ٤ · أحلّل · أحاكي الأسلوب اللغوي · ص٤٧–٤٩</div><h2>أحلّل، وأتعلّم المدح والذم 🔍</h2></header>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🧠 أحلّل · ص٤٧</span><h3>أفكّر في معاني النص</h3></div>
+    <div id="q-anl"></div>
   </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">١، ٢</span><h3>أيهما أبلغ؟ وأقرأ الآيتين بترتيل ثم أجيب</h3></div>
-    <figure class="bookpg ay"><a href="lang-img/l1-ayat48.jpg" target="_blank" rel="noopener" title="افتح الصفحة بحجم أكبر"><img src="lang-img/l1-ayat48.jpg" alt="الآيتان: سورة الحج ٧٨، وسورة آل عمران ١٢، كما في الكتاب ص٤٨" loading="lazy"></a><figcaption>(١) سورة الحج الآية ٧٨ · (٢) سورة آل عمران الآية ١٢</figcaption></figure>
-    <div id="q-madh"></div>
-    <p><b>■ ما الشعور الذي ينتاب المسلم عند سماع هاتين الآيتين؟</b></p>
-    <textarea data-save="feel" placeholder="أشعر…"></textarea>
+  <div class="idea"><i>👍</i><div><b>أسلوب المدح والذمّ</b> له ثلاثة عناصر، كما في: <b>نِعْمَ الطّالِبُ عَلِيٌّ</b>: ١. فعل المدح أو الذم (نِعْمَ، بِئْسَ). ٢. فاعل نعم أو بئس (الطّالِبُ). ٣. المخصوص بالمدح أو الذم (عَلِيٌّ). و(نِعْمَ وبِئْسَ) فعلان ماضيان جامدان لا يأتي منهما المضارع والأمر.</div></div>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">⚡ ص٤٨</span><h3>أسلوب المدح والذم</h3></div>
+    <div id="q-nm"></div>
   </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">٣</span><h3>أمدح ما يستحق المدح، وأذم ما يستحق الذم</h3></div>
-    <p class="hint">مثال الكتاب: التضحية ← نِعْمَ الخُلُقُ التضحيةُ. صنّف أولًا، ثم اكتب الجمل.</p>
-    <div id="s-madh"></div>
-    <div class="reveal"><textarea data-save="madhS" placeholder="نِعْمَ… / بئسَ…"></textarea><div class="row"><button class="btn" data-reveal>اعرض أمثلة</button></div><div class="model" hidden>نِعْمَ الخُلُقُ القدوةُ الحسنةُ. · بئسَ القرينُ قرينُ السوءِ. · بئسَ الخُلُقُ النفاقُ.<br><span class="hint">صور ما بعد نعم وبئس (ص٤٩): معرّف بـ(ال): نِعْمَ الصديقُ الوفيُّ · مضاف إلى معرّف بـ(ال): نِعْمَ صديقُ الإنسانِ الوفيُّ · نكرة: نِعْمَ صديقًا الوفيُّ.</span></div></div>
-  </div>
-  <div class="act" data-kind="act">
-    <div class="act-h"><span class="badge b-act">٤</span><h3>تفكير إبداعي</h3></div>
-    <p>هناك مواقف في مدرستي تثير إعجابي وأخرى تثير استيائي. بالتعاون مع أفراد مجموعتي أكتب أكبر عدد ممكن من أساليب المدح أو الذم تعبّر عن ذلك.</p>
-    <textarea data-save="creative" placeholder="نِعْمَ… / بئسَ…"></textarea>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🎮 ص٤٩</span><h3>أمدح ما يستحق المدح، وأذمّ ما يستحق الذم</h3></div>
+    <div id="a-nm2"></div>
   </div>
 </section>
 
-<!-- ============ STYLE: TAHDHIR ============ -->
-<section class="page" data-page="tahdhir" data-title="التحذير والإغراء">
-  <header class="pg-h"><div class="where">أحاكي الأسلوب اللغوي · ص٥١–٥٣</div><h2>أسلوب التحذير والإغراء</h2></header>
-  <div class="tipbox">تضم اللغة العربية العديد من الأساليب لتسهيل وصول المعنى وتأكيده، وهي جمل ذات تراكيب إنشائية صيغت لأغراض خاصة. ومنها: أسلوب التحذير والإغراء.<br><b>التحذير</b> هو: تنبيه المخاطب إلى أمر مكروه؛ ليجتنبه. <b>الإغراء</b> هو: حث المخاطب على أمر محبوب؛ ليفعله.<br>ولكي نميز أسلوب التحذير والإغراء عن غيرهما نضع بداية الجملة (احذر) إن كان تحذيرًا، و(الزم) إن كان إغراءً ويستقيم المعنى.</div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">أتأمل وألاحظ</span><h3>أصنّف الجمل الواردة في الكتاب</h3></div>
-    <div id="s-tahd"></div>
+<!-- ============ WRITE ============ -->
+<section class="page" data-page="write" data-title="التحذير والإغراء">
+  <header class="pg-h"><div class="where">محطة ٥ · أحاكي الأسلوب اللغوي · ص٥١–٥٣</div><h2>أسلوبا التحذير والإغراء ✍️</h2></header>
+  <div class="rule6">
+    <div class="del"><h4>⚠️ التحذير</h4>تنبيه المخاطَب إلى أمر مكروه؛ ليجتنبه: <b>إيّاكِ والكذبَ!</b> <b>إيّاكِ أن تحكمي على شيءٍ قبل أن تجرّبيه!</b></div>
+    <div class="keep"><h4>🌟 الإغراء</h4>حثّ المخاطَب على أمر محبوب؛ ليفعله: <b>الصّدقَ الصّدقَ!</b> <b>الكتابَ الكتابَ فإنّه خيرُ رفيق!</b></div>
   </div>
-  <div class="act" data-kind="act">
-    <div class="act-h"><span class="badge b-act">ص٥٢</span><h3>أكتب التكملة المناسبة على غرار ما تعلمت</h3></div>
-    <div class="fillg">
-      <p><b>١. حثّت هيفاءُ صديقتها قائلةً:</b></p>
-      <p>الصدقَ <input data-save="h1" placeholder="……"> فإنه خلقٌ محمودٌ!</p>
-      <p>الوفاءَ <input data-save="h2" placeholder="……"> فذلك يجعلك محبوبةً!</p>
-      <p>الأدبَ و<input data-save="h3" placeholder="……"> مع رفيقاتك!</p>
-      <p><b>٢. حذّر عليٌّ صديقه قائلًا:</b></p>
-      <p>التكبرَ التكبرَ؛ حتى <input data-save="h4" placeholder="……">!</p>
-      <p>إياك و<input data-save="h5" placeholder="……"> حتى لا يضيعَ مالُك!</p>
-      <p>إياك أن <input data-save="h6" placeholder="……"> عيوبَ الناس!</p>
-      <p>إياك <input data-save="h7" placeholder="……"> فإنه خلقٌ مذمومٌ!</p>
-    </div>
-    <p><b>أحذّر أخي من الوقوع فيما يأتي، باستعمال صور التحذير:</b> الإفراط في الأكل · التدخين · الوقوع في حفرة · الاقتراب من النار · الإسراف</p>
-    <div class="reveal"><textarea data-save="warn5" placeholder="إياك و…"></textarea><div class="row"><button class="btn" data-reveal>اعرض أمثلة</button></div><div class="model" hidden>صور التحذير كما في أمثلة الكتاب: <b>إياك والكذبَ!</b> · <b>الكذبَ الكذبَ!</b> (بالتكرار) · <b>الكذبَ والنفاقَ!</b> (بالعطف). مثلًا: إياك والإفراطَ في الأكل! · التدخينَ التدخينَ!</div></div>
+  <p class="hint">ولكي نميّز الأسلوبين نضع في بداية الجملة (احذرْ) إن كان تحذيرًا، و(الزمْ) إن كان إغراءً ويستقيم المعنى.</p>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🎮 لعبة</span><h3>تحذير أم إغراء؟</h3></div>
+    <div id="a-tah"></div>
   </div>
-  <div class="act" data-kind="form">
-    <div class="act-h"><span class="badge b-form">تفكير ناقد</span><h3>ص٥٣</h3></div>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">⚡ ص٥٢</span><h3>أكتب التكملة المناسبة</h3></div>
+    <div id="q-tah2"></div>
+  </div>
+</section>
+
+<!-- ============ EXPRESS ============ -->
+<section class="page" data-page="express" data-title="تفكير ناقد وأكتب">
+  <header class="pg-h"><div class="where">تفكير ناقد · أكتب · ص٥٠ و٥٣</div><h2>أفكّر وأكتب 🖋️</h2></header>
+  <div class="act game" data-kind="act">
+    <div class="act-h"><span class="badge b-act">🧩 تفكير ناقد · ص٥٣</span><h3>أيّ الإجابتين غير صحيحة؟</h3></div>
+    <div class="ex6" style="font-size:19px"><p style="margin:0">طلبت المعلّمة من الطالبات أن يستخدمن <b>أسلوب الإغراء</b>، فكانت الإجابات:<br>هند: <b>الجِدَّ والاجتهادَ في طلب العلم.</b><br>نورة: <b>الجِدُّ والاجتهادُ من صفات الطالبة المثالية.</b></p></div>
     <div id="q-crit"></div>
   </div>
-  <div class="act" data-kind="act">
-    <div class="act-h"><span class="badge b-act">أكتب</span><h3>ص٥٠ وص٥٣</h3></div>
-    <label class="chk"><input type="checkbox" data-save-chk="w1"> نسختُ الفقرة التي تدل على دور أبي بكر رضي الله عنه بعد الهجرة للمدينة في دفتري بخط جميل.</label>
-    <label class="chk"><input type="checkbox" data-save-chk="w2"> كتبتُ الفقرة الثانية من النص في دفتري، وراعيت أن تكون الكتابة بخط جميل.</label>
-    <label class="chk"><input type="checkbox" data-save-chk="w3"> رسمتُ خريطة مفاهيم تلخّص أهم الأفكار التي وردت في النص.</label>
-  </div>
+  <div class="idea"><i>✍️</i><div><b>أكتب في دفتري:</b> أنسخ الفقرة التي تدلّ على دور أبي بكر رضي الله عنه بعد الهجرة للمدينة بخطّ جميل، وأكتب الفقرة الثانية من النص، وأرسم خريطة مفاهيم تلخّص أهمّ أفكار النص.</div></div>
+  <div class="idea"><i>📁</i><div><b>أغني ملف تعلّمي (ص٥٠):</b> قال الشاعر: «إذا تذكّرتَ شجوًا من أخي ثقةٍ ... فاذكر أخاك أبا بكرٍ بما فعلا». أبحث عن قائل القصيدة، وأنسخ الأبيات الباقية بخطّي الجميل، وألقيها أمام صفّي.</div></div>
 </section>
-
 <!-- ============ POST-TEST ============ -->
 <section class="page" data-page="posttest" data-title="التقويم الختامي">
   <header class="pg-h"><div class="where">نهاية الدرس</div><h2>التقويم الختامي</h2></header>
   <p>أجب عن جميع الأسئلة ثم اضغط «صحّح إجاباتي».</p>
   <div class="act" data-kind="post">
-    <div class="act-h"><span class="badge b-post">تقويم ختامي</span><h3>اثنا عشر سؤالًا</h3></div>
+    <div class="act-h"><span class="badge b-post">تقويم ختامي</span><h3>عشرة أسئلة · بطلنا جاهز! 🏆</h3></div>
     <div id="q-post"></div>
   </div>
 </section>
@@ -934,14 +851,18 @@ textarea[data-save]{width:100%;min-height:70px}
   <div class="sheet"><p id="stuLine" style="margin:0 0 4px"></p><p class="hint" id="syncState" style="margin:0 0 8px"></p><div class="row" style="margin:0 0 10px"><button class="btn ghost" id="stuEdit">تعديل بياناتي</button></div></div>
   <div class="sheet" id="resTop"></div>
   <div class="sheet">
-    <h3 style="margin:0 0 6px">التقويم التكويني والأنشطة</h3>
+    <h3 style="margin:0 0 6px">الأنشطة</h3>
     <ul class="res-list" id="resList"></ul>
   </div>
-  <div class="row" style="margin-bottom:12px"><button class="btn ghost" id="resetAll">ابدأ الدرس من جديد</button></div>
+  <div class="sheet">
+    <h3 style="margin:0 0 6px">قبل أن تغادر</h3>
+    <p>اقرأ القصة مرة أخرى بصوت جميل أمام أسرتك.</p>
+    <div class="row" style="margin-bottom:12px"><button class="btn primary" data-go="read">افتح القصة</button><button class="btn ghost" id="resetAll">ابدأ الدرس من جديد</button></div>
+  </div>
 </section>
 
 <!-- ============ DIAGNOSIS ============ -->
-<section class="page" data-page="diagnosis" data-title="تشخيص الأهداف ومهارات نافس">
+<section class="page" data-page="diagnosis" data-title="تشخيص الأهداف">
   <header class="pg-h"><div class="where">نهاية الدرس</div><h2>التشخيص</h2></header>
   <div class="row no-print" style="margin:0 0 14px"><label>اسم الطالبة / الطالب: <input type="text" id="stuName" data-save="stuName" style="width:210px;text-align:right"></label></div>
   <h3 style="margin:0 0 8px;font-size:19px">١. تحقق أهداف الدرس</h3>
@@ -973,12 +894,37 @@ textarea[data-save]{width:100%;min-height:70px}
 </section>
 
 
-
-
 <div class="leaf" id="leaf"></div><div class="shade" id="shade"></div>
 <button class="corner" id="corner" aria-label="اقلب إلى الصفحة التالية"></button><button class="corner-back" id="cornerBack" aria-label="ارجع إلى الصفحة السابقة"></button>
 </div></main>
 
+<div class="ar" id="ar" hidden role="dialog" aria-modal="true" aria-label="عرض مجسّم بالواقع المعزز">
+  <video id="arVideo" playsinline muted></video>
+  <canvas id="arCanvas"></canvas>
+  <div class="ar-hud">
+    <span class="brk b1"></span><span class="brk b2"></span><span class="brk b3"></span><span class="brk b4"></span>
+    <div class="ar-top"><span class="ar-live">واقع معزز</span><div class="ar-title" id="arTitle"></div><button class="ar-x" id="arClose" aria-label="إغلاق العرض">✕</button></div>
+    <div class="ar-scan" id="arScan"><div class="reticle"></div><p>جارٍ التعرّف على الصفحة…</p></div>
+    <div class="ar-mk" id="arMk" hidden>وجّه الكاميرا نحو بطاقة العلامة الوردية<br>ليظهر المشهد فوقها</div>
+    <div class="ar-labels" id="arLabels"></div>
+    <div class="ar-bottom">
+      <div class="ar-toast" id="arToast" hidden></div>
+      <div class="ar-cap" id="arCap" aria-live="polite"></div>
+      <div class="ar-tl" id="arTl"></div>
+      <div class="ar-ctrl"><button id="arPlay">إيقاف مؤقت</button><button id="arReplay">إعادة العرض</button><button id="arCam">الكاميرا</button></div>
+      <div class="ar-hint">اسحب لتدوير المشهد، وقرّب أو بعّد بإصبعين أو بعجلة الفأرة</div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-view" id="mkView" hidden role="dialog" aria-modal="true" aria-label="بطاقة العلامة">
+  <div class="mk-card">
+    <h3>بطاقة العلامة للواقع المعزز</h3>
+    <div class="mk-sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p>اطبع هذه البطاقة أو اعرضها على شاشة جهاز آخر. ثم افتح العرض المجسّم واضغط «الكاميرا»، ووجّهها نحو المربع الوردي ليظهر المشهد فوقه.</p>
+    <div class="row" style="justify-content:center"><button class="btn primary" id="mkPrint">اطبع البطاقة</button><button class="btn" id="mkClose">إغلاق</button></div>
+  </div>
+</div>
 
 <div class="stu-modal" id="stuModal" hidden role="dialog" aria-modal="true" aria-labelledby="stuTitle">
   <div class="stu-card">
@@ -1007,6 +953,7 @@ textarea[data-save]{width:100%;min-height:70px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1026,6 +973,7 @@ function praise(p){return p>=90?"ممتاز! فهمك متين.":p>=70?"جيد �
 
 /* ---------- quiz ---------- */
 function quiz(el,qs,o){
+  if(!qs||!qs.length){el.innerHTML="";return}
   o=o||{};const instant=o.instant!==false;
   let picks=qs.map(()=>null),done=false;
   function draw(){
@@ -1186,12 +1134,59 @@ document.addEventListener("click",e=>{
 });
 function bindSaves(){$$("[data-save]").forEach(t=>{t.value=store.get("t:"+t.dataset.save,"");t.addEventListener("input",()=>store.set("t:"+t.dataset.save,t.value))})}
 
-/* ================= أدوات درس لغتي ================= */
+/* ---------- illustrations ---------- */
+function frond(x,y,h,ang,col){
+  let s='<g transform="translate('+x+' '+y+') rotate('+ang+')"><path d="M0 0 Q 3 '+(-h/2)+' 0 '+(-h)+'" stroke="'+col+'" stroke-width="2" fill="none"/>';
+  const n=13;for(let i=1;i<n;i++){const yy=-h*i/n,L=h*0.34*(1-i/n)+3,r=Math.max(1.6,L/5);
+    s+='<ellipse cx="'+(-L/2)+'" cy="'+yy+'" rx="'+(L/2)+'" ry="'+r+'" fill="'+col+'" transform="rotate(28 0 '+yy+')"/><ellipse cx="'+(L/2)+'" cy="'+yy+'" rx="'+(L/2)+'" ry="'+r+'" fill="'+col+'" transform="rotate(-28 0 '+yy+')"/>'}
+  return s+'</g>';
+}
+const svgw=(inner,vb)=>'<svg viewBox="'+(vb||"0 0 120 100")+'" aria-hidden="true">'+inner+'</svg>';
+const ICON={
+  moss(){let s='<ellipse cx="60" cy="90" rx="48" ry="7" fill="#7a5a3a"/>';
+    for(let i=0;i<8;i++){const x=24+i*10,h=26+((i*7)%12);s+='<line x1="'+x+'" y1="88" x2="'+x+'" y2="'+(88-h)+'" stroke="#3f7d36" stroke-width="2"/>';
+      for(let k=0;k<5;k++){const y=86-k*h/5;s+='<path d="M'+x+' '+y+' l-4 -4 M'+x+' '+y+' l4 -4" stroke="#69ad4f" stroke-width="2" stroke-linecap="round"/>'}}
+    s+='<path d="M64 56 Q66 30 70 14" stroke="#b07a2a" stroke-width="1.6" fill="none"/><ellipse cx="70" cy="11" rx="3.2" ry="6" fill="#c4871a" transform="rotate(15 70 11)"/>';
+    s+='<path d="M44 58 Q42 36 38 22" stroke="#b07a2a" stroke-width="1.6" fill="none"/><ellipse cx="38" cy="19" rx="3" ry="5.5" fill="#c4871a" transform="rotate(-15 38 19)"/>';
+    return svgw(s)},
+  liver(){let s='<ellipse cx="60" cy="88" rx="50" ry="7" fill="#7a5a3a"/>';
+    s+='<path d="M60 86 C40 80 22 74 14 60 C30 62 44 70 58 78 Z" fill="#4f9440"/><path d="M60 86 C80 80 98 74 106 60 C90 62 76 70 62 78 Z" fill="#4f9440"/><path d="M60 86 C56 70 50 56 52 40 C62 54 64 70 62 84 Z" fill="#5fa44c"/><path d="M60 86 C66 72 76 62 88 52 C84 66 74 78 62 86 Z" fill="#3f8436"/>';
+    s+='<line x1="34" y1="66" x2="34" y2="40" stroke="#6d8f43" stroke-width="2"/><path d="M24 40 Q34 28 44 40 Z" fill="#7fb547"/><line x1="82" y1="64" x2="82" y2="36" stroke="#6d8f43" stroke-width="2"/><path d="M72 36 Q82 24 92 36 Z" fill="#7fb547"/>';
+    return svgw(s)},
+  horn(){let s='<ellipse cx="60" cy="88" rx="50" ry="7" fill="#7a5a3a"/>';
+    for(let i=0;i<7;i++){const a=-70+i*23;s+='<ellipse cx="60" cy="80" rx="30" ry="7" fill="'+(i%2?"#4f9440":"#62a84e")+'" transform="rotate('+a+' 60 80) translate(0 0)" opacity=".9"/>'}
+    [[46,10],[56,4],[66,8],[76,14]].forEach(p=>{s+='<path d="M'+p[0]+' 78 Q'+(p[0]+2)+' 40 '+(p[0]+1)+' '+p[1]+'" stroke="#8a9a2a" stroke-width="3" fill="none" stroke-linecap="round"/>'});
+    return svgw(s)},
+  fern(){return svgw('<ellipse cx="60" cy="94" rx="40" ry="5" fill="#7a5a3a"/>'+frond(60,94,86,0,"#3e7c4a")+frond(52,94,70,-28,"#5a9a52")+frond(68,94,70,28,"#5a9a52"))},
+  club(){let s='<ellipse cx="60" cy="94" rx="46" ry="5" fill="#7a5a3a"/><path d="M14 92 Q60 84 106 92" stroke="#3f7d36" stroke-width="3" fill="none"/>';
+    [[36,50],[56,64],[78,56],[96,40]].forEach(p=>{const x=p[0],h=p[1];s+='<line x1="'+x+'" y1="90" x2="'+x+'" y2="'+(90-h)+'" stroke="#3f7d36" stroke-width="3"/>';
+      for(let y=88;y>90-h+10;y-=4){s+='<path d="M'+x+' '+y+' l-5 -3 M'+x+' '+y+' l5 -3" stroke="#6aa84f" stroke-width="1.6"/>'}
+      s+='<ellipse cx="'+x+'" cy="'+(90-h)+'" rx="4" ry="10" fill="#c9b04a"/>'});
+    return svgw(s)},
+  horse(){let s='<ellipse cx="60" cy="94" rx="40" ry="5" fill="#7a5a3a"/>';
+    [[44,78],[66,88],[86,60]].forEach(p=>{const x=p[0],h=p[1];s+='<line x1="'+x+'" y1="92" x2="'+x+'" y2="'+(92-h)+'" stroke="#4f8a3c" stroke-width="4"/>';
+      for(let y=88;y>92-h+12;y-=11){s+='<line x1="'+(x-3)+'" y1="'+y+'" x2="'+(x+3)+'" y2="'+y+'" stroke="#2f5a26" stroke-width="2"/>';
+        for(let k=-3;k<=3;k++){if(!k)continue;s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+k*5)+'" y2="'+(y-6-Math.abs(k))+'" stroke="#7fb547" stroke-width="1.2"/>'}}
+      s+='<ellipse cx="'+x+'" cy="'+(92-h)+'" rx="4.5" ry="8" fill="#b08a3a"/>'});
+    return svgw(s)}
+};
+
+/* ---------- helpers ---------- */
+const T11=(x,y,t,a,c)=>'<text x="'+x+'" y="'+y+'" font-size="11" fill="'+(c||"#46554a")+'" text-anchor="'+(a||"middle")+'" font-family="Noto Kufi Arabic,Tahoma,sans-serif">'+t+'</text>';
+function stepper(el,steps){let i=0;
+  function draw(){const s=steps[i];el.innerHTML='<div class="st-card"><div class="st-k">'+ar(i+1)+' / '+ar(steps.length)+'</div><h4>'+s.h+'</h4>'+(s.svg?'<div class="st-svg">'+s.svg+'</div>':'')+'<p>'+s.t+'</p></div><div class="row" style="justify-content:space-between"><button class="btn" data-sp="-1"'+(i===0?" disabled":"")+'>السابق</button><div class="st-dots">'+steps.map((x,k)=>'<i class="'+(k===i?"on":"")+'"></i>').join("")+'</div><button class="btn primary" data-sp="1"'+(i===steps.length-1?" disabled":"")+'>التالي</button></div>'}
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(!b)return;i=Math.max(0,Math.min(steps.length-1,i+(+b.dataset.sp)));draw()});draw()}
+const NUM=(x,y,n)=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#1e5a7a"/><text x="'+x+'" y="'+(y+4)+'" font-size="12" fill="#fff" text-anchor="middle" font-family="Tahoma">'+n+'</text>';
 /* خلط ثابت لترتيب الخيارات في الأسئلة المؤلّفة (أسئلة «نافس» والكتاب تبقى بترتيبها) */
 const MIX=qs=>qs.map((q,i)=>{const n=q.o.length,k=[...String(q.q)].reduce((h,c)=>(h*31+c.charCodeAt(0))%9973,7)%n,o=q.o.map((_,j)=>q.o[(j+k)%n]);return Object.assign({},q,{o:o,a:(q.a-k+n)%n})});
+/* ---------- vocabulary: المعجم المساعد ---------- */
+const VOCAB=[["أَسيفًا","سريع البكاء."],["ابْتاعَ","اشترى."],["يَعْلِفُهُما","يطعمهما العلف."],["القِفار","جمع قفر، وهي الصحراء الكبيرة."],["قائِظَة","شديدة الحرارة."],["قَوِّموني","صحّحوا."],["تَضْلِل","تضلّ ولا تهتدي."]];
+(function(){
+  $("#vocab").innerHTML=VOCAB.map((v,i)=>'<button data-v="'+i+'">'+v[0]+'</button>').join("");
+  $("#vocab").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const v=VOCAB[+b.dataset.v];$("#vocabDef").innerHTML="<b>"+v[0]+":</b> "+v[1]});
+})();
 
-/* ---------- NAFES: نص «الذباب» وأسئلته كما في البنك ---------- */
-const FLIES_PASSAGE="<p>(١) يقتل الذباب آلاف من الأطفال كل عام، ويميت أو يضعف عددًا غير قليل من البالغين، ويهلك ملايين الحيوانات، ويسبب للمزارعين خسائر فادحة بما ينقله من جراثيم تفتك بالنباتات والماشية، ويرجع ذلك إلى كثرة أنواعه، وتعدد أفراده، وأنه من أقدر الحيوانات على حمل جراثيم الأمراض.</p><p>(٢) وقد حيّر الذباب أكفأ العلماء المختصين في مكافحة الحشرات، وخيّب آمالهم، وبخاصة بعدما سخر من سلاحهم المرموز له ببعض حروف الهجاء \"دي.دي.تي\"، والذي حسبوه أشد عدو لذلك؛ أن الأنواع التي هلكت بهذا السلاح تركت أجيالًا جديدة مرنت على احتمال ذلك السم شيئًا فشيئًا حتى صارت لا تتأثر به.</p><p>(٣) وأمر الذبابة عجيب، فعلى الرغم من أن العلماء ظلوا عدة قرون يدرسون شؤونها، إلا أنهم لم يستطيعوا حتى اليوم أن يكتشفوا كل أسرارها، ولا يزال كثير من أمورها وطبائعها غائبة عن العلم إلى وقتنا الحاضر.</p><p>(٤) ومما يعرف عن الذبابة أنها تحمل جراثيم كثير من الأمراض، كالرمد، والإسهال وعدد من أمراض الصيف القاتلة، وأن طرفي قدميها اللزجتين يحملان آلافًا من الجراثيم المختلفة، من بينها جرثومة الحمرة، الكوليرا، التيفوئيد، السل وغيرها.</p><p>(٥) وفي وسط إفريقيا وغربيها مساحات أحياها أكثر من مليونين من الأنفس، وكلها بسبب انتشار الذباب تكاد تكون مهجورة، ومن هذا الذباب ذبابة تنقل مرض النوم، وتنشر مرضًا آخر، يفتك بالماشية، وفي وقت قصير، وتعرف بذبابة \"تسي تسي\".</p><p>(٦) والذبابة تستطيع أن تعيش في كل مكان تقريبًا، ولكن أكثر الأنواع ينمو في الجو الدافئ ويقتله البرد، ولاسيما البرد المفاجئ، وتضع الذبابة نحو مائة وثلاثين بيضة في المرة الواحدة، تفقس بعد يومين منتجة ديدانًا صغيرة تسمى \"يرقات\" تبقى في القاذورات السماد وغيره من الفضلات نحو أسبوعين تستكمل فيها النمو ولا تلبث أن تضع كل ذبابة من النشء الجديد بيضًا آخر وهكذا.</p><p>(٧) ويرقات الذباب لها عدة أشكال، ولكنها في الغالب تبدو في صورة ديدان صغيرة لا رأس لها، وقد يكون لها ما يشبه السنارة يمكنها من لدغ جسم إنسان أو غيره، ولبعضها ذيل طويل يشبه ذيل الفأر ولكنه مجوف، ووظيفته تمكين اليرقة من التنفس تحت الماء.</p><p>(٨) ومن اليرقات نوع يثقب جلد الإنسان تاركة الطرف العلوي في خارج الجلد كأنها أنبوبة للتنفس، ويبقى هذا أيامًا وأسابيع ناعمة هانئة، وبعض يرقات الذباب تلتصق بالجروح والأماكن الملتهبة في الأنف والأذنين.</p><p>(٩) ومهما يكن من أمر العقاقير التي يتوصل إليها العلماء للفتك بالحشرات، فلن نستطيع القضاء على الذباب إلا إذا حرصنا على النظافة أشد الحرص والتزمناها في كل شؤوننا، ومنعنا الذباب أن يصل إلى أطعمتنا بالوسائل الناجحة؛ في مقدمتها النظافة، ولم نسمح له بأن يسقط على أجسامنا وثيابنا وكل شيء يتعلق بنا جهد الاستطاعة.</p>";
+/* ---------- NAFES: بنك «نافس» · القراءة (كما ورد في البنك) ---------- */
 const NAFES_Q=[{"lv":0,"std":0,"q":"مرادف كلمة <u>يفتك</u> بالماشية:","o":["يراقب","يقتل","ينقذ","يساعد"],"a":1},{"lv":0,"std":1,"q":"المقصود بكلمة (هانئة) في العبارات التالية:","o":["أنا سعيدة ومطمئنة بجوار أمي","كنت متعبة ومنهكة بعد عودتي من المدرسة","كنت خائفة وقلقة من درجة الاختبار","أنا حائرة ومترددة في أمر ما"],"a":0},{"lv":0,"std":2,"q":"الكلمة المضادة لكلمة (الحرص) كما وردت في النص:","o":["الإهمال","التردد","الانشغال","الخوف"],"a":0},{"lv":1,"std":3,"q":"الجملة التي تحمل معنى كلمة (فادحة) هي:","o":["تعرضت المدينة لخسائر كبيرة بعد العاصفة","تلقى المزارع خسارة طفيفة بسبب الحشرات","كانت المشكلة عابرة","حصلت على مبلغ زهيد من المال"],"a":0},{"lv":0,"std":4,"q":"عدد البيضات التي تضعها الذبابة في المرة الواحدة:","o":["٧٠ بيضة","١٠٠ بيضة","١٣٠ بيضة","٥٠ بيضة"],"a":2},{"lv":0,"std":5,"q":"العلاقة بين كلمتي (يقتل – يميت):","o":["ترادف","تضاد","اختلاف","توازن"],"a":0},{"lv":0,"std":6,"q":"الفكرة الفرعية المناسبة للفقرة السادسة هي:","o":["أضرار الذباب","دورة حياة الذباب","طرق مكافحة الذباب","أمراض ينقلها الذباب"],"a":1},{"lv":0,"std":7,"q":"التسلسل الصحيح للأفكار الواردة في نص (الذباب) هو:","o":["أضرار الذباب – مقاومة الذباب للمبيدات – الأمراض التي ينقلها – دورة حياة الذبابة – الاهتمام بالنظافة","دورة حياة الذبابة – أضرار الذباب – الأمراض التي ينقلها – مقاومة الذباب للمبيدات – الاهتمام بالنظافة","أضرار الذباب – الأمراض التي ينقلها – مقاومة الذباب للمبيدات – الاهتمام بالنظافة – دورة حياة الذبابة","أضرار الذباب – الاهتمام بالنظافة – مقاومة الذباب للمبيدات – دورة حياة الذبابة – الأمراض التي ينقلها"],"a":0},{"lv":2,"std":8,"q":"السبب الذي يجعل الذباب ناقلًا للأمراض كما ورد في النص:","o":["لأنه يمتلك أجنحة قوية تساعده على الطيران لمسافة طويلة","لأن أقدام الذباب تحتوي على مواد لزجة تلتقط آلافًا من الجراثيم المختلفة","لأنه يتغذى على الحشرات الأخرى","لأنه يعيش في الأماكن الباردة والنظيفة"],"a":1},{"lv":2,"std":9,"q":"(سخر الذباب من سلاحهم) تعبير مجازي للدلالة على:","o":["استسلام الذباب للإنسان","تحدي ومقاومة الذباب للإنسان","ضعف الذباب أمام الإنسان","توازن الذباب مع البيئة"],"a":1},{"lv":2,"std":10,"q":"وجهة نظر الكاتب حول أهمية النظافة في مكافحة الذباب هي:","o":["وجهة نظر منطقية تدعمها حقائق علمية واضحة","وجهة نظر مبالغ فيها ولا تعتمد على دليل علمي","وجهة نظر خاطئة لأن المبيدات أهم من النظافة","لم يوضح الكاتب وجهة نظره حول النظافة بشكل مباشر"],"a":0},{"lv":2,"std":11,"q":"القيمة التي ركز عليها الكاتب في النص:","o":["أهمية النظافة للحد من انتشار الأمراض التي ينقلها الذباب","ضرورة استخدام الذباب في الأبحاث العلمية","الاستفادة من الذباب في الزراعة","التقليل من مكافحة الذباب"],"a":0},{"lv":2,"std":12,"q":"إذا أردت إنشاء خريطة ذهنية لتنظيم أفكار النص فإن الأقسام الرئيسة التي يجب أن تتضمنها هي:","o":["أضرار الذباب، أماكن تواجده، طرق مكافحته","هجرة الذباب، ألوانه، طرق مكافحته","أنواع الذباب، فوائده، طرق مكافحته","أسماء المبيدات الحشرية، أماكن تواجده، طرق مكافحته"],"a":0},{"lv":1,"std":14,"q":"يمكن الحد من وجود الذباب في ساحات المدرسة وذلك بـ:","o":["تنظيف الساحة بشكل يومي بعد انتهاء أوقات الاستراحة","استخدام المبيدات الحشرية بكثافة","ترك بقايا الأطعمة مكشوفة في الساحة مدة زمنية لتتحلل طبيعيًا","فتح جميع النوافذ والأبواب لزيادة التهوية دون الحاجة لاستخدام شباك الحماية"],"a":0}];
 const NF_STDS=[{"code":"مفردات ١","dom":0,"sub":0,"t":"يستنتج مرادفات المفردات الواردة في النص المقروء، ويوضح معاني مفردات تغيرت دلالاتها بتغيير السياق."},{"code":"مفردات ٢","dom":0,"sub":0,"t":"يميز المفردات المتشابهة في المعنى، ويمثل لها في جمل مفيدة وسياقات قرائية مختلفة."},{"code":"مفردات ٣","dom":0,"sub":0,"t":"يصنف المترادفات والأضداد المتشابهة في المعنى حسب معانيها في النص المقروء."},{"code":"مفردات ٤","dom":0,"sub":0,"t":"يستخدم المفردات ومرادفاتها وأضدادها في جمل مفيدة وسياقات قرائية مختلفة."},{"code":"فهم ١","dom":0,"sub":1,"t":"يجيب عن أسئلة حول المعلومات والحقائق المباشرة الواردة في النص، ويميز نوع النص (شعر/نثر – واقعي/خيالي) وغرضه وموضوعه ووظيفته."},{"code":"فهم ٢","dom":0,"sub":1,"t":"يحدد المعلومات الواردة في النص (المقروء والملحوظ)، ويقارن بين مفهومين أو أكثر في النص المقروء، ويستنتج أوجه التشابه والاختلاف بينهما."},{"code":"فهم ٣","dom":0,"sub":1,"t":"يميز الأفكار الرئيسة والفرعية، ويقارن العلاقات والروابط بينها، ويستنتج أوجه التشابه والاختلاف."},{"code":"فهم ٤","dom":0,"sub":1,"t":"يصف الشخصيات والأحداث الواردة في النص المقروء، ويميز العلاقات بين الشخصيات، ويرتب الأحداث ويعيد ترتيبها."},{"code":"فهم ٥","dom":0,"sub":1,"t":"يستدل من النص المقروء على تفسير الظواهر والأحداث، ويربطها بواقعه."},{"code":"فهم ٦","dom":0,"sub":1,"t":"يميز بين عبارات النص المقروء وجمله وأفكاره، ويحدد العبارات والتعبيرات الجمالية، ويبين رأيه فيها."},{"code":"فهم ٧","dom":0,"sub":1,"t":"يعين رأيًا معطى حول كمال أو وضوح المعلومات الواردة في النص، ويبدي رأيه في وجهة نظر الكاتب."},{"code":"فهم ٨","dom":0,"sub":1,"t":"يبدي رأيه حول القيم والاتجاهات الواردة في النص المقروء، ويعلل له."},{"code":"فهم ٩","dom":0,"sub":1,"t":"يقترح عنوانًا أو بداية أو خاتمة مغايرة للنص، ويعيد صياغة النص أو فقرة منه بلغته وأسلوبه، وينظم معلومات النص في منظمات بيانية."},{"code":"فهم ١٠","dom":0,"sub":1,"t":"يستخدم وسائل الإقناع والتعليل لدعم فكرة أو رأي آخر من خيارات معطاة."},{"code":"فهم ١١","dom":0,"sub":1,"t":"يوظف مغزى النص المقروء وأفكاره في اقتراح حلول لمشكلات مدرسية أو حياتية أو مجتمعية."}];
 const NF_SUB=["اكتساب المفردات وتوظيف الدلالات اللفظية","الفهم القرائي"];
@@ -1201,158 +1196,131 @@ const NF_DOM=["القراءة"];
 (function(){const used=[...new Set(NAFES_Q.map(x=>x.std))].sort((a,b)=>a-b),S=used.map(i=>NF_STDS[i]);NAFES_Q.forEach(x=>{x.std=used.indexOf(x.std)});NF_STDS.length=0;S.forEach(s=>NF_STDS.push(s))})();
 const CODE=c=>'<span class="nf-code">'+c+'</span>';
 const nq=x=>{const S=NF_STDS[x.std];return '<div class="nf-meta"><span><b>المجال الرئيسي:</b> '+NF_DOM[S.dom]+'</span><span><b>المجال الفرعي:</b> '+NF_SUB[S.sub]+'</span><span><b>المؤشر:</b> '+CODE(S.code)+' '+S.t+'</span><span><b>المستوى الإدراكي:</b> '+LVT[x.lv]+'</span></div>'+x.q};
-const PRE_IDX=[0,3,8];
-$("#psgPre").innerHTML=FLIES_PASSAGE;$("#psgNf").innerHTML=FLIES_PASSAGE;
-$("#nfCount").textContent=ar(NAFES_Q.length)+" سؤالًا";
+const PRE_IDX=[];
+const FLIES_PASSAGE="<p>(١) يقتل الذباب آلاف من الأطفال كل عام، ويميت أو يضعف عددًا غير قليل من البالغين، ويهلك ملايين الحيوانات، ويسبب للمزارعين خسائر فادحة بما ينقله من جراثيم تفتك بالنباتات والماشية، ويرجع ذلك إلى كثرة أنواعه، وتعدد أفراده، وأنه من أقدر الحيوانات على حمل جراثيم الأمراض.</p><p>(٢) وقد حيّر الذباب أكفأ العلماء المختصين في مكافحة الحشرات، وخيّب آمالهم، وبخاصة بعدما سخر من سلاحهم المرموز له ببعض حروف الهجاء \"دي.دي.تي\"، والذي حسبوه أشد عدو لذلك؛ أن الأنواع التي هلكت بهذا السلاح تركت أجيالًا جديدة مرنت على احتمال ذلك السم شيئًا فشيئًا حتى صارت لا تتأثر به.</p><p>(٣) وأمر الذبابة عجيب، فعلى الرغم من أن العلماء ظلوا عدة قرون يدرسون شؤونها، إلا أنهم لم يستطيعوا حتى اليوم أن يكتشفوا كل أسرارها، ولا يزال كثير من أمورها وطبائعها غائبة عن العلم إلى وقتنا الحاضر.</p><p>(٤) ومما يعرف عن الذبابة أنها تحمل جراثيم كثير من الأمراض، كالرمد، والإسهال وعدد من أمراض الصيف القاتلة، وأن طرفي قدميها اللزجتين يحملان آلافًا من الجراثيم المختلفة، من بينها جرثومة الحمرة، الكوليرا، التيفوئيد، السل وغيرها.</p><p>(٥) وفي وسط إفريقيا وغربيها مساحات أحياها أكثر من مليونين من الأنفس، وكلها بسبب انتشار الذباب تكاد تكون مهجورة، ومن هذا الذباب ذبابة تنقل مرض النوم، وتنشر مرضًا آخر، يفتك بالماشية، وفي وقت قصير، وتعرف بذبابة \"تسي تسي\".</p><p>(٦) والذبابة تستطيع أن تعيش في كل مكان تقريبًا، ولكن أكثر الأنواع ينمو في الجو الدافئ ويقتله البرد، ولاسيما البرد المفاجئ، وتضع الذبابة نحو مائة وثلاثين بيضة في المرة الواحدة، تفقس بعد يومين منتجة ديدانًا صغيرة تسمى \"يرقات\" تبقى في القاذورات السماد وغيره من الفضلات نحو أسبوعين تستكمل فيها النمو ولا تلبث أن تضع كل ذبابة من النشء الجديد بيضًا آخر وهكذا.</p><p>(٧) ويرقات الذباب لها عدة أشكال، ولكنها في الغالب تبدو في صورة ديدان صغيرة لا رأس لها، وقد يكون لها ما يشبه السنارة يمكنها من لدغ جسم إنسان أو غيره، ولبعضها ذيل طويل يشبه ذيل الفأر ولكنه مجوف، ووظيفته تمكين اليرقة من التنفس تحت الماء.</p><p>(٨) ومن اليرقات نوع يثقب جلد الإنسان تاركة الطرف العلوي في خارج الجلد كأنها أنبوبة للتنفس، ويبقى هذا أيامًا وأسابيع ناعمة هانئة، وبعض يرقات الذباب تلتصق بالجروح والأماكن الملتهبة في الأنف والأذنين.</p><p>(٩) ومهما يكن من أمر العقاقير التي يتوصل إليها العلماء للفتك بالحشرات، فلن نستطيع القضاء على الذباب إلا إذا حرصنا على النظافة أشد الحرص والتزمناها في كل شؤوننا، ومنعنا الذباب أن يصل إلى أطعمتنا بالوسائل الناجحة؛ في مقدمتها النظافة، ولم نسمح له بأن يسقط على أجسامنا وثيابنا وكل شيء يتعلق بنا جهد الاستطاعة.</p>";
+$("#psgNf").innerHTML=FLIES_PASSAGE;$("#nfCount").textContent=ar(NAFES_Q.length)+" سؤالًا";
 
-/* ---------- الغلاف ---------- */
-(function(){const s=$("#coverArt");if(!s)return;let h='<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#e9d9a8"/><stop offset="1" stop-color="#c9a85a"/></linearGradient></defs>';
-  for(let i=0;i<9;i++){const x=60+i*85;h+='<g transform="translate('+x+' 150)" opacity="'+(0.25+0.08*(i%3))+'"><path d="M0 -60 L52 0 L0 60 L-52 0 Z" fill="none" stroke="#e9d9a8" stroke-width="3"/><circle r="14" fill="none" stroke="#e9d9a8" stroke-width="2"/></g>'}
-  h+='<g transform="translate(400 150)"><rect x="-150" y="-80" width="300" height="160" rx="14" fill="#fbf6e8" stroke="url(#cg)" stroke-width="6"/><path d="M0 -70 V70" stroke="#c9a85a" stroke-width="3"/>';
-  for(let k=0;k<5;k++)h+='<path d="M-130 '+(-50+k*24)+' H-18 M18 '+(-50+k*24)+' H130" stroke="#7a6a48" stroke-width="3" stroke-linecap="round" opacity=".55"/>';
-  h+='<path d="M170 -95 q40 60 -30 130 l-12 -8 q55 -70 30 -125 z" fill="#e9d9a8"/></g>';s.innerHTML=h})();
+/* ---------- pretest ---------- */
+quiz($("#q-pre"),MIX([
+  {q:"لُقِّب أبو بكر رضي الله عنه بـ:",o:["الصِّدّيق","الفاروق","ذي النورين"],a:0},
+  {q:"(نِعْمَ الطّالبُ عليٌّ) أسلوب:",o:["مدح","ذمّ","تحذير"],a:0},
+  {q:"(إيّاكِ والكذبَ!) أسلوب:",o:["تحذير","إغراء","مدح"],a:0}
+]),{key:"pre",instant:false});
 
-/* ---------- المعجم: كلمات ملوّنة ---------- */
-const GLOSS=[
-  ["أسيفًا","سريع البكاء.","r","المعجم المساعد · ص٤٢"],["ابتاع","اشترى.","r","المعجم المساعد · ص٤٢"],["يعلفهما","يطعمهما العلف.","r","المعجم المساعد · ص٤٢"],
-  ["القفار","جمع قفر، وهي الصحراء الكبيرة.","r","المعجم المساعد · ص٤٢"],["قائظة","شديدة الحرارة.","r","المعجم المساعد · ص٤٢"],["قوّموني","صحّحوا.","r","المعجم المساعد · ص٤٢"],
-  ["تضلل","تضل ولا تهتدي.","r","المعجم المساعد · ص٤٢"],
-  ["تأبين","مصدر أبَّن: خطبة تلقى تكريمًا لميت، مقال يلقى في ذكرى شخص ما.","b","معجمي اللغوي · ص١٦٢"],
-  ["حجّتك","الحُجّة: البرهان، الحُجّة الوجه الذي يكون به الظفر عند الخصومة.","b","معجمي اللغوي · ص١٦٢"],
-  ["بصيرتك","البصيرة: قوة الإدراك والفطنة، الجمع: بصائر وبصار.","b","معجمي اللغوي · ص١٦٢"]];
-$("#gloss").innerHTML=GLOSS.map((g,i)=>'<button class="gw '+g[2]+'" data-gw="'+i+'">'+g[0]+'</button>').join("")+'<div class="gdef" id="gdef" hidden></div>';
-$("#gloss").addEventListener("click",e=>{const b=e.target.closest("[data-gw]");if(!b)return;const g=GLOSS[+b.dataset.gw],d=$("#gdef");
-  $$(".gw",$("#gloss")).forEach(x=>x.classList.toggle("on",x===b));d.hidden=false;d.innerHTML='<b class="'+g[2]+'">'+g[0]+':</b> '+g[1]+' <span class="hint">('+g[3]+')</span>'});
-
-/* ---------- مؤقت القراءة الصامتة ---------- */
-(function(){let t=0,iv=null;const b=$("#silentBtn"),o=$("#silentT");if(!b)return;
-  const fmt=s=>ar(Math.floor(s/60))+":"+ar(String(s%60).padStart(2,"0"));
-  b.addEventListener("click",()=>{if(iv){clearInterval(iv);iv=null;b.textContent="⏱️ ابدأ القراءة الصامتة";o.textContent="";return}
-    t=300;o.textContent=fmt(t);b.textContent="⏹️ أوقف";iv=setInterval(()=>{t--;o.textContent=fmt(Math.max(t,0));if(t<=0){clearInterval(iv);iv=null;b.textContent="⏱️ ابدأ القراءة الصامتة";o.textContent="انتهى الوقت! انتقل إلى أسئلة «أقرأ»."}},1000)})})();
-
-/* ---------- تسجيل القراءة الجهرية (يبقى على الجهاز) ---------- */
+/* ---------- read: تسجيل القراءة الجهرية (يبقى على الجهاز) ---------- */
 (function(){const b=$("#recBtn"),o=$("#recT"),au=$("#recAudio");if(!b)return;let rec=null,chunks=[],iv=null,t=0;
   b.addEventListener("click",async()=>{
     if(rec&&rec.state==="recording"){rec.stop();return}
     if(!navigator.mediaDevices||!window.MediaRecorder){o.textContent="المتصفح لا يدعم التسجيل؛ اقرأ بصوت مرتفع أمام أحد أفراد أسرتك.";return}
     try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);
       rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-      rec.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearInterval(iv);const bl=new Blob(chunks,{type:rec.mimeType||"audio/webm"});au.src=URL.createObjectURL(bl);au.hidden=false;b.textContent="🎙️ سجّل مرة أخرى";o.textContent="استمع إلى قراءتك ثم قيّم نفسك."};
+      rec.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearInterval(iv);const bl=new Blob(chunks,{type:rec.mimeType||"audio/webm"});au.src=URL.createObjectURL(bl);au.hidden=false;b.textContent="🎙️ سجّل مرة أخرى";o.textContent="استمع إلى قراءتك. هل كانت واضحة وجميلة؟ 🌟"};
       rec.start();t=0;b.textContent="⏹️ أوقف التسجيل";o.textContent="● "+ar(0);iv=setInterval(()=>{t++;o.textContent="● "+ar(t)+" ث"},1000)}
     catch(e){o.textContent="لم يُسمح باستعمال الميكروفون."}})})();
-(function(){const el=$("#selfchk");if(!el)return;const SK=["وضوح الصوت","الطلاقة","تمثيل المعنى","سلامة النطق","صحة الضبط"],L=["أتقنتها","جيدة","أحتاج إلى تدريب"];
-  const cur=store.get("t:selfchk",{});
-  el.innerHTML='<table class="sc"><tr><th>المهارة</th>'+L.map(x=>'<th>'+x+'</th>').join("")+'</tr>'+SK.map((s,i)=>'<tr><td>'+s+'</td>'+L.map((x,j)=>'<td><button class="scb'+(cur[i]===j?" on":"")+'" data-sc="'+i+'" data-v="'+j+'" aria-label="'+s+': '+x+'">'+(cur[i]===j?"●":"○")+'</button></td>').join("")+'</tr>').join("")+'</table>';
-  el.addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(!b)return;const i=+b.dataset.sc,v=+b.dataset.v,c=store.get("t:selfchk",{});c[i]=v;store.set("t:selfchk",c);
-    $$('[data-sc="'+i+'"]',el).forEach(x=>{const on=+x.dataset.v===v;x.classList.toggle("on",on);x.textContent=on?"●":"○"})})})();
 
-/* ---------- كلمات مكتوبة (مفرد/جمع/مثنى/ضد/مرادف) ---------- */
-const normAr=s=>String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[.،,!؟?\s]+/g," ").trim();
-function wordSet(el,cfg){
-  el.innerHTML=cfg.items.map((it,i)=>'<div class="wq" data-n="'+i+'"><label class="nb"><span>'+it.lab+'</span><input type="text" data-w="'+i+'" autocomplete="off" placeholder="……"></label><input type="text" class="sent" data-save="wsent'+i+'" placeholder="الجملة المفيدة…"><div class="fb" hidden></div></div>').join("")+'<div class="row"><button class="btn primary" data-act="check">تحقّق</button></div><div class="msg"></div>';
-  el.addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(!a)return;const m=$(".msg",el),ins=$$("[data-w]",el);
-    if(ins.some(x=>!x.value.trim())){m.className="msg bad";m.textContent="اكتب كلمة في كل خانة أولًا.";return}
-    let got=0;cfg.items.forEach((it,i)=>{const x=ins[i],ok=it.acc.some(w=>normAr(w)===normAr(x.value)),fb=$(".fb",$$(".wq",el)[i]);x.classList.toggle("ok",ok);x.classList.toggle("bad",!ok);fb.hidden=false;fb.className="fb "+(ok?"ok":"bad");fb.innerHTML=ok?"✓ "+(it.ok||"صحيح."):(it.tip||"راجع إجابتك.");if(ok)got++});
-    m.className="msg "+(got===cfg.items.length?"ok":"bad");m.textContent=got===cfg.items.length?"أحسنت! لا تنسَ كتابة الجمل المفيدة.":"صحيح "+ar(got)+" من "+ar(cfg.items.length)+".";
-    if(cfg.key)saveScore(cfg.key,got,cfg.items.length)});
-  el.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-w]")){e.preventDefault();$('[data-act="check"]',el).click()}})}
+/* ---------- understand ---------- */
+const TF=["✔ صحيحة","✗ غير صحيحة"];
+quiz($("#q-silent"),[
+  {q:"لُقِّب أبو بكر بالصّدّيق؛ لأنه اشتُهر بالصدق.",o:TF,a:0},
+  {q:"أسلم على يدي أبي بكر رضي الله عنه كثيرون.",o:TF,a:0}].concat(MIX([
+  {q:"وُلد أبو بكر رضي الله عنه:",o:["بعد عام الفيل بعامين","قبل عام الفيل بعامين","في عام الفيل","بعد عام الفيل بعام واحد"],a:0},
+  {q:"بلغ رأس مال أبي بكر رضي الله عنه:",o:["أربعين ألف درهم","أربعة دراهم","أربعة عشر درهمًا","أربعة وعشرين درهمًا"],a:0},
+  {q:"ما نسب أبي بكر رضي الله عنه؟",o:["عبدالله بن أبي قحافة بن عامر","عبدالله بن عامر بن قحافة","عثمان بن عفّان"],a:0},
+  {q:"عُرف عن أبي بكر حبّه للصدقة، والدليل:",o:["أنفق ماله كله في نصرة الإسلام","كان تاجرًا للقماش","كان عالمًا بأنساب العرب"],a:0}
+])),{key:"f-silent"});
+matchAct($("#a-match"),{key:"f-match",lt:"الموقف",rt:"يدلّ على",pairs:[
+  ["أنفق أربعين ألف درهم في نصرة الإسلام","الكرم والبذل"],
+  ["صدّق النبيّ ﷺ في حادثة الإسراء","التصديق والإيمان"],
+  ["ابتاع راحلتين وكان يعلفهما قبل الإذن بالهجرة","الاستعداد والحرص"],
+  ["حلب شاة وقدّم اللبن للنبي ﷺ","حبّ النبي ﷺ"],
+  ["«ولستُ بخيركم»","التواضع"]]});
+quiz($("#q-und"),MIX([
+  {q:"من صفات أبي بكر الخَلْقية:",o:["نحيف، أبيض الوجه، خفيف العارضين، كثيف الشعر","طويل، أسمر، كثيف العارضين","قصير، ممتلئ، قليل الشعر"],a:0},
+  {q:"من صفاته الخُلُقية:",o:["رقيق القلب، محبوب، صادق","قاسي القلب، بخيل","سريع الغضب، متكبّر"],a:0},
+  {q:"نوع الراحلتين اللتين اشتراهما أبو بكر:",o:["من الإبل؛ فالنص يقول: يقوّي الإبل ويجعلها أكثر احتمالًا للمسير","من الخيل","من البغال"],a:0},
+  {q:"لِمَ اشترى أبو بكر الراحلتين قبل أن يُؤذَن بالهجرة؟",o:["استعدادًا للهجرة مع الرسول ﷺ","ليتاجر بهما","ليسابق بهما"],a:0},
+  {q:"من خطبة أبي بكر، الدليل على تواضعه:",o:["«ولستُ بخيركم»","«الصدق أمانة»","«فإن أحسنتُ فأعينوني»"],a:0},
+  {q:"دليل نصرة أبي بكر للإسلام:",o:["أنفق رأس ماله كله في نصرة الإسلام","كان تاجرًا للقماش","وُلد بمكة"],a:0},
+  {q:"عنوان آخر مناسب للنص:",o:["صاحب رسول الله ﷺ","رحلة إلى الصحراء","تاجر القماش"],a:0}
+]),{key:"f-und"});
+orderAct($("#a-map"),{key:"f-map",steps:["مولده وصفاته","مواقفه العظام: الاستعداد للهجرة","ثاني اثنين في الغار","في المدينة النبوية","أول الخلفاء الراشدين"]});
 
-/* ---------- خانات «أنجزت في دفتري» ---------- */
-$$("[data-save-chk]").forEach(c=>{c.checked=!!store.get("t:chk:"+c.dataset.saveChk,false);c.addEventListener("change",()=>store.set("t:chk:"+c.dataset.saveChk,c.checked))});
+/* ---------- words: أنمّي لغتي ---------- */
+matchAct($("#a-mean"),{key:"f-mean",lt:"الكلمة",rt:"معناها",pairs:[
+  ["أسيفًا","سريع البكاء"],["ابتاع","اشترى"],["القِفار","الصحراء الكبيرة"],["قائظة","شديدة الحرارة"],["قوِّموني","صحّحوا"],["تضلِل","تضلّ ولا تهتدي"]]});
+quiz($("#q-gram"),MIX([
+  {q:"مفرد (علماء):",o:["عالِم","عليم","معلوم"],a:0},
+  {q:"جمع (غزوة):",o:["غزوات","غزاة","مغازٍ"],a:0},
+  {q:"مثنّى (عام):",o:["عامان / عامَين","أعوام","عامات"],a:0},
+  {q:"ضدّ (جبان):",o:["شجاع","خائف","ضعيف"],a:0},
+  {q:"مرادف (أسيف):",o:["سريع البكاء","شديد الغضب","كثير الضحك"],a:0}
+]),{key:"f-gram"});
+quiz($("#q-ctx"),MIX([
+  {q:"لأنّ الإسلام بعدها لم يعد محصورًا في قلوبٍ <b class='r'>واجفة</b>.",o:["خائفة مضطربة","مطمئنة","فرحة"],a:0},
+  {q:"كان قائدًا شجاعًا <b class='r'>يذود</b> عن النبي ﷺ.",o:["يدافع ويحمي","يبتعد","يسافر"],a:0},
+  {q:"كان أبو بكر رضي الله عنه <b class='r'>قرير العين</b>.",o:["مسرورًا مطمئنًّا","حزينًا","غاضبًا"],a:0}
+]),{key:"f-ctx"});
+matchAct($("#a-inh"),{key:"f-inh",lt:"الجملة",rt:"معنى (انحدر)",pairs:[
+  ["انحدر الدمعُ من عينيه","سال"],["من دوحةٍ عاليةِ النسب انحدر هذا الفتى","انتسب"],["انحدر من قمّة الجبل","هبط ونزل"]]});
 
-/* ---------- عناصر أسلوب المدح والذم ---------- */
-$("#madh3").innerHTML='<div class="m3"><span class="k1">نِعْمَ</span><span class="k2">الطالبُ</span><span class="k3">عليٌّ</span></div><div class="m3l"><span class="k1">١. فعل المدح أو الذم (نِعْمَ، بئسَ)</span><span class="k2">٢. فاعل نِعْمَ أو بئسَ (الطالبُ)</span><span class="k3">٣. المخصوص بالمدح أو الذم (عليٌّ)</span></div>';
+/* ---------- struct: أحلّل + نعم وبئس ---------- */
+quiz($("#q-anl"),MIX([
+  {q:"علامَ يدلّ قول أبي بكر: «فشرب حتى رضيتُ»؟",o:["شدّة حبّه للنبي ﷺ وحرصه عليه","عطشه الشديد","كثرة اللبن"],a:0},
+  {q:"دور أبي بكر في الهجرة كما ورد في النص:",o:["أعدّ الراحلتين، ورافق النبي ﷺ، وكان حارسًا له في الغار","بقي في مكة","سبق النبي ﷺ إلى المدينة وحده"],a:0},
+  {q:"قال علي رضي الله عنه: «كنتَ والله للإسلام حصنًا»، أي:",o:["كان يحمي الإسلام ويدافع عنه","بنى حصنًا","كان يسكن حصنًا"],a:0},
+  {q:"(عثمانُ بنُ عفّان، وسعدُ بنُ أبي وقّاص): ماذا تلاحظ في كلمة (ابن)؟",o:["حُذفت ألفها؛ لأنها بين علمين ثانيهما أبٌ للأول","كُتبت بهمزة قطع","حُذفت لأنها في أول السطر"],a:0},
+  {q:"من الثمرات المستفادة من النص:",o:["الصدق والكرم والتواضع وحب النبي ﷺ","حبّ المال وجمعه","الخوف من السفر"],a:0}
+]),{key:"f-anl"});
+quiz($("#q-nm"),MIX([
+  {q:"أيّهما أبلغ: (أبو بكرٍ قائدٌ شجاع) أو (نِعْمَ القائدُ الشجاعُ أبو بكر)؟",o:["نِعْمَ القائدُ الشجاعُ أبو بكر؛ لأن أسلوب المدح يؤكّد المعنى ويلفت انتباه السامع","أبو بكرٍ قائدٌ شجاع؛ لأنها أقصر","هما سواء"],a:0},
+  {q:"في (نِعْمَ الطالبُ عليٌّ): فاعل (نِعْمَ) هو:",o:["الطالبُ","عليٌّ","نِعْمَ"],a:0},
+  {q:"في (نِعْمَ الطالبُ عليٌّ): المخصوص بالمدح هو:",o:["عليٌّ","الطالبُ","نِعْمَ"],a:0},
+  {q:"﴿فَنِعْمَ الْمَوْلَى وَنِعْمَ النَّصِيرُ﴾: المخصوص بالمدح في الآية الأولى:",o:["الله سبحانه وتعالى","المؤمنون","الرسل"],a:0},
+  {q:"الصفة التي امتدح الله سبحانه نفسه بها:",o:["نِعْمَ المولى ونِعْمَ النصير","الرحمن الرحيم","العزيز الحكيم"],a:0},
+  {q:"﴿وَبِئْسَ الْمِهَادُ﴾: المقصود بالذمّ في الآية الثانية:",o:["جهنّم","الدنيا","الأرض"],a:0},
+  {q:"(نِعْمَ) و(بِئْسَ):",o:["فعلان ماضيان جامدان لا يأتي منهما المضارع والأمر","فعلان يأتي منهما المضارع والأمر","اسمان"],a:0}
+]),{key:"f-nm"});
+sortAct($("#a-nm2"),{key:"f-nm2",bins:[{id:"m",label:"👍 أمدحه بـ (نِعْمَ)"},{id:"d",label:"👎 أذمّه بـ (بِئْسَ)"}],items:[
+  {t:"التضحية",b:"m"},{t:"القدوة الحسنة",b:"m"},{t:"الصدق",b:"m"},{t:"الوفاء",b:"m"},
+  {t:"قرين السوء",b:"d"},{t:"النفاق",b:"d"},{t:"الكذب",b:"d"},{t:"التكبّر",b:"d"}]});
 
-/* ---------- pretest ---------- */
-quiz($("#q-pre"),PRE_IDX.map(i=>{const x=NAFES_Q[i];return {q:nq(x),o:x.o,a:x.a}}),{key:"pre",instant:false});
+/* ---------- write: التحذير والإغراء ---------- */
+sortAct($("#a-tah"),{key:"f-tah",bins:[{id:"t",label:"⚠️ تحذير (احذرْ)"},{id:"g",label:"🌟 إغراء (الزمْ)"}],items:[
+  {t:"إيّاكِ والكذبَ!",b:"t"},{t:"إيّاكِ أن تحكمي على شيءٍ قبل أن تجرّبيه!",b:"t"},{t:"الكذبَ فإنّ عواقبه وخيمة!",b:"t"},{t:"الكذبَ والنفاقَ!",b:"t"},
+  {t:"الكتابَ الكتابَ فإنّه خيرُ رفيق!",b:"g"},{t:"الصدقَ فإنّه منجاة!",b:"g"},{t:"الصدقَ والأمانةَ!",b:"g"},{t:"الوفاءَ الوفاءَ!",b:"g"}]});
+quiz($("#q-tah2"),MIX([
+  {q:"حثّت هيفاء صديقتها: الصدقَ (…) فإنّه خلقٌ محمود!",o:["الصدقَ","الكذبَ","التكبّرَ"],a:0},
+  {q:"حثّت هيفاء صديقتها: الوفاءَ (…) فذلك يجعلكِ محبوبةً!",o:["الوفاءَ","الإسرافَ","النفاقَ"],a:0},
+  {q:"حذّر عليٌّ صديقه: إيّاكَ و(…) حتّى لا يضيعَ مالُك!",o:["الإسرافَ","الادّخارَ","العملَ"],a:0},
+  {q:"حذّر عليٌّ صديقه: إيّاكَ أن (…) عيوبَ الناس!",o:["تتبّعَ","تسترَ","تنسى"],a:0},
+  {q:"أحذّر أخي من التدخين:",o:["إيّاكَ والتدخينَ!","نِعْمَ التدخينُ!","التدخينُ عادة"],a:0},
+  {q:"أحذّر أخي من الاقتراب من النار:",o:["النارَ النارَ!","النارُ حارّة","نِعْمَ النارُ"],a:0}
+]),{key:"f-tah2"});
 
-/* ---------- أقرأ (ص٤٤) — الخيارات بترتيب الكتاب ---------- */
-quiz($("#q-read1"),[
-  {q:"■ لُقِّبَ أبو بكرٍ بالصدّيقِ؛ لأنّه اشتُهِرَ بالصدقِ.",o:["✓ صحيحة","✗ غير صحيحة"],a:0,why:"في النص: «ولقبه: الصدّيق؛ لأنه اشتُهر بالصدق، ولأنه صدّق النبي ﷺ في البعثة، وفي حادثة الإسراء»."},
-  {q:"■ أسلمَ على يديْ أبي بكرٍ رضي الله عنه كثيرون.",o:["✓ صحيحة","✗ غير صحيحة"],a:0,why:"في النص: «أسلم على يديه كثيرون، منهم عثمان بن عفان، والزبير بن العوام، وسعد بن أبي وقاص»."},
-  {q:"■ وُلِدَ أبو بكرٍ رضي الله عنه:",o:["قبلَ عامِ الفيلِ بعامين.","بعدَ عامِ الفيلِ بعامين.","في عامِ الفيلِ.","بعدَ عامِ الفيلِ بعامٍ واحدٍ."],a:1,why:"في النص: «وُلد بمكة، بعد عام الفيل بعامين»."},
-  {q:"■ بلغَ رأسُ مالِ أبي بكرٍ رضي الله عنه:",o:["أربعينَ ألفَ درهمٍ.","أربعةَ دراهمَ.","أربعةَ عشرَ درهمًا.","أربعةً وعشرينَ درهمًا."],a:0,why:"في النص: «بلغ رأس ماله أربعين ألف درهم، أنفقها كلها في نصرة الإسلام»."}
-],{key:"f-read1"});
-
-/* ---------- أنمّي لغتي (ص٤٥) ---------- */
-wordSet($("#w-vocab1"),{key:"f-vocab1",items:[
-  {lab:"مفرد (علماء):",acc:["عالم"],tip:"المفرد اسم يدل على واحد: كان أبو بكر <b>عالمًا</b> بأنساب العرب."},
-  {lab:"جمع (غزوة):",acc:["غزوات"],tip:"جمع غزوة على وزن (فَعَلات)، وفي النص: «وفي الغزوات بعدها»."},
-  {lab:"مثنى (عام):",acc:["عامان","عامين"],tip:"المثنى بزيادة (ان) أو (ين): في النص «بعد عام الفيل بعامين»."},
-  {lab:"ضد (جبان):",acc:["شجاع","مقدام","جريء","جريئ"],tip:"في النص: «كان قائدًا <b>شجاعًا</b> يذود عن النبي ﷺ»."},
-  {lab:"مرادف (أسيف):",acc:["سريع البكاء","رقيق القلب"],tip:"ارجع إلى المعجم المساعد ص٤٢: أسيفًا = سريع البكاء."}]});
-matchAct($("#m-vocab2"),{key:"f-vocab2",lt:"الكلمة في سياقها",rt:"معناها",pairs:[["واجفة","خائفة مضطربة"],["يذود","يدافع ويحمي"],["قرير العين","مسرور فرِح"]]});
-matchAct($("#m-vocab3"),{key:"f-vocab3",lt:"الجملة",rt:"معنى (انحدر)",pairs:[["انحدرَ الدمعُ من عينيه.","سالَ ونزلَ"],["من دوحةٍ عاليةِ النسبِ انحدرَ هذا الفتى.","انتسبَ وجاءَ من نسلِها"],["انحدرَ من قمّةِ الجبلِ.","هبطَ من أعلى إلى أسفل"]]});
-matchAct($("#m-vocab4"),{key:"f-vocab4",lt:"الكلمة",rt:"معناها في المعجم",pairs:[["تأبين","خطبة تلقى تكريمًا لميت"],["حُجّتك (الحجّة)","البرهان، الوجه الذي يكون به الظفر عند الخصومة"],["بصيرتك (البصيرة)","قوة الإدراك والفطنة"],["تضلل","تضل ولا تهتدي"]]});
-
-/* ---------- أفهم وأجيب (ص٤٦) ---------- */
-sortAct($("#s-traits"),{key:"f-traits",bins:[{id:"k",label:"صفات خَلقية"},{id:"u",label:"صفات خُلقية"}],items:[
-  {t:"نحيف",b:"k"},{t:"أبيض الوجه",b:"k"},{t:"خفيف العارضين",b:"k"},{t:"كثيف الشعر",b:"k"},
-  {t:"أسيف رقيق القلب",b:"u"},{t:"محبوب يألفه الناس",b:"u"},{t:"الصدق",b:"u"},{t:"التواضع",b:"u"},{t:"الزهد",b:"u"},{t:"العدل",b:"u"}]});
-quiz($("#q-evid"),MIX([
-  {q:"<b>٢.</b> ما نوع الراحلتين اللتين اشتراهما أبو بكر رضي الله عنه؟ وما الدليل من النص؟",o:["إبل؛ والدليل: «وكان يعلفهما صباح مساء بنبات الصحراء الذي يقوّي الإبل ويجعلها أكثر احتمالًا للمسير»","خيل؛ والدليل: «وكان تاجرًا للقماش»","إبل؛ والدليل: «وفي غزوة بدر صار أبو بكر مدافعًا عن الرسول ﷺ»","لم يذكر النص نوعهما"],a:0,why:"الدليل جملة «يقوّي الإبل ويجعلها أكثر احتمالًا للمسير» في فقرة «مواقف الصديق العظام»."},
-  {q:"<b>٣.</b> لِمَ اشترى أبو بكر رضي الله عنه الراحلتين قبل أن يُؤذن بالهجرة؟",o:["استعدادًا للهجرة؛ فقد كان ينتظر اللحظة التي يخبره فيها الرسول ﷺ بالهجرة إلى المدينة","ليتاجر بهما في القماش","ليهديهما إلى ابنته أسماء","ليشارك بهما في غزوة بدر"],a:0,why:"في النص: «ينتظر اللحظة التي يخبره فيها الرسول ﷺ بالهجرة إلى المدينة. فاستعدّ لذلك، وابتاع راحلتين»."},
-  {q:"<b>٤.</b> من خطبة أبي بكر رضي الله عنه في الفقرة الثالثة: ما الدليل على تواضعه؟",o:["«إني قد وُلّيت عليكم، ولستُ بخيركم»","«الصدق أمانة، والكذب خيانة»","«فشرب حتى رضيت»","«أبقيت لهم الله ورسوله»"],a:0,why:"قال وهو خليفة المسلمين: «ولستُ بخيركم»، وهذا من التواضع."}
-]),{key:"f-evid"});
-multiAct($("#x-nusra"),{key:"f-nusra",note:"العبارات الصحيحة كلها من النص؛ أما الصفات الجسمية ومكان دفنه وعلمه بالأنساب فلا تدل على النصرة.",opts:[
-  {t:"بلغ رأس ماله أربعين ألف درهم، أنفقها كلها في نصرة الإسلام.",ok:true},
-  {t:"أسلم على يديه كثيرون، منهم عثمان بن عفان، والزبير بن العوام، وسعد بن أبي وقاص.",ok:true},
-  {t:"في غزوة بدر صار أبو بكر مدافعًا عن الرسول ﷺ.",ok:true},
-  {t:"أسهم في بناء مسجد قباء، والمسجد النبوي.",ok:true},
-  {t:"كان نحيفًا، أبيض الوجه، خفيف العارضين.",ok:false},
-  {t:"دُفن بجوار رسول الله ﷺ.",ok:false},
-  {t:"كان عالمًا بأنساب العرب وتاريخهم.",ok:false}]});
-orderAct($("#o-map"),{key:"f-map",steps:["مولده وصفاته","مواقف الصديق العظام","ثاني اثنين","في المدينة النبوية","أول الخلفاء الراشدين"]});
-
-/* ---------- أحلّل (ص٤٧) ---------- */
-quiz($("#q-an"),MIX([
-  {q:"<b>١.</b> علامَ يدل قول أبي بكر رضي الله عنه: «فشرب حتى رضيت»؟",o:["على محبته للنبي ﷺ وحرصه عليه وفرحه بخدمته","على شدة عطش أبي بكر نفسه","على كثرة الطعام في الطريق","على أنه كان تاجرًا"],a:0,why:"قبلها في النص: «ظل أبو بكر صديقًا حريصًا على صاحبه ﷺ، محبًّا له، من ذلك أنه…»."},
-  {q:"<b>٣.</b> قال علي بن أبي طالب رضي الله عنه في تأبين أبي بكر: «كنتَ والله للإسلام حصنًا». أشرح ذلك:",o:["كان يحمي الإسلام ويدافع عنه كما يحمي الحصن من فيه","بنى حصنًا للمسلمين في المدينة","كان يسكن في حصن","كان قائدًا للجيوش فقط"],a:0,why:"الحصن يحمي من فيه، وقد دافع أبو بكر عن النبي ﷺ وعن الحق، وأنفق ماله في نصرة الإسلام."},
-  {q:"<b>٤.</b> (عثمانُ بنُ عفانَ، وسعدُ بنُ أبي وقاص) ماذا ألاحظ في كلمة (ابن)؟",o:["حُذفت همزتها؛ لأنها وقعت بين علمين ثانيهما أب للأول، ولم تكن أول السطر","كُتبت بهمزة قطع","حُذفت همزتها؛ لأنها جاءت بعد ياء النداء","ثبتت همزتها؛ لأنها بين علمين"],a:0,why:"قاعدة همزة (ابن) في الكتاب ص٦٨: تُحذف إذا وقعت بين علمين ثانيهما أب للأول ولم تكن (ابن) أول السطر."}
-]),{key:"f-an"});
-
-/* ---------- المدح والذم (ص٤٨–٤٩) ---------- */
-quiz($("#q-madh"),MIX([
-  {q:"<b>١.</b> أيهما أبلغ في نظرك: «أبو بكر قائد شجاع»، أو «نِعْمَ القائدُ الشجاعُ أبو بكر»؟ وما السبب؟",o:["«نِعْمَ القائدُ الشجاعُ أبو بكر»؛ لأن أسلوب المدح يؤكد المعنى ويلفت انتباه السامع","«أبو بكر قائد شجاع»؛ لأنها أقصر","هما متساويتان في المعنى والتأثير","«أبو بكر قائد شجاع»؛ لأنها تبدأ باسمه"],a:0},
-  {q:"<b>٢.</b> من المخصوص بالمدح في الآية الأولى؟",o:["الله سبحانه وتعالى (المخصوص محذوف يُفهم من السياق)","المؤمنون","النصير وحده","الكافرون"],a:0,why:"«واعتصموا بالله هو مولاكم فنعم المولى»: الممدوح هو الله سبحانه."},
-  {q:"<b>٢.</b> ما الصفة التي امتدح الله - سبحانه - نفسه بها؟",o:["المولى والنصير","الغفور والرحيم","العزيز والحكيم","السميع والبصير"],a:0},
-  {q:"<b>٢.</b> ما المقصود بالذم في الآية الثانية؟",o:["جهنم؛ فهي بئس المهاد","المؤمنون","الغلبة","الحشر"],a:0}
-]),{key:"f-madh"});
-sortAct($("#s-madh"),{key:"f-madhS",bins:[{id:"m",label:"يستحق المدح (نِعْمَ)"},{id:"d",label:"يستحق الذم (بئسَ)"}],items:[
-  {t:"التضحية",b:"m"},{t:"القدوة الحسنة",b:"m"},{t:"قرين السوء",b:"d"},{t:"النفاق",b:"d"}]});
-
-/* ---------- التحذير والإغراء (ص٥١–٥٣) ---------- */
-sortAct($("#s-tahd"),{key:"f-tahd",bins:[{id:"t",label:"تحذير (احذر)"},{id:"g",label:"إغراء (الزم)"}],items:[
-  {t:"إيّاكِ أن تحكمي على شيءٍ قبل أن تجرّبيه!",b:"t"},{t:"الكتابَ الكتابَ فإنّه خيرُ رفيق!",b:"g"},
-  {t:"الصدقَ فإنّه منجاة!",b:"g"},{t:"الكذبَ فإنّ عواقبَه وخيمة!",b:"t"},
-  {t:"الصدقَ الصدقَ فإنّه منجاة!",b:"g"},{t:"الكذبَ الكذبَ فإنّ عواقبَه وخيمة!",b:"t"},
-  {t:"الصدقَ والأمانةَ!",b:"g"},{t:"الكذبَ والنفاقَ!",b:"t"},{t:"إيّاك والكذبَ!",b:"t"}]});
-quiz($("#q-crit"),[{q:"طلبت المعلمة من الطالبات أن يستخدمن أسلوب الإغراء فكانت الإجابات:<br>هند: <b>الجدَّ والاجتهادَ في طلب العلم.</b><br>نورة: <b>الجدُّ والاجتهادُ من صفات الطالبة المثالية.</b><br>فقالت المعلمة: إحدى الإجابتين غير صحيحة. أيهما؟ ولماذا؟",
-  o:["إجابة نورة؛ لأنها جملة خبرية تخبر عن الجد والاجتهاد، ولا يستقيم المعنى إذا وضعنا قبلها (الزم)","إجابة هند؛ لأنها لم تذكر الطالبة","الإجابتان صحيحتان","إجابة نورة؛ لأنها أطول"],a:0,
-  why:"نضع (الزم) قبل جملة هند فيستقيم المعنى: (الزم) الجدَّ والاجتهادَ، فهي إغراء. أما جملة نورة فمبتدأ وخبر تُخبر ولا تحثّ."}],{key:"f-crit"});
+/* ---------- express: تفكير ناقد ---------- */
+quiz($("#q-crit"),MIX([
+  {q:"أيّ الإجابتين غير صحيحة؟",o:["إجابة نورة: (الجِدُّ والاجتهادُ من صفات…) ليست إغراءً، فلا يستقيم قبلها (الزمْ)","إجابة هند: (الجِدَّ والاجتهادَ في طلب العلم)"],a:0},
+  {q:"تصحيح إجابة نورة لتكون إغراءً:",o:["الجِدَّ والاجتهادَ!","الجِدُّ والاجتهادُ صفتان","إيّاكِ والجِدَّ!"],a:0}
+]),{key:"f-crit"});
 
 /* ---------- post-test ---------- */
 quiz($("#q-post"),MIX([
-  {q:"لُقّب أبو بكر بالصدّيق لأنه:",o:["اشتُهر بالصدق، وصدّق النبي ﷺ في البعثة وفي حادثة الإسراء","كان صديقًا للتجار","كان كثير الأصدقاء","تولّى الخلافة"],a:0},
-  {q:"كم كانت مدة خلافة أبي بكر رضي الله عنه تقريبًا؟",o:["سنتين وثلاثة أشهر","ثلاثًا وستين سنة","أربعة أشهر","ثلاث عشرة سنة"],a:0},
-  {q:"من مهارات القراءة الصامتة:",o:["النظر بالعينين دون تحريك الشفتين","رفع الصوت وتمثيل المعنى","الإشارة بالإصبع إلى كل كلمة","القراءة دون التزام بالوقت"],a:0},
-  {q:"مرادف (ابتاع):",o:["اشترى","باع","سافر","أعطى"],a:0},
-  {q:"جمع (غزوة):",o:["غزوات","غزاة","غازٍ","غزوتان"],a:0},
-  {q:"معنى (قائظة) في «وفي ظهيرة قائظة»:",o:["شديدة الحرارة","شديدة البرودة","كثيرة المطر","قصيرة الوقت"],a:0},
-  {q:"من صفات أبي بكر الخَلقية:",o:["نحيف أبيض الوجه","رقيق القلب","صادق متواضع","محبوب يألفه الناس"],a:0},
-  {q:"الدليل على تواضع أبي بكر في خطبته:",o:["«ولستُ بخيركم»","«الصدق أمانة»","«وكان تاجرًا للقماش»","«أبقيت لهم الله ورسوله»"],a:0},
-  {q:"تتحدث فقرة «ثاني اثنين» عن:",o:["صحبة أبي بكر للنبي ﷺ في الغار وحرصه عليه في الهجرة","خلافة أبي بكر","مولد أبي بكر وصفاته","بناء مسجد قباء"],a:0},
-  {q:"في جملة (نِعْمَ الطالبُ عليٌّ) المخصوص بالمدح هو:",o:["عليٌّ","نِعْمَ","الطالبُ","لا يوجد"],a:0},
-  {q:"(إيّاك والكذبَ!) أسلوب:",o:["تحذير","إغراء","مدح","ذم"],a:0},
-  {q:"(الصدقَ الصدقَ فإنه منجاة!) أسلوب:",o:["إغراء","تحذير","ذم","استفهام"],a:0}
+  {q:"وُلد أبو بكر رضي الله عنه:",o:["بعد عام الفيل بعامين","في عام الفيل","قبل عام الفيل بعامين"],a:0},
+  {q:"الدليل على تواضع أبي بكر رضي الله عنه:",o:["«ولستُ بخيركم»","«فشرب حتى رضيتُ»","«أبقيتُ لهم الله ورسوله»"],a:0},
+  {q:"آخر فكرة في النص:",o:["أول الخلفاء الراشدين","مولده وصفاته","ثاني اثنين"],a:0},
+  {q:"معنى (ابتاعَ):",o:["اشترى","باع","أطعم"],a:0},
+  {q:"مفرد (علماء):",o:["عالِم","عِلْم","معلوم"],a:0},
+  {q:"ضدّ (جبان):",o:["شجاع","ضعيف","خائف"],a:0},
+  {q:"في ﴿وَبِئْسَ الْمِهَادُ﴾ فعل الذمّ هو:",o:["بِئْسَ","المهاد","الواو"],a:0},
+  {q:"في (نِعْمَ الطالبُ عليٌّ) المخصوص بالمدح:",o:["عليٌّ","الطالبُ","نِعْمَ"],a:0},
+  {q:"(الكتابَ الكتابَ فإنّه خيرُ رفيق!) أسلوب:",o:["إغراء","تحذير","ذمّ"],a:0},
+  {q:"العبارة التي فيها أسلوب تحذير:",o:["إيّاكَ والإسرافَ!","الصدقَ الصدقَ!","نِعْمَ الخلقُ الوفاءُ"],a:0}
 ]),{key:"post",instant:false});
 
 /* ---------- NAFES practice ---------- */
 quiz($("#q-nafes"),NAFES_Q.map(x=>({q:nq(x),o:x.o,a:x.a})),{key:"nafes",instant:false});
-
-
 /* ---------- results ---------- */
-const LABELS={"f-read1":"أقرأ: صح أو خطأ واختيار من متعدد","f-vocab1":"أنمّي لغتي: آتي بالمطلوب","f-vocab2":"أنمّي لغتي: المعنى من السياق","f-vocab3":"أنمّي لغتي: معاني (انحدر)","f-vocab4":"أنمّي لغتي: معجمي اللغوي","f-traits":"أفهم وأجيب: الصفات الخَلقية والخُلقية","f-evid":"أفهم وأجيب: الدليل من النص","f-nusra":"أفهم وأجيب: نصرة الإسلام","f-map":"أفهم وأجيب: أفكار النص","f-an":"أحلّل","f-madh":"المدح والذم: أيهما أبلغ والآيتان","f-madhS":"المدح والذم: أمدح وأذم","f-tahd":"التحذير والإغراء: التصنيف","f-crit":"تفكير ناقد","nafes":"تدرّب على نافس"};
+const LABELS={"f-silent":"القراءة الصامتة","f-und":"أفهم وأجيب","f-map":"لعبة: أفكار النص","f-match":"لعبة: الموقف وما يدل عليه","f-mean":"لعبة: المعجم المساعد","f-gram":"أنمّي لغتي","f-ctx":"معنى الكلمة من السياق","f-inh":"معاني (انحدر)","f-anl":"أحلّل","f-nm":"أسلوب المدح والذم","f-nm2":"أمدح وأذم","f-tah":"لعبة: تحذير أم إغراء؟","f-tah2":"أكمل التحذير والإغراء","f-crit":"تفكير ناقد"};
 
 function renderResults(){
   const s=store.get("scores",{});const pct=k=>s[k]?Math.round(s[k].got/s[k].total*100):null;
@@ -1376,7 +1344,7 @@ function currentName(){const h=location.hash.replace("#","");return names.indexO
 let curIdx=-1,curSpread=-1,busy=false;
 const reduceMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TURN=850;
-pages.forEach((p,i)=>{if(i===0)return;p.insertAdjacentHTML("afterbegin",'<div class="runhead"><span>لغتي · الصف السادس الابتدائي</span><span>الوحدة الأولى: قدوات ومثل عليا</span></div>');p.insertAdjacentHTML("beforeend",'<div class="folio"><span>'+ar(i)+'</span></div>')});
+pages.forEach((p,i)=>{if(i===0)return;p.insertAdjacentHTML("afterbegin",'<div class="runhead"><span>لغتي الجميلة · الصف السادس الابتدائي</span><span>نص الفهم القرائي: أبو بكر الصديق رضي الله عنه</span></div>');p.insertAdjacentHTML("beforeend",'<div class="folio"><span>'+ar(i)+'</span></div>')});
 let snd=store.get("snd",true),actx=null;
 const SPK='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/>';
 function paintSnd(){const b=$("#sndBtn");b.setAttribute("aria-pressed",snd);b.innerHTML=SPK+(snd?'<path d="M13 7.5q2 2.5 0 5M15 5.5q4 4.5 0 9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>':'<path d="M13 7l5 6M18 7l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>')+'</svg>'}
@@ -1438,7 +1406,7 @@ $("#nextBtn").addEventListener("click",()=>step(1));
 function openDrawer(){$("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false")}
 function closeDrawer(){$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true")}
 $("#menuBtn").addEventListener("click",openDrawer);
-const step=dd=>{const k=target(dd);if(k!=null)go(names[k])};
+const step=dd=>{if(!$("#ar").hidden)return;const k=target(dd);if(k!=null)go(names[k])};
 $("#cornerBack").addEventListener("click",()=>step(-1));
 $("#corner").addEventListener("click",()=>step(1));
 let sx=null,sy=null;const bookEl=$("#book");
@@ -1447,6 +1415,257 @@ bookEl.addEventListener("touchend",e=>{if(sx==null)return;const t=e.changedTouch
 document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowLeft")step(1);if(e.key==="ArrowRight")step(-1)});$("#drawerBg").addEventListener("click",closeDrawer);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
 window.addEventListener("hashchange",show);
+
+/* ================= AR viewer ================= */
+(function(){
+const arEl=$("#ar"),cv=$("#arCanvas"),video=$("#arVideo"),NEON=0x7dffb0;
+let R=null,scene,cam,clock,raf=0,content=null,bookG,shadowPlane,ring,sweep,beam,api=null,H,tmpV;
+let t=0,playing=true,phase="scan",pt=0,theta=.5,phi=1.05,rad=13,baseRad=13,lastInput=0,stream=null,camMode=false,lblEls=[],capLast=-1;
+let mk={x:.5,y:.5,s:.25,ok:false,last:-9999},tcv=null,tcx=null,ray=null,gp=null,hit=null,trTick=0;
+function arTrack(){
+  const now=performance.now();
+  if((trTick++&1)===0&&video.readyState>=2){
+    if(!tcv){tcv=document.createElement("canvas");tcv.width=160;tcv.height=120;tcx=tcv.getContext("2d",{willReadFrequently:true});ray=new THREE.Raycaster();gp=new THREE.Plane(new THREE.Vector3(0,1,0),0);hit=new THREE.Vector3()}
+    tcx.drawImage(video,0,0,160,120);const d=tcx.getImageData(0,0,160,120).data;let n=0,sx=0,sy=0;
+    for(let i=0,q=0;i<d.length;i+=4,q++){const r=d[i],g=d[i+1],b=d[i+2];if(r>130&&b>90&&g<Math.min(r,b)*.62&&r-g>60&&b-g>40){n++;sx+=q%160;sy+=(q/160)|0}}
+    if(n>35){const vx=sx/n/160,vy=sy/n/120,sq=Math.sqrt(n/19200),W=window.innerWidth,Hh=window.innerHeight,vw=video.videoWidth||640,vh=video.videoHeight||480,sc=Math.max(W/vw,Hh/vh),ox=(W-vw*sc)/2,oy=(Hh-vh*sc)/2;
+      const X=(ox+vx*vw*sc)/W,Y=(oy+vy*vh*sc)/Hh,S=sq*vw*sc/W,k=mk.ok?.35:1;mk.x+=(X-mk.x)*k;mk.y+=(Y-mk.y)*k;mk.s+=(S-mk.s)*k;mk.ok=true;mk.last=now}
+  }
+  if(now-mk.last>700)mk.ok=false;
+  $("#arMk").hidden=mk.ok||phase==="scan";
+  content.visible=mk.ok;ring.visible=mk.ok;
+  if(mk.ok&&ray){ray.setFromCamera({x:mk.x*2-1,y:-(mk.y*2-1)},cam);if(ray.ray.intersectPlane(gp,hit)){content.position.lerp(hit,.5);ring.position.set(content.position.x,.02,content.position.z);shadowPlane.position.set(content.position.x,0,content.position.z)}
+    const m=Math.min(2.2,Math.max(.3,mk.s/.25*.7));content.scale.multiplyScalar(m);ring.scale.setScalar(m)}
+  content.rotation.y=theta-.5;
+}
+const ptrs=new Map();
+const clamp01=x=>x<0?0:x>1?1:x,seg=(x,a,b)=>clamp01((x-a)/(b-a)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,lerp=(a,b,x)=>a+(b-a)*x;
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function toast(m){const e=$("#arToast");e.textContent=m;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>{e.hidden=true},6000)}
+
+function helpers(){
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o||{}));
+  const mesh=(geo,mat,x,y,z,sh)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);if(sh!==false){m.castShadow=true;m.receiveShadow=true}return m};
+  const canvasTex=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return {ctx:c.getContext("2d"),tex:new THREE.CanvasTexture(c),v:null}};
+  const bump=(geo,amp,f)=>{f=f||1;const p=geo.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=Math.sin(v.x*7*f+1.3)*Math.sin(v.y*9*f+.7)*Math.sin(v.z*8*f+2.1)+.5*Math.sin(v.x*17*f)*Math.sin(v.z*15*f);const l=Math.max(v.length(),.001);v.multiplyScalar(1+amp*n/l);p.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals();return geo};
+  const leafGeo=new THREE.SphereGeometry(1,8,6);
+  function fern(sc,col,n){
+    const G=new THREE.Group(),lm=M(col||0x3e8a45,{roughness:.85}),sm=M(0x4d6b2f);n=n||6;
+    for(let f=0;f<n;f++){
+      const a=f/n*Math.PI*2+.3,lean=.75+((f*7)%5)/10,pts=[];
+      for(let k=0;k<=10;k++){const u=k/10;pts.push(V(Math.cos(a)*u*1.5*sc*lean,sc*(1.5*Math.sin(u*Math.PI*.8)-.35*u),Math.sin(a)*u*1.5*sc*lean))}
+      const cu=new THREE.CatmullRomCurve3(pts);
+      G.add(mesh(new THREE.TubeGeometry(cu,16,.02*sc+.008,5,false),sm));
+      for(let k=1;k<=11;k++){const u=k/12,p=cu.getPoint(u),tg=cu.getTangent(u),side=new THREE.Vector3().crossVectors(tg,V(0,1,0)).normalize(),L=.32*sc*(1-u*.75)+.04;
+        [1,-1].forEach(sg=>{const m=mesh(leafGeo,lm);m.position.copy(p).addScaledVector(side,sg*L*.55);m.scale.set(.075*sc+.01,.018,L*.55);m.lookAt(m.position.clone().addScaledVector(side,sg));G.add(m)})}
+    }
+    return G;
+  }
+  function moss(n,r,h,col){
+    const G=new THREE.Group(),sm=M(col||0x4f8f36,{roughness:.9}),stG=new THREE.CylinderGeometry(.018,.025,1,5),tipG=new THREE.ConeGeometry(.06,.14,6);
+    for(let i=0;i<n;i++){const a=i*2.4,rr=r*Math.sqrt((i+.5)/n),x=Math.cos(a)*rr,z=Math.sin(a)*rr,hh=h*(.75+((i*13)%7)/20);
+      const st=mesh(stG,sm,x,hh/2,z);st.scale.y=hh;G.add(st);G.add(mesh(tipG,sm,x,hh+.05,z))}
+    const cap=M(0xb07a2a);
+    [[.2,.1],[-.25,-.15]].forEach(q=>{G.add(mesh(new THREE.CylinderGeometry(.008,.008,h*1.3,4),cap,q[0],h*.9+h*.65,q[1]));G.add(mesh(new THREE.SphereGeometry(.05,8,6),cap,q[0],h*.9+h*1.32,q[1]))});
+    return G;
+  }
+  return {V,M,mesh,canvasTex,bump,fern,moss,seg,ease,lerp,back};
+}
+
+function bookTexture(title){
+  const W=2048,Hh=1340,c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d");
+  x.fillStyle="#f7f3e8";x.fillRect(0,0,W,Hh);
+  const g=x.createLinearGradient(W/2-110,0,W/2+110,0);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.5,"rgba(0,0,0,.25)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(W/2-110,0,220,Hh);
+  const rr=(X,Y,w,h)=>{x.beginPath();x.moveTo(X+h/2,Y);x.lineTo(X+w-h/2,Y);x.arc(X+w-h/2,Y+h/2,h/2,-Math.PI/2,Math.PI/2);x.lineTo(X+h/2,Y+h);x.arc(X+h/2,Y+h/2,h/2,Math.PI/2,Math.PI*1.5);x.fill()};
+  x.fillStyle="#d8d2c2";
+  for(let i=0;i<19;i++){const w=i%6===5?420:780-((i*37)%90);rr(W/2-120-w,150+i*58,w,15)}
+  for(let i=0;i<3;i++){const w=780-((i*53)%120);rr(W-120-w,Hh-230+i*58,w,15)}
+  x.direction="rtl";x.textAlign="right";x.fillStyle="#2f5f3c";x.font='700 58px "Noto Kufi Arabic", Tahoma, sans-serif';x.fillText(title,W-120,150);
+  x.font='400 30px "Noto Kufi Arabic", Tahoma, sans-serif';x.fillStyle="#7a8a7f";x.fillText("لغتي · الصف السادس · نص الفهم القرائي",W-120,212);
+  const cx=W*.75,cy=Hh*.52,bw=640,bh=600,L=70;x.strokeStyle="#22a565";x.lineWidth=9;x.lineCap="round";
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(q=>{const X=cx+q[0]*bw/2,Y=cy+q[1]*bh/2;x.beginPath();x.moveTo(X-q[0]*L,Y);x.lineTo(X,Y);x.lineTo(X,Y-q[1]*L);x.stroke()});
+  const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=R.capabilities.getMaxAnisotropy();return tx;
+}
+
+function init(){
+  H=helpers();tmpV=new THREE.Vector3();
+  R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.setClearColor(0x000000,0);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(38,1,.1,200);clock=new THREE.Clock();
+  scene.add(new THREE.HemisphereLight(0xf2fbff,0x40362a,.85));
+  const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(-6,11,7);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);
+  Object.assign(dl.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:40});dl.shadow.bias=-.0004;scene.add(dl);
+  bookG=new THREE.Group();bookG.position.x=-4.15;scene.add(bookG);
+  const cover=new THREE.Mesh(new THREE.BoxGeometry(17.4,.3,11.5),new THREE.MeshStandardMaterial({color:0x1d4530,roughness:.75}));cover.position.y=-.38;cover.receiveShadow=true;bookG.add(cover);
+  const block=new THREE.Mesh(new THREE.BoxGeometry(16.9,.24,11.1),new THREE.MeshStandardMaterial({color:0xeee8d8,roughness:.95}));block.position.y=-.12;block.receiveShadow=true;bookG.add(block);
+  const pg=new THREE.Mesh(new THREE.PlaneGeometry(16.8,11),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95}));pg.rotation.x=-Math.PI/2;pg.position.y=.001;pg.receiveShadow=true;pg.name="page";bookG.add(pg);
+  shadowPlane=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.35}));shadowPlane.rotation.x=-Math.PI/2;shadowPlane.receiveShadow=true;shadowPlane.visible=false;scene.add(shadowPlane);
+  ring=new THREE.Mesh(new THREE.RingGeometry(2.9,3.05,72),new THREE.MeshBasicMaterial({color:NEON,transparent:true,opacity:.8,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.02;scene.add(ring);
+  sweep=new THREE.Mesh(new THREE.PlaneGeometry(8.3,.12),new THREE.MeshBasicMaterial({color:NEON,transparent:true,opacity:.9}));sweep.rotation.x=-Math.PI/2;sweep.position.y=.03;scene.add(sweep);
+  const bg=new THREE.BufferGeometry();bg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(90*3),3));
+  beam=new THREE.Points(bg,new THREE.PointsMaterial({color:NEON,size:.09,transparent:true,opacity:0}));
+  beam.userData.seed=Array.from({length:90},()=>[Math.random()*Math.PI*2,2.4+Math.random()*.6,Math.random()]);scene.add(beam);
+  cv.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}lastInput=performance.now()});
+  cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);
+    if(ptrs.size===1){theta-=(e.clientX-p.x)*.006;phi=Math.min(1.38,Math.max(.3,phi-(e.clientY-p.y)*.005))}
+    else if(ptrs.size===2){let o=null;ptrs.forEach((v,k)=>{if(k!==e.pointerId)o=v});if(o){const d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);rad=Math.min(28,Math.max(6,rad*d0/Math.max(1,d1)))}}
+    p.x=e.clientX;p.y=e.clientY;lastInput=performance.now()});
+  const up=e=>ptrs.delete(e.pointerId);cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  cv.addEventListener("wheel",e=>{e.preventDefault();rad=Math.min(28,Math.max(6,rad*(1+e.deltaY*.001)));lastInput=performance.now()},{passive:false});
+  window.addEventListener("resize",()=>{if(!arEl.hidden)resize()});
+}
+function resize(){const w=window.innerWidth,h=window.innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();baseRad=w<h?20:13.5}
+function dispose(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material)(Array.isArray(m.material)?m.material:[m.material]).forEach(mt=>{if(mt.map)mt.map.dispose();mt.dispose()})})}
+
+/* ---------- scenes ---------- */
+function MOL(H){
+  const atom=(c,r)=>new THREE.Mesh(new THREE.SphereGeometry(r,14,10),H.M(c,{roughness:.4}));
+  const grp=(list)=>{const G=new THREE.Group();list.forEach(a=>{const m=atom(a[0],a[1]);m.position.set(a[2],a[3],0);m.castShadow=true;G.add(m)});return G};
+  return {
+    CO2:()=>grp([[0x333333,.16,0,0],[0xe03b3b,.13,-.27,0],[0xe03b3b,.13,.27,0]]),
+    H2O:()=>grp([[0xe03b3b,.16,0,0],[0xffffff,.1,-.18,.14],[0xffffff,.1,.18,.14]]),
+    O2:()=>grp([[0xe03b3b,.14,-.12,0],[0xe03b3b,.14,.12,0]]),
+    SUG:()=>{const l=[];for(let i=0;i<6;i++)l.push([0xf4f4f4,.11,Math.cos(i/6*Math.PI*2)*.26,Math.sin(i/6*Math.PI*2)*.26]);return grp(l)},
+    HALF:(c)=>grp([[c||0xf4f4f4,.11,-.13,0],[c||0xf4f4f4,.11,.13,0],[c||0xf4f4f4,.11,0,.2]])
+  };
+}
+const SCENES={
+grow(g,H){const {V,M,mesh,seg,ease,lerp,back}=H;
+  g.add(mesh(new THREE.CylinderGeometry(3,3,.3,40),M(0x8a5a35,{roughness:.95}),0,.15,0));
+  const grass=M(0x7cc15a);for(let i=0;i<26;i++){const a=i*2.4,r=1.2+(i%5)*.35;const b=mesh(new THREE.ConeGeometry(.05,.3,4),grass,Math.cos(a)*r,.42,Math.sin(a)*r);g.add(b)}
+  const sun=mesh(new THREE.SphereGeometry(.42,24,18),M(0xf8d64a,{emissive:0xf8c030,emissiveIntensity:.9}),-2.6,3.4,0);g.add(sun);
+  const seed=mesh(new THREE.SphereGeometry(.13,14,10),M(0x6a4a2a),0,.32,0);seed.scale.set(1,.7,.8);g.add(seed);
+  const P=new THREE.Group();P.position.set(0,.3,0);g.add(P);
+  const stemM=M(0x4d9a3a),stem=mesh(new THREE.CylinderGeometry(.05,.08,1,8),stemM,0,.5,0);P.add(stem);
+  const leaves=[];for(let i=0;i<4;i++){const l=mesh(new THREE.SphereGeometry(.26,12,8),M(0x3ea24a),0,0,0);l.scale.set(1.5,.18,.7);P.add(l);leaves.push(l)}
+  const head=new THREE.Group();P.add(head);
+  for(let i=0;i<12;i++){const pt=mesh(new THREE.SphereGeometry(.12,10,8),M(0xf6c22a),Math.cos(i/12*Math.PI*2)*.28,0,Math.sin(i/12*Math.PI*2)*.28);pt.scale.set(1.3,.25,.6);pt.lookAt(0,0,0);head.add(pt)}
+  head.add(mesh(new THREE.CylinderGeometry(.22,.22,.08,18),M(0x6a3a1a),0,0,0));head.rotation.x=Math.PI/2;
+  const seeds=[];for(let i=0;i<5;i++){const s=mesh(new THREE.SphereGeometry(.07,10,8),M(0x5a3a1a),0,0,0);g.add(s);seeds.push(s)}
+  const kids=[];[[-1.6,.9],[1.5,1.1],[1.2,-1.4],[-1.3,-1.2],[.2,1.9]].forEach(p=>{const k=new THREE.Group();k.add(mesh(new THREE.CylinderGeometry(.03,.04,.4,6),stemM,0,.2,0));const l=mesh(new THREE.SphereGeometry(.13,10,8),M(0x3ea24a),0,.4,0);l.scale.set(1.5,.25,.7);k.add(l);k.position.set(p[0],.3,p[1]);k.scale.setScalar(.001);g.add(k);kids.push(k)});
+  return {title:"المخلوقات الحية تنمو وتستجيب وتتكاثر",dur:18,
+    steps:[[0,"بذرة صغيرة في التربة"],[2.5,"تنمو: يزداد طول النبات وتصبح ساقه أكثر صلابة"],[7,"تستجيب: يتحرك الضوء فيميل النبات في اتجاهه"],[11,"يُزهر النبات ويُنتج بذورًا"],[14,"تتكاثر: تنمو البذور نباتات جديدة من نوعه"]],
+    labels:[{pos:V(0,.7,0),show:x=>x<2.5,text:"بذرة"},{pos:V(0,3,0),show:x=>x>=2.5&&x<7,text:"ينمو"},{pos:V(1.6,3.4,0),show:x=>x>=7&&x<11,text:"يستجيب للضوء"},{pos:V(0,3.3,0),show:x=>x>=11&&x<14,text:"بذور جديدة"},{pos:V(1.5,1.2,1.1),show:x=>x>=14,text:"نباتات جديدة"}],
+    update(x,rt){const gr=ease(seg(x,2.5,7)),h=.05+gr*2.4;seed.visible=x<3;
+      stem.scale.set(.6+gr*.8,h,.6+gr*.8);stem.position.y=h/2;
+      leaves.forEach((l,i)=>{const s=ease(seg(x,3+i*.8,4.5+i*.8));l.scale.set(1.5*s+.001,.18*s+.001,.7*s+.001);l.position.set((i%2?-.3:.3),h*(.25+i*.17),0);l.rotation.y=i*1.4});
+      const sx=x<7?-2.6:lerp(-2.6,2.6,ease(seg(x,7,9)));sun.position.x=sx;
+      const bend=x<7?0:ease(seg(x,7.5,10))*.45;P.rotation.z=-bend*Math.sign(sun.position.x||1);
+      const fs=ease(seg(x,10.5,12));head.position.y=h+.05;head.scale.setScalar(fs+.001);
+      seeds.forEach((s,i)=>{const u=seg(x,12.5,14.5);s.visible=x>=12.5&&x<16;const k=kids[i].position;const top=new THREE.Vector3(0,h+.3,0).applyAxisAngle(new THREE.Vector3(0,0,1),P.rotation.z);
+        s.position.set(lerp(top.x,k.x,ease(u)),lerp(top.y,.35,ease(u))+Math.sin(u*Math.PI)*.8,lerp(0,k.z,ease(u)))});
+      kids.forEach((k,i)=>k.scale.setScalar(Math.max(.001,back(seg(x,14.5+i*.3,16+i*.3)))))}};
+},
+needs(g,H){const {V,M,mesh,seg,ease,lerp}=H;
+  g.add(mesh(new THREE.CylinderGeometry(3,3,.25,40),M(0x9cc86a,{roughness:.95}),0,.12,0));
+  const pond=mesh(new THREE.CylinderGeometry(1,1,.06,32),M(0x4aa3d8,{roughness:.2,metalness:.1}),1.3,.27,.8);g.add(pond);
+  const sun=mesh(new THREE.SphereGeometry(.42,24,18),M(0xf8d64a,{emissive:0xf8c030,emissiveIntensity:.9}),-2.4,3.4,-.5);g.add(sun);
+  const tree=new THREE.Group();tree.add(mesh(new THREE.CylinderGeometry(.12,.18,1.4,8),M(0x7a5232),0,.7,0));const crown=mesh(new THREE.SphereGeometry(.75,16,12),M(0x3e9a3e),0,1.7,0);tree.add(crown);tree.position.set(-1.4,.25,-.6);g.add(tree);
+  const roots=[];for(let i=0;i<5;i++){const r=mesh(new THREE.CylinderGeometry(.02,.03,.5,5),M(0xd8b890),-1.4+Math.cos(i*1.3)*.2,.12,-.6+Math.sin(i*1.3)*.2);r.rotation.z=.4*Math.cos(i);g.add(r);roots.push(r)}
+  const deer=new THREE.Group();const dm=M(0xc8864a);const body=mesh(new THREE.SphereGeometry(.38,16,12),dm,0,.75,0);body.scale.set(1.5,.8,.7);deer.add(body);
+  const neck=mesh(new THREE.CylinderGeometry(.08,.1,.5,8),dm,.45,.95,0);neck.rotation.z=-.6;deer.add(neck);const hd=mesh(new THREE.SphereGeometry(.15,12,10),dm,.68,1.15,0);hd.scale.set(1.4,1,1);deer.add(hd);
+  [[-.35,.18],[.35,.18],[-.35,-.18],[.35,-.18]].forEach(p=>deer.add(mesh(new THREE.CylinderGeometry(.04,.04,.55,6),dm,p[0],.3,p[1])));
+  deer.position.set(.2,.25,.6);g.add(deer);
+  const hole=mesh(new THREE.SphereGeometry(.45,16,10,0,Math.PI*2,0,Math.PI/2),M(0x6a4a2a),1.6,.2,-1.3);hole.scale.set(1.2,.7,1);g.add(hole);
+  const den=mesh(new THREE.CircleGeometry(.22,18),M(0x1a120a),1.6,.38,-.86);g.add(den);
+  const fox=mesh(new THREE.SphereGeometry(.16,12,10),M(0xe07a2a),1.6,.4,-.75);fox.scale.set(1.3,1,1);g.add(fox);
+  const mkO=(c)=>{const o=mesh(new THREE.SphereGeometry(.08,10,8),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.7,transparent:true,opacity:.95}));g.add(o);return o};
+  const light=[0,1,2,3].map(()=>mkO(0xffe066)),water=[0,1,2,3].map(()=>mkO(0x3aa0ff)),air=[0,1,2,3,4,5].map(()=>mkO(0xffffff)),food=[0,1,2].map(()=>mkO(0x5ac85a));
+  const all=[...light,...water,...air,...food];all.forEach(o=>o.visible=false);
+  return {title:"ما الذي تحتاج إليه المخلوقات الحية؟",dur:20,
+    steps:[[0,"البيئة: المكان الذي يعيش فيه المخلوق الحي وما يحيط به"],[3,"الغذاء: النبات يصنع غذاءه بنفسه بضوء الشمس"],[6.5,"والحيوان يتغذّى على مخلوقات حية أخرى"],[9.5,"الماء: جذور النبات تمتصه من التربة، والغزال يشربه من البركة"],[13,"الغازات: الحيوانات تأخذ الأكسجين من الهواء كلما تنفّست"],[16.5,"المكان: الثعلب يحتاج إلى جحر آمن يعيش فيه"]],
+    labels:[{pos:V(-1.4,3,-.6),show:x=>x>=3,text:"نبات"},{pos:V(.2,1.7,.6),show:x=>x>=6.5,text:"غزال"},{pos:V(1.3,.8,.8),show:x=>x>=9.5,text:"ماء"},{pos:V(1.6,1.1,-1.3),show:x=>x>=16.5,text:"جحر آمن"}],
+    update(x,rt){
+      light.forEach((o,i)=>{const u=(rt*.5+i/4)%1;o.visible=x>=3&&x<9.5;o.position.set(lerp(sun.position.x,-1.4,u),lerp(3.4,1.9,u),lerp(-.5,-.6,u))});
+      food.forEach((o,i)=>{const u=(rt*.4+i/3)%1;o.visible=x>=6.5&&x<9.5;o.position.set(lerp(-1.2,.85,u),lerp(1.3,1.1,u)+Math.sin(u*Math.PI)*.4,lerp(-.4,.6,u))});
+      const drink=x>=9.5&&x<13;neck.rotation.z=drink?-1.6:-.6;neck.position.set(drink?.6:.45,drink?.75:.95,0);hd.position.set(drink?.95:.68,drink?.5:1.15,0);
+      water.forEach((o,i)=>{const u=(rt*.5+i/4)%1;o.visible=drink;if(i<2)o.position.set(-1.4+Math.cos(i*2)*.2,lerp(.05,1.2,u),-.6);else o.position.set(lerp(1.1,.95,u),lerp(.35,.55,u),lerp(.7,.6,u))});
+      air.forEach((o,i)=>{const u=(rt*.35+i/6)%1;o.visible=x>=13&&x<16.5;const a=i;o.position.set(lerp(.95+Math.cos(a)*1.2,.95,u),lerp(1.4+Math.sin(a)*.4,1.15,u),lerp(Math.sin(a)*1.2,.6,u));o.material.opacity=.4+.5*u});
+      fox.position.z=x>=16.5?lerp(-.75,-.55,.5+.5*Math.sin(rt*2)):-.75;fox.visible=x>=16.5;
+      crown.scale.setScalar(1+.03*Math.sin(rt*2))}};
+},
+cells(g,H){const {V,M,mesh,seg,ease,lerp,back}=H;
+  g.add(mesh(new THREE.CylinderGeometry(3,3,.2,40),M(0xd8d2c2,{roughness:.95}),0,.1,0));
+  const bricks=[],bm=M(0xd8743a,{roughness:.8});
+  for(let r=0;r<5;r++)for(let c=0;c<6;c++){const b=mesh(new THREE.BoxGeometry(.55,.28,.3),bm,-1.55+c*.6+(r%2?.3:0),.36+r*.31,-.9);b.scale.setScalar(.001);g.add(b);bricks.push(b)}
+  const onion=mesh(new THREE.SphereGeometry(.55,24,18),M(0xd9b8e6,{roughness:.4}),1.6,.7,1);onion.scale.set(1,.9,1);g.add(onion);
+  const lens=new THREE.Group();lens.add(mesh(new THREE.TorusGeometry(.5,.06,10,32),M(0x333333)));const glass=mesh(new THREE.CircleGeometry(.48,32),new THREE.MeshStandardMaterial({color:0xcfefff,transparent:true,opacity:.35}));lens.add(glass);
+  lens.position.set(1.6,1.9,1);lens.rotation.x=-Math.PI/2.5;g.add(lens);
+  const grid=new THREE.Group();grid.position.set(-.2,1.2,.6);g.add(grid);const cm=M(0xf1e2f6,{roughness:.5}),nm=M(0x9a6ab8);
+  for(let r=0;r<4;r++)for(let c=0;c<5;c++){const cell=new THREE.Group();const w=mesh(new THREE.BoxGeometry(.62,.08,.3),cm,0,0,0);cell.add(w);const n=mesh(new THREE.SphereGeometry(.06,10,8),nm,(c%2?.12:-.1),.06,0);cell.add(n);
+    cell.position.set(-1.2+c*.64+(r%2?.18:0),0,-.5+r*.34);grid.add(cell)}
+  grid.scale.setScalar(.001);
+  return {title:"أجسام المخلوقات الحية تتكوّن من خلايا",dur:18,
+    steps:[[0,"يُبنى المنزل بقوالب طوب صغيرة"],[5,"وكذلك أجسام المخلوقات الحية مبنية من أجزاء صغيرة تُسمّى خلايا"],[8.5,"الخلايا صغيرة جدًا، لا تُرى بالعين المجرّدة ولا بالعدسة بوضوح"],[12,"بالمجهر تظهر خلايا البصل وحدات صغيرة متلاصقة"],[15.5,"جميع المخلوقات الحية – كالنمل والفيل – مكوّنة من ملايين الخلايا"]],
+    labels:[{pos:V(-.1,2.1,-.9),show:x=>x>=1&&x<8.5,text:"قوالب الطوب"},{pos:V(1.6,1.5,1),show:x=>x>=5&&x<12,text:"قطعة بصل"},{pos:V(-.2,1.7,.6),show:x=>x>=12,text:"خلايا البصل"}],
+    update(x,rt){bricks.forEach((b,i)=>{const s=back(seg(x,i*.15,i*.15+.6));b.scale.setScalar(Math.max(.001,s*(1-ease(seg(x,11,12)))))});
+      lens.visible=x>=8.5&&x<12.5;lens.position.y=1.9+.1*Math.sin(rt*2);onion.scale.setScalar(x>=8.5?1+.15*ease(seg(x,8.5,10)):1);
+      const k=back(seg(x,12,13.5));grid.scale.setScalar(Math.max(.001,k));grid.rotation.y=Math.sin(rt*.4)*.25}};
+}
+};
+
+
+function caption(){let k=-1;api.steps.forEach((st,i)=>{if(t>=st[0])k=i});if(k!==capLast){capLast=k;$("#arCap").textContent=k>=0?api.steps[k][1]:"";$$("#arTl i").forEach((d,i)=>d.classList.toggle("on",i<=k))}}
+function labels(){
+  if(phase==="scan"){lblEls.forEach(l=>{l.style.opacity=0});return}
+  const w=window.innerWidth,h=window.innerHeight,tt=Math.min(t,api.dur);
+  api.labels.forEach((L,i)=>{const el=lblEls[i],sh=L.show(tt);el.style.opacity=sh?1:0;if(!sh)return;
+    const txt=typeof L.text==="function"?L.text(tt):L.text;if(el.textContent!==txt)el.textContent=txt;
+    tmpV.copy(L.pos);content.localToWorld(tmpV);tmpV.project(cam);
+    el.style.left=((tmpV.x+1)/2*w)+"px";el.style.top=((1-tmpV.y)/2*h)+"px";el.style.visibility=tmpV.z<1?"visible":"hidden"});
+}
+function frame(){
+  raf=requestAnimationFrame(frame);
+  const dt=Math.min(.05,clock.getDelta());let camR=rad,camPhi=phi;
+  if(phase==="scan"){pt+=dt;const k=ease(seg(pt,0,2));camR=rad*(1.55-.55*k);camPhi=lerp(.45,phi,k);
+    ring.material.opacity=.45+.35*Math.sin(pt*8);ring.scale.setScalar(1+.06*Math.sin(pt*6));
+    sweep.visible=!camMode;sweep.position.z=lerp(-5.2,5.2,(pt*.9)%1);
+    if(pt>2.1){phase="pop";pt=0;$("#arScan").style.opacity=0;sweep.visible=false}}
+  else{pt+=dt;content.scale.setScalar(Math.max(.001,back(seg(pt,0,1.1))));
+    ring.material.opacity=lerp(.8,.22,seg(pt,0,1.2));ring.scale.setScalar(1);ring.rotation.z+=dt*.2;
+    const bp=beam.geometry.attributes.position,bk=seg(pt,0,1.6);beam.material.opacity=bk<1?(1-bk):0;
+    beam.userData.seed.forEach((sd,i)=>bp.setXYZ(i,Math.cos(sd[0])*sd[1],bk*4*(.5+sd[2]),Math.sin(sd[0])*sd[1]));bp.needsUpdate=true;
+    if(playing&&(!camMode||mk.ok))t+=dt;api.update(Math.min(t,api.dur),t);caption()}
+  if(camMode){cam.position.set(0,9,11);cam.lookAt(0,0,0);cam.updateMatrixWorld();arTrack()}
+  else{if(phase!=="scan"&&performance.now()-lastInput>3000&&ptrs.size===0)theta+=dt*.06;
+  cam.position.set(Math.sin(theta)*Math.sin(camPhi)*camR,1.2+Math.cos(camPhi)*camR,Math.cos(theta)*Math.sin(camPhi)*camR);cam.lookAt(0,1.2,0)}
+  labels();R.render(scene,cam);
+}
+function open(name){
+  arEl.hidden=false;requestAnimationFrame(()=>arEl.classList.add("on"));$("#arClose").focus();
+  if(typeof THREE==="undefined"){$("#arScan").style.opacity=0;$("#arCap").textContent="تعذّر تحميل محرك العرض المجسّم. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.";return}
+  try{
+    if(!R)init();
+    if(content){scene.remove(content);dispose(content)}
+    content=new THREE.Group();scene.add(content);api=SCENES[name](content,H);
+    const pg=bookG.getObjectByName("page");if(pg.material.map)pg.material.map.dispose();pg.material.map=bookTexture(api.title);pg.material.needsUpdate=true;
+    $("#arTitle").textContent=api.title;
+    $("#arLabels").innerHTML=api.labels.map(()=>'<div class="ar-lbl"></div>').join("");lblEls=$$(".ar-lbl",$("#arLabels"));
+    $("#arTl").innerHTML=api.steps.map(()=>"<i></i>").join("");capLast=-1;$("#arCap").textContent="";
+    t=0;playing=true;$("#arPlay").textContent="إيقاف مؤقت";phase="scan";pt=0;content.scale.setScalar(.001);$("#arScan").style.opacity=1;
+    resize();rad=baseRad;theta=.5;phi=1.05;lastInput=0;
+    clock.getDelta();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+  }catch(err){$("#arScan").style.opacity=0;$("#arCap").textContent="لا يدعم هذا الجهاز العرض المجسّم (WebGL).";}
+}
+function camOff(){if(stream){stream.getTracks().forEach(k=>k.stop());stream=null}camMode=false;mk.ok=false;if(content){content.position.set(0,0,0);content.rotation.y=0;content.visible=true}if(ring){ring.position.set(0,.02,0);ring.visible=true}if(shadowPlane)shadowPlane.position.set(0,0,0);$("#arMk").hidden=true;arEl.classList.remove("cam");if(bookG){bookG.visible=true;shadowPlane.visible=false}$("#arCam").textContent="الكاميرا"}
+async function camOn(){
+  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+    video.srcObject=stream;await video.play();camMode=true;arEl.classList.add("cam");if(bookG){bookG.visible=false;shadowPlane.visible=true}$("#arCam").textContent="إيقاف الكاميرا";
+  }catch(e){camOff();toast("لم يُسمح بتشغيل الكاميرا في هذا العرض. جرّب فتح الكتاب في صفحته المستقلة واسمح بالوصول إلى الكاميرا.")}
+}
+function close(){cancelAnimationFrame(raf);raf=0;camOff();arEl.classList.remove("on");setTimeout(()=>{arEl.hidden=true},320)}
+$("#arClose").addEventListener("click",close);
+$("#arPlay").addEventListener("click",()=>{playing=!playing;$("#arPlay").textContent=playing?"إيقاف مؤقت":"تشغيل"});
+$("#arReplay").addEventListener("click",()=>{t=0;capLast=-1;playing=true;$("#arPlay").textContent="إيقاف مؤقت"});
+$("#arCam").addEventListener("click",()=>{camMode?camOff():camOn()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!arEl.hidden)close()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ar]");if(b)open(b.dataset.ar)});
+$$(".ar-marker").forEach((m,idx)=>{let sd=idx*97+13,h='<svg viewBox="0 0 8 8" aria-hidden="true"><rect width="8" height="8" style="fill:currentColor"/><rect x="1" y="1" width="6" height="6" style="fill:var(--sheet)"/>';
+  for(let y=0;y<6;y++)for(let x=0;x<6;x++){sd=(sd*1103515245+12345)&0x7fffffff;if((sd>>8)%3===0||(x===0&&y===0))h+='<rect x="'+(1+x)+'" y="'+(1+y)+'" width="1.02" height="1.02" style="fill:currentColor"/>'}
+  m.innerHTML=h+'</svg>'});
+})();
 
 /* ---------- concept maps ---------- */
 function cmapAct(el,cfg){
@@ -1478,29 +1697,34 @@ function cmapAct(el,cfg){
     arm()});
   draw();
 }
+
+
+/* ---------- marker card ---------- */
+document.addEventListener("click",e=>{if(e.target.closest("[data-marker]"))$("#mkView").hidden=false});
+$("#mkClose").addEventListener("click",()=>{$("#mkView").hidden=true});
+$("#mkPrint").addEventListener("click",()=>{document.body.classList.add("pm");try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove("pm"),1500)});
+
 /* ================= diagnosis & remedial plan ================= */
 const OBJS=[
-  {t:"القراءة الصامتة والجهرية والإجابة عن المعلومات المباشرة",pages:[["read","أقرأ النص"],["readq","أقرأ ثم أجيب"]],ar:[],
-   concept:"<b>القراءة الصامتة:</b> النظر بالعينين دون تحريك الشفتين أو الإشارة بالإصبع، والالتزام بالوقت المحدد، والإمساك بالقلم لتسجيل الملحوظات. <b>القراءة الجهرية:</b> وضوح الصوت، والطلاقة، وتمثيل المعنى، وسلامة النطق، وصحة الضبط. وللإجابة عن سؤال مباشر أرجع إلى الفقرة التي فيها المعلومة وأقرأ الجملة كاملة.",
-   enrich:"أقرأ النص قراءة جهرية أمام أسرتي، وأطلب منهم تقييم قراءتي بمهارات القراءة الجهرية الخمس.",
-   rq:MIX([{q:"وُلد أبو بكر رضي الله عنه:",o:["بعد عام الفيل بعامين","قبل عام الفيل بعامين","في عام الفيل","بعد عام الفيل بعام واحد"],a:0},{q:"كان عمر أبي بكر عند وفاته:",o:["ثلاثًا وستين سنة","سنتين وثلاثة أشهر","أربعين سنة","اثنتين وعشرين سنة"],a:0},{q:"من مهارات القراءة الجهرية:",o:["تمثيل المعنى","تحريك الشفتين دون صوت","الإشارة بالإصبع","القراءة بأسرع ما يمكن دون ضبط"],a:0}])},
-  {t:"تنمية الثروة اللغوية: المفرد والجمع والمثنى والضد والمرادف ومعنى الكلمة من السياق",pages:[["vocab","أنمّي لغتي"],["read","المعجم المساعد"]],ar:[],
-   concept:"أعرف معنى الكلمة من <b>السياق</b>: أقرأ الجملة كاملة، وأجرّب كلمة قريبة مكانها فيستقيم المعنى (انحدر الدمع: سال، انحدر من الجبل: هبط). وأستعين بـ<b>المعجم المساعد</b> و<b>معجمي اللغوي</b>. والمثنى بزيادة (ان) أو (ين): عامان، عامين.",
-   enrich:"أختار ثلاث كلمات من النص، وأكتب لكل منها مرادفًا وضدًّا وجملة مفيدة.",
-   rq:MIX([{q:"مرادف (يعلفهما):",o:["يطعمهما العلف","يبيعهما","يركبهما","يربطهما"],a:0},{q:"ضد (جبان):",o:["شجاع","خائف","ضعيف","بخيل"],a:0},{q:"معنى (قوّموني):",o:["صحّحوا","قوموا","ساعدوني","اتركوني"],a:0}])},
-  {t:"فهم النص وتحليله والاستدلال عليه",pages:[["understand","أفهم وأجيب"],["analyze","أحلّل"]],ar:[],
-   concept:"الصفات <b>الخَلقية</b> صفات الجسم (نحيف، أبيض الوجه)، و<b>الخُلقية</b> صفات الأخلاق (الصدق، التواضع). وللاستدلال أبحث في النص عن <b>الجملة</b> التي تثبت إجابتي، مثل: «ولستُ بخيركم» دليل التواضع. وأفكار النص: مولده وصفاته ← مواقف الصديق العظام ← ثاني اثنين ← في المدينة النبوية ← أول الخلفاء الراشدين.",
-   enrich:"أرسم خريطة مفاهيم تلخص أهم أفكار النص، وأضع تحت كل فكرة دليلًا من النص.",
-   rq:MIX([{q:"من صفات أبي بكر الخُلقية:",o:["رقيق القلب","كثيف الشعر","خفيف العارضين","أبيض الوجه"],a:0},{q:"الدليل على حب أبي بكر للنبي ﷺ:",o:["«فشرب حتى رضيت»","«وكان تاجرًا للقماش»","«وُلد بمكة»","«كثيف الشعر»"],a:0},{q:"الفكرة الأخيرة في النص:",o:["أول الخلفاء الراشدين","مولده وصفاته","ثاني اثنين","في المدينة النبوية"],a:0}])},
-  {t:"محاكاة الأسلوب اللغوي: المدح والذم، والتحذير والإغراء",pages:[["madh","المدح والذم"],["tahdhir","التحذير والإغراء"]],ar:[],
-   concept:"<b>المدح والذم</b> ثلاثة عناصر: فعل المدح أو الذم (نِعْمَ، بئسَ)، والفاعل (الطالبُ)، والمخصوص (عليٌّ). <b>التحذير</b>: تنبيه المخاطب إلى أمر مكروه ليجتنبه (إيّاك والكذبَ!). <b>الإغراء</b>: حث المخاطب على أمر محبوب ليفعله (الصدقَ الصدقَ!). ونميّزهما بوضع (احذر) أو (الزم) في أول الجملة.",
-   enrich:"أكتب ثلاث جمل في الإغراء وثلاثًا في التحذير عن آداب المدرسة، وأقرؤها على زملائي.",
-   rq:MIX([{q:"(بئسَ الخُلُقُ النفاقُ) أسلوب:",o:["ذم","مدح","إغراء","تحذير"],a:0},{q:"(الكتابَ الكتابَ فإنه خير رفيق!) أسلوب:",o:["إغراء","تحذير","ذم","نفي"],a:0},{q:"فعل المدح في (نِعْمَ الصديقُ الوفيُّ):",o:["نِعْمَ","الصديقُ","الوفيُّ","لا يوجد"],a:0}])}
+  {t:"فهم النص: أفكاره ومواقف أبي بكر رضي الله عنه وصفاته",pages:[["read","أقرأ النص"],["understand","أفهم وأجيب"]],ar:[],
+   concept:"النص يدور حول <b>أبي بكر الصديق</b> رضي الله عنه: <b>مولده وصفاته</b> (وُلد بمكة بعد عام الفيل بعامين، ولُقّب بالصدّيق)، و<b>مواقفه العظام</b> (أنفق ماله، وأعدّ الراحلتين، وكان ثاني اثنين في الغار)، و<b>في المدينة</b> (بناء المسجدين والغزوات)، و<b>خلافته</b> (أول الخلفاء الراشدين، وقال: ولستُ بخيركم).",
+   enrich:"أرسم خريطة مفاهيم تلخّص أهم أفكار النص في دفتري.",
+   rq:[{q:"لُقّب بالصدّيق لأنه:",o:["اشتُهر بالصدق وصدّق النبي ﷺ","كان تاجرًا"],a:0},{q:"كان أبو بكر في الغار:",o:["رفيقًا وحارسًا للنبي ﷺ","وحده"],a:0},{q:"مدة خلافته تقريبًا:",o:["سنتان وثلاثة أشهر","عشر سنوات"],a:0}]},
+  {t:"اكتساب المفردات: المعنى والمرادف والضد والمفرد والجمع",pages:[["goals","المعجم المساعد"],["words","أنمّي لغتي"]],ar:[],
+   concept:"من <b>المعجم المساعد</b>: أسيفًا = سريع البكاء، ابتاع = اشترى، القفار = الصحراء الكبيرة، قائظة = شديدة الحرارة، قوّموني = صحّحوا. وأستعين بالسياق لمعرفة المعنى: (انحدر الدمع) سال، و(انحدر من قمة الجبل) هبط.",
+   enrich:"أعود إلى معجمي اللغوي لأعرف معاني الكلمات الملوّنة بالأزرق في النص.",
+   rq:[{q:"معنى (قائظة):",o:["شديدة الحرارة","باردة"],a:0},{q:"جمع (غزوة):",o:["غزوات","غزاة"],a:0},{q:"مرادف (ابتاع):",o:["اشترى","باع"],a:0}]},
+  {t:"أسلوب المدح والذم (نِعْمَ وبِئْسَ)",pages:[["struct","نعم وبئس"]],ar:[],
+   concept:"لأسلوب المدح والذم ثلاثة عناصر: <b>فعل المدح أو الذم</b> (نِعْمَ، بِئْسَ)، و<b>الفاعل</b>، و<b>المخصوص بالمدح أو الذم</b>: نِعْمَ الطالبُ عليٌّ. و(نِعْمَ وبِئْسَ) فعلان ماضيان جامدان.",
+   enrich:"أكتب مع مجموعتي أكبر عدد من أساليب المدح أو الذم عن مواقف في مدرستي.",
+   rq:[{q:"في (بِئْسَ الخلقُ الكذبُ) المخصوص بالذم:",o:["الكذبُ","الخلقُ"],a:0},{q:"(نِعْمَ) فعل:",o:["ماضٍ جامد","مضارع"],a:0},{q:"أمدح التضحية:",o:["نِعْمَ الخلقُ التضحيةُ","بِئْسَ الخلقُ التضحيةُ"],a:0}]},
+  {t:"أسلوبا التحذير والإغراء",pages:[["write","التحذير والإغراء"],["express","تفكير ناقد"]],ar:[],
+   concept:"<b>التحذير</b>: تنبيه المخاطَب إلى أمر مكروه ليجتنبه: إيّاكِ والكذبَ! و<b>الإغراء</b>: حثّ المخاطَب على أمر محبوب ليفعله: الصدقَ الصدقَ! وللتمييز نضع قبل الجملة (احذرْ) للتحذير و(الزمْ) للإغراء.",
+   enrich:"أكتب ثلاث جمل تحذير وثلاث جمل إغراء عن آداب المدرسة.",
+   rq:[{q:"(الأمانةَ الأمانةَ!):",o:["إغراء","تحذير"],a:0},{q:"(إيّاكَ والكسلَ!):",o:["تحذير","إغراء"],a:0},{q:"نضع قبل جملة الإغراء:",o:["الزمْ","احذرْ"],a:0}]}
 ];
-const POSTMAP=[0,0,0,1,1,1,2,2,2,3,3,3];
-const FORMMAP={"f-read1":0,"f-vocab1":1,"f-vocab2":1,"f-vocab3":1,"f-vocab4":1,
-  "f-traits":2,"f-evid":2,"f-nusra":2,"f-map":2,"f-an":2,
-  "f-madh":3,"f-madhS":3,"f-tahd":3,"f-crit":3};
+const POSTMAP=[0,0,0,1,1,1,2,2,3,3];
+const FORMMAP={"f-silent":0,"f-match":0,"f-und":0,"f-map":0,"f-anl":0,"f-mean":1,"f-gram":1,"f-ctx":1,"f-inh":1,"f-nm":2,"f-nm2":2,"f-tah":3,"f-tah2":3,"f-crit":3};
 const esc=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function diagnose(){
   const s=store.get("scores",{}),post=s.post;
@@ -1543,14 +1767,7 @@ $("#stuName").addEventListener("input",()=>{store.set("t:stuName",$("#stuName").
 
 /* ================= NAFES diagnosis & remedial ================= */
 
-const NREM=[
-  {tip:"أسئلة <b>المعرفة</b> تطلب معلومة مذكورة في النص أو معنى كلمة: ارجع إلى الفقرة التي فيها الكلمة، واقرأ الجملة كاملة، ثم جرّب وضع كل خيار مكان الكلمة، فالصحيح يستقيم معه المعنى.",pages:[["vocab","أنمّي لغتي"],["readq","أقرأ ثم أجيب"]],
-   rq:MIX([{q:"مرادف (ابتاع) في «وابتاع راحلتين»:",o:["اشترى","باع","ركب","أطعم"],a:0},{q:"العلاقة بين (أسيف – سريع البكاء):",o:["ترادف","تضاد","جمع ومفرد","مثنى ومفرد"],a:0}])},
-  {tip:"أسئلة <b>التطبيق</b> تطلب استعمال الكلمة أو المعلومة في موقف جديد: افهم معنى الكلمة من سياقها في النص أولًا، ثم ابحث عن الجملة التي تحمل المعنى نفسه.",pages:[["vocab","أنمّي لغتي"],["madh","المدح والذم"]],
-   rq:MIX([{q:"الجملة التي تحمل معنى (قرير العين):",o:["فرح الطالب بنجاحه فكان قرير العين","تعب الطالب من السهر","خاف الطالب من الاختبار","تأخر الطالب عن المدرسة"],a:0},{q:"(انحدرَ الدمعُ من عينيه) معنى انحدر:",o:["سال ونزل","صعد","انتسب","توقف"],a:0}])},
-  {tip:"أسئلة <b>الاستدلال</b> تطلب الدليل أو السبب أو القيمة أو العنوان: ابحث في النص عن الجملة التي تثبت إجابتك، واسأل نفسك: هل يقول النص ذلك فعلًا؟ واختر العنوان الذي يشمل النص كله لا فقرة واحدة.",pages:[["understand","أفهم وأجيب"],["analyze","أحلّل"]],
-   rq:MIX([{q:"الدليل على حب أبي بكر للنبي ﷺ:",o:["«فشرب حتى رضيت»","«كان تاجرًا للقماش»","«كان نحيفًا»","«دُفن بجوار رسول الله ﷺ»"],a:0},{q:"العنوان الأنسب لنص أبي بكر:",o:["أبو بكر الصديق: صفاته ومواقفه في نصرة الإسلام","غزوة بدر","مسجد قباء","التجارة في مكة"],a:0}])}
-];
+const NREM=[];
 function nafesStats(){const s=store.get("scores",{}),n=s.nafes,p=s.pre;
   const agg=(det,map,k)=>{let g=0,t=0;det.forEach((ok,i)=>{if(map[i]===k){t++;if(ok)g++}});return t?Math.round(g/t*100):null};
   const lvMap=NAFES_Q.map(x=>x.lv),stdMap=NAFES_Q.map(x=>x.std),preMap=PRE_IDX.map(i=>NAFES_Q[i].lv);
@@ -1560,7 +1777,7 @@ function nafesStats(){const s=store.get("scores",{}),n=s.nafes,p=s.pre;
 let nSig=null;
 function mxTable(mx){const c=v=>{if(!v.t)return '<td class="na">—</td>';const p=v.g/v.t,k=p>=.8?"m":p>=.6?"n":"w";return '<td class="'+k+'">'+ar(v.g)+' / '+ar(v.t)+'</td>'};
   return '<div class="nf-tbl"><table><tr><th>المعيار</th>'+LVT.map(l=>'<th>'+l+'</th>').join("")+'<th>المجموع</th></tr>'+NF_STDS.map((S,i)=>{const g=mx[i].reduce((a,v)=>a+v.g,0),t=mx[i].reduce((a,v)=>a+v.t,0);return '<tr><td class="sd">'+CODE(S.code)+'</td>'+mx[i].map(c).join("")+c({g:g,t:t})+'</tr>'}).join("")+'</table></div><p class="hint" style="margin:4px 0 0">كل خانة: عدد الإجابات الصحيحة من عدد أسئلة هذا المعيار في هذا المستوى. والخانة «—» تعني أن البنك لا يضم سؤالًا لها.</p>'}
-function renderNafes(){const d=$("#nafesDiag"),p=$("#nafesPlan");if(!d)return;const st=nafesStats(),s=store.get("scores",{});
+function renderNafes(){const d=$("#nafesDiag"),p=$("#nafesPlan");if(!d)return;if(!NAFES_Q.length){d.innerHTML='<div class="sheet"><p>تدريب «نافس» في القراءة متاح لك في «مسار نافس» الذي يرسله معلمك.</p></div>';p.innerHTML='<div class="sheet"><p>—</p></div>';return}const st=nafesStats(),s=store.get("scores",{});
   if(!st.post){d.innerHTML='<div class="sheet"><p>حل أسئلة «تدرّب على نافس» أولًا ليظهر تشخيص مهاراتك.</p><div class="row" style="margin-bottom:12px"><button class="btn primary" data-go="nafes">اذهب إلى أسئلة نافس</button></div></div>';p.innerHTML='<div class="sheet"><p>تُبنى خطة مهارات نافس تلقائيًا بعد التشخيص.</p></div>';nSig=null;return}
   const lvl=v=>v>=80?"m":v>=60?"n":"w",healed=k=>{const r=s["nrem-"+k];return !!(r&&r.got>=2)};
   const row=(t,pre,post,h)=>{const L=lvl(post),x=h&&L!=="m"?"r":L;return '<div class="obj-row"><div class="top-l"><h4>'+t+'</h4><span class="lvl '+x+'">'+(x==="r"?"تم العلاج":LVN[L])+'</span></div><div class="obj-bar"><i style="width:'+post+'%;background:'+LVC[L]+'"></i></div><div class="evid">بعد الدرس '+ar(post)+'٪'+(pre!=null?' · قبل الدرس '+ar(pre)+'٪':'')+'</div></div>'};
@@ -1660,7 +1877,7 @@ $("#stuSkip").addEventListener("click",()=>{STU={skip:true};if(!ROSTER_ON)store.
 $("#stuEdit").addEventListener("click",askStu);
 window.addEventListener("hashchange",()=>{if(!STU&&currentName()!=="cover")askStu()});
 (function(){
-  const Q=["استمتعت بتعلّم الدرس بالكتاب التفاعلي","ساعدتني صفحات الكتاب والمعجم على فهم النص","الأنشطة التفاعلية جعلت الدرس أسهل","عرفت من التشخيص ما أحتاج إلى مراجعته","أتمنى أن تكون دروس أخرى بهذه الطريقة"];
+  const Q=["استمتعت بتعلّم الدرس بالكتاب التفاعلي","ساعدتني المشاهد المجسّمة على فهم الدرس","الأنشطة والمحاكيات جعلت الدرس أسهل","عرفت من التشخيص ما أحتاج إلى مراجعته","أتمنى أن تكون دروس أخرى بهذه الطريقة"];
   let sv=store.get("survey",null)||{a:[0,0,0,0,0],c:""};
   $("#likert").innerHTML=Q.map((q,i)=>'<div class="lik-q"><p>'+ar(i+1)+". "+q+'</p><div class="lik-o">'+[1,2,3,4,5].map(v=>'<button data-lq="'+i+'" data-lv="'+v+'" class="'+(sv.a[i]===v?"on":"")+'">'+ar(v)+'</button>').join("")+'</div></div>').join("");
   $("#svComment").value=sv.c||"";
