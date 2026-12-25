@@ -34,6 +34,10 @@ a.card:hover,a.card:focus-visible{border-color:var(--gold);outline:none}
 .card .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .note{font-size:15px;line-height:1.8;color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:12px 16px;margin:6px 0 18px}
 .note a{color:var(--gold)}
+.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.sf label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--ink)}
+.sf input{font:15px "Tajawal",Tahoma,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#0f2a1c;color:var(--ink)}
+.sbtn{font:700 15px "Noto Kufi Arabic",Tahoma,sans-serif;border:0;border-radius:12px;padding:9px 18px;margin-top:10px;background:var(--gold);color:#1d2a12;cursor:pointer}
+details.note summary{cursor:pointer}#schNow{font-weight:400;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -41,7 +45,15 @@ a.card:hover,a.card:focus-visible{border-color:var(--gold);outline:none}
   <div class="top"><a href="index.html?t=1">‹ أدوات المعلم</a></div>
   <h1>أوراق عمل الدروس 📄</h1>
   <p class="lead">ورقة عمل مبسطة لكل درس، من محتوى الكتاب: صفحتان للطالب من ٢٠ درجة، وصفحة مفتاح الإجابة للمعلم.</p>
-  <p class="note">🏫 تُكتب <b>ترويسة مدرستك</b> تلقائيًا من إعدادات المدرسة المحفوظة على جهازك. لتعديلها افتح <a href="worksheet.html">ورقة عمل «نافس»</a> واحفظ بيانات المدرسة مرة واحدة.</p>
+  <details class="note" id="schBox"><summary>🏫 <b>ترويسة مدرستك</b> <span id="schNow"></span></summary>
+    <p style="margin:8px 0">تُكتب في أعلى كل ورقة. تُحفظ على هذا الجهاز؛ فإذا طبعت من جهاز آخر (مثل الجوال) احفظها عليه مرة واحدة.</p>
+    <div class="sf"><label>إدارة التعليم<input id="fDir" placeholder="الإدارة العامة للتعليم بمنطقة مكة المكرمة"></label>
+    <label>اسم المدرسة<input id="fSch" placeholder="مثال: مدرسة سمرة بن جندب الابتدائية"></label>
+    <label>سطر إضافي (اختياري)<input id="fSch2" placeholder="مثال: الإمام خلاد لتحفيظ القرآن الكريم"></label>
+    <label>العام الدراسي<input id="fYear" placeholder="١٤٤٨هـ"></label>
+    <label>الفصل الدراسي (اختياري)<input id="fTerm" placeholder="الفصل الدراسي الثاني"></label></div>
+    <button class="sbtn" id="fSave">احفظ الترويسة</button> <span id="fMsg"></span>
+  </details>
   <h2>العلوم · الصف السادس</h2>
   <div class="grid">
     <div class="card"><span class="ic">🌿</span><b>الخلية النباتية والخلية الحيوانية</b><p>أجزاء الخلية ووظائفها، والمقارنة بين الخليتين، وانتقال المواد، والبناء الضوئي والتنفس.</p><div class="row"><a class="btn" href="ws-cells6.html">🖨️ افتح واطبع</a><a class="btn alt" href="cells6-book.html">الكتاب</a></div></div>
@@ -49,5 +61,14 @@ a.card:hover,a.card:focus-visible{border-color:var(--gold);outline:none}
     <div class="card soon"><span class="ic">📚</span><b>دروس الفصل الدراسي الثاني</b><p>تُضاف ورقة كل درس مع كتابه التفاعلي.</p><span class="tag">قريبًا</span></div>
   </div>
 </div>
+<script>
+(function(){const K="mijhar:school",$=i=>document.getElementById(i);let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const M={fDir:"dir",fSch:"sch",fSch2:"sch2",fYear:"year",fTerm:"term"};
+Object.keys(M).forEach(id=>$(id).value=S[M[id]]||"");
+const now=()=>{$("schNow").textContent=S.sch?"· "+S.sch:"· لم تُحفظ بعد"};now();if(!S.sch)$("schBox").open=true;
+$("fSave").onclick=()=>{Object.keys(M).forEach(id=>{const v=$(id).value.trim();if(v)S[M[id]]=v;else delete S[M[id]]});
+  try{localStorage.setItem(K,JSON.stringify(S));$("fMsg").textContent="✓ حُفظت";now()}catch(e){$("fMsg").textContent="تعذّر الحفظ"}};
+})();
+</script>
 </body>
 </html>
