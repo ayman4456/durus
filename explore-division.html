@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهمّة: انقسام الخلية · استكشف · مِجهر</title>
+<meta name="theme-color" content="#F1EFE7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#B9CCC5;--bg2:#D3E0DB;--ink:#141E1A;--soft:#2E3B36;--gold:#8A4F00;--ok:#1F7A4F;--bad:#B5432E;--card:#FFFFFF;--line:#C3CEC9;--acc:#2C7356;--pink:#E06AA8;--blue:#5AB0E6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));color:var(--ink);font-family:"Tajawal",Tahoma,sans-serif;font-weight:500}
+body{padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;margin:0;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding:12px 0}
+.top a{color:var(--ink);background:#fff;text-decoration:none;font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.top .t{flex:1;font-family:"Noto Kufi Arabic";font-weight:800;font-size:16px;color:var(--ink)}
+.pts{position:relative;font-family:"Noto Kufi Arabic";font-weight:800;font-size:16px;color:var(--gold);background:#fff;border:1.5px solid var(--gold);border-radius:999px;padding:5px 14px;white-space:nowrap}
+.pts.pop{animation:pop .5s}
+.fl{position:absolute;inset-inline-start:30%;top:-4px;color:var(--ok);font-weight:800;pointer-events:none;animation:up 1.1s forwards}
+@keyframes up{to{transform:translateY(-34px);opacity:0}}
+@keyframes pop{50%{transform:scale(1.18)}}
+.steps{display:flex;gap:6px;margin:4px 0 12px}
+.steps i{flex:1;height:7px;border-radius:6px;background:rgba(255,255,255,.6);transition:background .4s}
+.steps i.on{background:var(--gold)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;overflow:hidden;box-shadow:0 6px 24px rgba(60,70,60,.07)}
+.kick{font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.3px}
+.q{font-family:"Noto Kufi Arabic";font-weight:700;font-size:clamp(19px,4.8vw,24px);margin:2px 0 8px;line-height:1.6}
+.cap{font-size:18px;line-height:1.85;color:var(--soft);margin:8px 0 0;min-height:1.9em}
+.cap b{color:var(--ink)}
+.view{position:relative;width:100%;aspect-ratio:1/1;max-height:56vh;margin:8px auto 0;border-radius:18px;overflow:hidden;background:#EDF5F0;border:1px solid var(--line)}
+.view svg{position:absolute;inset:0;width:100%;height:100%}
+.view .t{transition:transform 1s cubic-bezier(.6,0,.2,1),opacity .7s ease}
+.hit{cursor:pointer}
+.hit.pulse{animation:pl 1.4s infinite}
+@keyframes pl{50%{stroke-opacity:.15}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{font:700 17px "Noto Kufi Arabic",Tahoma,sans-serif;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;background:var(--acc);color:#fff;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mission{display:flex;gap:12px;align-items:flex-start;background:#F5F8F5;border:1.5px dashed var(--gold);border-radius:16px;padding:12px 14px;margin:6px 0 4px}
+.mission .e{font-size:32px;line-height:1}
+.mission p{margin:0;font-size:17px;line-height:1.8;color:var(--soft)}
+.mission b{color:var(--ink);font-family:"Noto Kufi Arabic"}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts.h{grid-template-columns:repeat(3,1fr)}
+.opt{text-align:right;font:700 18px "Noto Kufi Arabic",Tahoma,sans-serif;background:#F5F8F5;border:1.5px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:52px;transition:border-color .2s,background .2s}
+.opts.h .opt{text-align:center;font-size:24px}
+.opt.ok{border-color:var(--ok);color:var(--ink);background:#E4F3EA}
+.opt.no{border-color:var(--bad);background:#FBEDEA;color:#7A2A1C}
+.opt.pick{border-color:var(--gold);background:#FDF1D8}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:12px 14px;border-radius:14px;font-size:18px;line-height:1.8;background:#F5F8F5;border:1px solid var(--line)}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+.fb h3{font-size:18px;margin-bottom:2px}.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.rescue{margin-top:10px;padding:12px 14px;border-radius:16px;background:#FFF5E0;border:1.5px solid var(--gold);font-size:18px;line-height:1.85}
+.rescue h3{color:var(--gold);font-size:18px}
+.rescue .big{font-family:"Noto Kufi Arabic";font-weight:800;color:var(--ink)}
+.rescue svg{display:block;width:170px;margin:8px auto 0}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.slot{min-height:64px;border:1.5px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:#2E3B36;text-align:center;padding:4px}
+.slot b{font-family:"Noto Kufi Arabic";font-size:14px;color:var(--ink)}
+.slot.f{border-style:solid;border-color:var(--ok);background:#E4F3EA}
+.ocs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.oc{display:flex;flex-direction:column;align-items:center;gap:4px;background:#F5F8F5;border:1.5px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;color:var(--ink);font:700 16px "Noto Kufi Arabic",Tahoma,sans-serif}
+.oc svg{width:100%;max-width:150px;height:auto}
+.oc.used{visibility:hidden}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sortcard{font:700 clamp(19px,5vw,23px)/1.7 "Noto Kufi Arabic",Tahoma,sans-serif;text-align:center;padding:22px 14px;background:#F5F8F5;border:1.5px solid var(--line);border-radius:18px;min-height:110px;display:flex;align-items:center;justify-content:center;margin-top:10px}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bins .btn{min-height:64px;font-size:18px}
+.bins .m{background:#5AB0E6;color:#0b2232}.bins .n{background:#E06AA8;color:#2a0b1c}
+.cnt{font-size:15px;color:#2E3B36;text-align:center;margin-top:6px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.bdg{background:#F5F8F5;border:1.5px solid var(--gold);border-radius:18px;padding:12px 14px;text-align:center;min-width:140px;animation:pop .6s}
+.bdg .e{font-size:38px;line-height:1.2}.bdg b{display:block;font-family:"Noto Kufi Arabic";font-size:15px}.bdg small{color:#2E3B36;font-size:13px}
+.bdg.off{opacity:.5;border-color:var(--line);animation:none}
+.total{font-family:"Noto Kufi Arabic";font-weight:800;font-size:40px;color:var(--gold);text-align:center;margin:6px 0 0}
+.note{font-size:14px;font-weight:700;color:#2E3B36;margin-top:12px;line-height:1.7}
+.lg{display:flex;gap:14px;justify-content:center;font-size:14px;color:#2E3B36;margin-top:6px}
+.lg i{display:inline-block;width:10px;height:18px;border-radius:5px;vertical-align:middle;margin-inline-end:4px}
+.fuse{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:30px}.fuse span{display:inline-flex;flex-direction:column;align-items:center}.fuse b{font-family:"Noto Kufi Arabic";font-size:20px}.fuse .op{font-weight:800;color:var(--soft)}.fuse .z{width:80px;height:80px;border-radius:50%;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:26px;border:3px solid}.fuse .z.ok{border-color:var(--ok);background:#E4F3EA}.fuse .z.no{border-color:var(--bad);background:#FBEDEA}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.view .t{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="explore.html">‹ استكشف</a><span class="t">مهمّة: انقسام الخلية</span><span class="pts" id="pts">⭐ ٠</span></div>
+  <div class="steps" id="steps"></div>
+  <section class="stage" id="stage"></section>
+  <p class="note">مبنية على درس «انقسام الخلايا» (العلوم · الصف السادس · ص٥٠–٥٩). تصلح للمراجعة قبل الاختبار.</p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>window.__T=(function(){try{var t=JSON.parse(localStorage.getItem("durus:teach")||"null");return !!(t&&t.at&&Date.now()-t.at<43200000)}catch(e){return false}})();</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function h(html){const d=document.createElement("div");d.innerHTML=html;return d}
+const tf=(e,x,y,s)=>{e.style.transform="translate("+x+"px,"+y+"px)"+(s!=null?" scale("+s+")":"")};
+const op=(e,v)=>{e.style.opacity=v};
+
+/* ---------- النقاط ---------- */
+let PTS=0;const LOG={predict:null,predict2:null,first:0,total:0};
+function award(n){PTS+=n;const p=$("#pts");p.textContent="⭐ "+ar(PTS);p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");
+  const f=document.createElement("span");f.className="fl";f.textContent="+"+ar(n);p.appendChild(f);setTimeout(()=>f.remove(),1100)}
+
+/* سؤال: نقطة للحلّ، ونقطة إضافية للإجابة الصحيحة من أول مرة، وبطاقة إنقاذ عند الخطأ */
+function ask(box,{opts,ans,rescue,ok,horiz},done){
+  const wrap=h('<div class="opts'+(horiz?' h':'')+'"></div>').firstChild;box.appendChild(wrap);
+  let tries=0,fin=false;const res=document.createElement("div");box.appendChild(res);
+  opts.forEach((t,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;wrap.appendChild(b);
+    b.onclick=()=>{if(fin)return;tries++;
+      if(i===ans){fin=true;b.classList.add("ok");[...wrap.children].forEach(x=>x.disabled=true);
+        const first=tries===1;award(first?2:1);LOG.total++;if(first)LOG.first++;
+        res.innerHTML='<div class="fb ok"><h3>'+(first?"إجابة صحيحة! ⭐⭐":"أحسنت، وصلت إليها ⭐")+'</h3>'+(ok||"")+'</div>';done&&done(first)}
+      else{b.classList.add("no");b.disabled=true;
+        res.innerHTML=rescue?'<div class="rescue"><h3>🛟 بطاقة إنقاذ</h3>'+rescue+'<div style="margin-top:4px">جرّب مرة أخرى.</div></div>':'<div class="fb no"><h3>ليست هذه</h3>جرّب مرة أخرى.</div>'}}})}
+
+/* ---------- مشهد الخلية ---------- */
+const CH=[{len:70,c:"#E06AA8"},{len:40,c:"#E06AA8"},{len:70,c:"#5AB0E6"},{len:40,c:"#5AB0E6"}];
+function cellBase(svg){
+  el("rect",{width:400,height:400,fill:"#EDF5F0"},svg);
+  const g={};
+  g.spin=el("g",{class:"t"},svg);op(g.spin,0);
+  g.poles=[el("circle",{cx:0,cy:0,r:7,fill:"#E6A93C",class:"t"},svg),el("circle",{cx:0,cy:0,r:7,fill:"#E6A93C",class:"t"},svg)];
+  tf(g.poles[0],55,200);tf(g.poles[1],345,200);g.poles.forEach(p=>op(p,0));
+  const cell=()=>{const c=el("circle",{cx:0,cy:0,r:100,fill:"rgba(91,154,125,.12)",stroke:"#5B9A7D","stroke-width":2.5,"vector-effect":"non-scaling-stroke",class:"t"},svg);tf(c,200,200,1.5);return c};
+  g.cell=cell();g.kids=[cell(),cell(),cell(),cell()];g.kids.forEach(k=>op(k,0));
+  const nuc=()=>{const n=el("circle",{cx:0,cy:0,r:100,fill:"rgba(255,255,255,.75)",stroke:"#98A79F","stroke-width":1.6,"stroke-dasharray":"6 5","vector-effect":"non-scaling-stroke",class:"t"},svg);return n};
+  g.nuc=nuc();tf(g.nuc,200,200,.85);
+  g.nk=[nuc(),nuc(),nuc(),nuc()];g.nk.forEach(n=>{op(n,0);tf(n,200,200,.85)});
+  g.chr=CH.map(ch=>{const mk=()=>{const r=el("rect",{x:-5,y:-ch.len/2,width:10,height:ch.len,rx:5,fill:ch.c,class:"t"},svg);return r};
+    const o={ch,a:mk(),b:mk(),cen:el("circle",{cx:0,cy:0,r:4.5,fill:"#fff",class:"t"},svg)};op(o.b,0);op(o.cen,0);return o});
+  g.badge=[];
+  return g}
+function badge(svg,x,y,n){const b=el("g",{class:"t"},svg);el("circle",{cx:0,cy:0,r:17,fill:"#E6A93C"},b);
+  const t=el("text",{x:0,y:7,"text-anchor":"middle","font-family":"Noto Kufi Arabic,Tahoma","font-weight":800,"font-size":20,fill:"#1d2a12"},b);t.textContent=ar(n);
+  tf(b,x,y,0);requestAnimationFrame(()=>requestAnimationFrame(()=>tf(b,x,y,1)));return b}
+function place(o,x,y,dup){tf(o.a,dup?x-6:x,y);tf(o.b,dup?x+6:x,y);tf(o.cen,x,y)}
+
+/* الانقسام المتساوي */
+const INTER=[[165,190],[245,225],[215,175],[180,240]];
+const META=[95,160,225,295];
+function mitosis(){
+  const svg=el("svg",{viewBox:"0 0 400 400"});const g=cellBase(svg);g.svg=svg;
+  META.forEach(y=>{el("line",{x1:55,y1:200,x2:194,y2:y,stroke:"#8A9790","stroke-width":1.3,"stroke-dasharray":"4 4"},g.spin);el("line",{x1:345,y1:200,x2:206,y2:y,stroke:"#8A9790","stroke-width":1.3,"stroke-dasharray":"4 4"},g.spin)});
+  g.chr.forEach((o,i)=>place(o,INTER[i][0],INTER[i][1],false));
+  g.dup=[false,false,false,false];
+  g.copy=i=>{const o=g.chr[i];g.dup[i]=true;op(o.b,1);op(o.cen,1);place(o,INTER[i][0],INTER[i][1],true)};
+  g.phase=k=>{
+    if(k===1){op(g.nuc,0);g.poles.forEach(p=>op(p,1));op(g.spin,.35)}
+    if(k===2){op(g.spin,1);g.chr.forEach((o,i)=>place(o,200,META[i],true))}
+    if(k===3){op(g.spin,0);g.cell.style.transform="translate(200px,200px) scale(1.82,1.28)";g.chr.forEach((o,i)=>{tf(o.a,52+i*15,200);tf(o.b,303+i*15,200);op(o.cen,0)})}
+    if(k===4){g.poles.forEach(p=>op(p,0));op(g.cell,0);[0,1].forEach(j=>{g.kids[j].style.transition="none";g.kids[j].style.transform="translate("+(j?290:110)+"px,200px) scale(1.05,1.25)";void g.kids[j].getBBox();g.kids[j].style.transition=""});
+      [0,1].forEach(j=>op(g.kids[j],1));
+      requestAnimationFrame(()=>{tf(g.kids[0],110,200,.85);tf(g.kids[1],290,200,.85);
+        [0,1].forEach(j=>{tf(g.nk[j],j?290:110,200,.5);op(g.nk[j],1)});
+        const xs=[-27,-9,9,27];g.chr.forEach((o,i)=>{tf(o.a,110+xs[i],200);tf(o.b,290+xs[i],200)});
+        setTimeout(()=>{badge(svg,170,128,4);badge(svg,350,128,4)},900)})}};
+  return g}
+
+/* الانقسام المنصف */
+function meiosis(){
+  const svg=el("svg",{viewBox:"0 0 400 400"});const g=cellBase(svg);g.svg=svg;
+  op(g.nuc,0);g.poles.forEach(p=>op(p,1));
+  // أزواج متقابلة على خط الوسط: الطويلان معًا، والقصيران معًا
+  const P=[[183,130],[217,265],[217,130],[183,265]];
+  [130,265].forEach(y=>{el("line",{x1:55,y1:200,x2:177,y2:y,stroke:"#8A9790","stroke-width":1.3,"stroke-dasharray":"4 4"},g.spin);el("line",{x1:345,y1:200,x2:223,y2:y,stroke:"#8A9790","stroke-width":1.3,"stroke-dasharray":"4 4"},g.spin)});
+  op(g.spin,1);
+  g.chr.forEach((o,i)=>{op(o.b,1);op(o.cen,1);place(o,P[i][0],P[i][1],true)});
+  g.div=k=>{
+    if(k===1){op(g.spin,0);g.poles.forEach(p=>op(p,0));op(g.cell,0);g.kids.forEach(c=>op(c,1));
+      requestAnimationFrame(()=>{tf(g.kids[0],110,200,.85);tf(g.kids[1],110,200,.85);tf(g.kids[2],290,200,.85);tf(g.kids[3],290,200,.85);
+        // يسار: الطويل الوردي والقصير الأزرق — يمين: الطويل الأزرق والقصير الوردي
+        place(g.chr[0],110,165,true);place(g.chr[3],110,250,true);place(g.chr[2],290,165,true);place(g.chr[1],290,250,true);
+        g.t1=setTimeout(()=>{g.b1=[badge(svg,182,138,2),badge(svg,362,138,2)]},900)})}
+    if(k===2){clearTimeout(g.t1);(g.b1||[]).forEach(b=>b.remove());
+      tf(g.kids[0],110,112,.62);tf(g.kids[1],110,288,.62);tf(g.kids[2],290,112,.62);tf(g.kids[3],290,288,.62);
+      const put=(o,x)=>{tf(o.a,x,112);tf(o.b,x,288);op(o.cen,0)};
+      put(g.chr[0],97);put(g.chr[3],123);put(g.chr[2],277);put(g.chr[1],303);
+      setTimeout(()=>{[[160,66],[160,242],[340,66],[340,242]].forEach(p=>badge(svg,p[0],p[1],2))},900)}};
+  return g}
+
+/* رسوم صغيرة لبطاقات ترتيب المراحل */
+function mini(k){const s='<svg viewBox="0 0 160 110"><rect width="160" height="110" rx="12" fill="#EDF5F0"/>';
+  const c='<ellipse cx="80" cy="55" rx="'+(k===3?66:48)+'" ry="'+(k===3?40:46)+'" fill="rgba(91,154,125,.12)" stroke="#5B9A7D" stroke-width="2"/>';
+  const X=(x,y,l,col)=>'<rect x="'+(x-7)+'" y="'+(y-l/2)+'" width="6" height="'+l+'" rx="3" fill="'+col+'"/><rect x="'+(x+1)+'" y="'+(y-l/2)+'" width="6" height="'+l+'" rx="3" fill="'+col+'"/>';
+  const I=(x,y,l,col)=>'<rect x="'+(x-3)+'" y="'+(y-l/2)+'" width="6" height="'+l+'" rx="3" fill="'+col+'"/>';
+  if(k===0)return s+c+'<circle cx="80" cy="55" r="30" fill="#fff" stroke="#98A79F" stroke-width="1.6"/>'+X(70,52,22,"#E06AA8")+X(92,58,22,"#5AB0E6")+'</svg>';
+  if(k===1)return s+c+'<circle cx="80" cy="55" r="30" fill="none" stroke="#98A79F" stroke-width="1.4" stroke-dasharray="4 4" opacity=".4"/>'+X(66,50,28,"#E06AA8")+X(94,60,28,"#5AB0E6")+'</svg>';
+  if(k===2)return s+c+'<line x1="80" y1="12" x2="80" y2="98" stroke="#E6A93C" stroke-width="1" stroke-dasharray="3 3"/>'+X(80,36,22,"#E06AA8")+X(80,74,22,"#5AB0E6")+'</svg>';
+  if(k===3)return s+c+I(30,42,20,"#E06AA8")+I(30,70,20,"#5AB0E6")+I(130,42,20,"#E06AA8")+I(130,70,20,"#5AB0E6")+'</svg>';
+  return s+'<circle cx="46" cy="55" r="36" fill="rgba(91,154,125,.12)" stroke="#5B9A7D" stroke-width="2"/><circle cx="114" cy="55" r="36" fill="rgba(91,154,125,.12)" stroke="#5B9A7D" stroke-width="2"/><circle cx="46" cy="55" r="20" fill="#fff" stroke="#98A79F"/><circle cx="114" cy="55" r="20" fill="#fff" stroke="#98A79F"/>'+I(40,55,20,"#E06AA8")+I(52,55,20,"#5AB0E6")+I(108,55,20,"#E06AA8")+I(120,55,20,"#5AB0E6")+'</svg>'}
+const PH=["يتضاعف عدد الكروموسومات","تصبح مرئية ويتلاشى غلاف النواة","تصطف عند وسط الخلية","تنفصل وتستطيل الخلية","يتكوّن غلاف نووي وتنتج خليتان"];
+
+/* ---------- الخطوات ---------- */
+const stage=$("#stage");let M=null;
+const STEPS=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9];
+$("#steps").innerHTML=STEPS.map(()=>"<i></i>").join("");
+function go(i){[...$("#steps").children].forEach((x,j)=>x.classList.toggle("on",j<=i));stage.innerHTML="";STEPS[i](stage,()=>go(i+1));window.scrollTo({top:0,behavior:"smooth"})}
+function next(box,label,fn){const r=h('<div class="row"><button class="btn">'+(label||"التالي ←")+'</button></div>').firstChild;box.appendChild(r);r.firstChild.onclick=fn;return r.firstChild}
+function view(box,svg){const v=document.createElement("div");v.className="view";v.appendChild(svg);box.appendChild(v);return v}
+
+/* ٠. المهمّة والتوقّع */
+function s0(box,done){
+  M=mitosis();
+  box.appendChild(h('<p class="kick">المهمّة الأولى · الانقسام المتساوي</p><p class="q">جسمك يكبر كل يوم… فمن أين تأتي الخلايا الجديدة؟</p>'+
+   '<div class="mission"><span class="e">🧬</span><p><b>مهمّتك:</b> أن تقود هذه الخلية لتنقسم إلى خليتين متماثلتين، في نواة كلٍّ منهما مجموعة كاملة من الكروموسومات.</p></div>'));
+  view(box,M.svg);
+  box.appendChild(h('<div class="lg"><span><i style="background:var(--pink)"></i>كروموسوم</span><span><i style="background:var(--blue)"></i>كروموسوم</span></div><p class="cap">في نواة هذه الخلية <b>٤ كروموسومات</b>. والكروموسومات أشرطة صغيرة تحمل تفاصيل كاملة عن المخلوق الحي.</p><p class="q" style="margin-top:10px">🤔 توقّع: بعد الانقسام المتساوي، كم كروموسومًا سيكون في <b style="color:var(--gold)">كل</b> خلية جديدة؟</p>'));
+  const w=h('<div class="opts h"></div>').firstChild;box.appendChild(w);let btn;
+  [2,4,8].forEach(n=>{const b=document.createElement("button");b.className="opt";b.textContent=ar(n);w.appendChild(b);
+    b.onclick=()=>{[...w.children].forEach(x=>x.classList.remove("pick"));b.classList.add("pick");LOG.predict=n;btn.disabled=false}});
+  box.appendChild(h('<p class="cap" style="font-size:15px">لا توجد إجابة خاطئة هنا: سجّل توقّعك، وستكتشف الإجابة بنفسك.</p>'));
+  btn=next(box,"ابدأ المهمّة ←",()=>{award(1);done()});btn.disabled=true}
+
+/* ١. مضاعفة الكروموسومات */
+function s1(box,done){
+  box.appendChild(h('<p class="kick">المرحلة ١ من ٥</p><p class="q">ضاعِف الكروموسومات</p>'));
+  view(box,M.svg);
+  const cap=h('<p class="cap">النواة واضحة. وعند بدء الانقسام المتساوي <b>يتضاعف عدد الكروموسومات</b>. اضغط كل كروموسوم لتضاعفه.</p>').firstChild;box.appendChild(cap);
+  INTER.forEach((p,i)=>{const r=el("rect",{x:p[0]-22,y:p[1]-CH[i].len/2-10,width:44,height:CH[i].len+20,rx:12,fill:"transparent",stroke:"#E6A93C","stroke-width":2,"stroke-dasharray":"5 4",class:"hit pulse"},M.svg);
+    r.onclick=()=>{if(M.dup[i])return;M.copy(i);r.remove();award(1);const n=M.dup.filter(Boolean).length;
+      cap.innerHTML=n<4?'ضاعفت <b>'+ar(n)+'</b> من ٤… أكمل.':'<b>أحسنت!</b> صار لكل كروموسوم نسخة مماثلة متصلة به. الآن لدى الخلية مجموعة ثانية مماثلة، وهي جاهزة للانقسام.';
+      if(n===4)b.disabled=false}});
+  const b=next(box,"التالي ←",()=>done());b.disabled=true}
+
+/* ٢. قيادة المراحل */
+function s2(box,done){
+  box.appendChild(h('<p class="kick">المراحل ٢ – ٥</p><p class="q">قُد الخلية مرحلة مرحلة</p>'));
+  view(box,M.svg);
+  const cap=h('<p class="cap">اضغط الزر، وراقب ما يحدث للخلية في كل مرة.</p>').firstChild;box.appendChild(cap);
+  const T=["<b>٢. تصبح الكروموسومات مرئية</b>، ويبدأ الغلاف المحيط بالنواة في <b>التلاشي</b>.",
+    "<b>٣. تصطف</b> الكروموسومات المتضاعفة عند <b>وسط الخلية</b>.",
+    "<b>٤. تنفصل</b> الكروموسومات المتضاعفة بعضها عن بعض، وتتحرك في <b>اتجاهين متضادين</b>، و<b>تستطيل الخلية</b>.",
+    "<b>٥. يتكوّن غلاف نووي</b> حول كل مجموعة، ثم ينقسم السيتوبلازم، و<b>تنتج خليتان</b>."];
+  let k=0;const b=next(box,"▶ ابدأ",()=>{
+    if(k<4){M.phase(k+1);cap.innerHTML=T[k];award(1);k++;
+      b.textContent=k<4?"▶ المرحلة التالية":"اعرض النتيجة ←";return}
+    if(k===4){k++;const p=LOG.predict,ok=p===4;
+      cap.innerHTML=(ok?'🎯 <b>توقّعك صحيح!</b> ':'توقّعت <b>'+ar(p)+'</b>… والآن رأيت بنفسك: ')+'في كل خلية جديدة <b>٤ كروموسومات</b>، مثل الخلية الأصلية تمامًا. خليتان متماثلتان: هذا هو <b>الانقسام المتساوي</b>.<br>🧑 وفي الإنسان: خلية فيها <b>٤٦</b> ← خليتان، في كل منهما <b>٤٦</b>.';
+      if(ok)award(2);LOG.pOk=ok;b.textContent="التالي ←";return}
+    done()})}
+
+/* ٣. نقطة تحقق: رتّب المراحل */
+function s3(box,done){
+  box.appendChild(h('<p class="kick">✅ نقطة تحقق</p><p class="q">رتّب مراحل الانقسام المتساوي</p><p class="cap">اضغط البطاقات بالترتيب: الأولى، ثم الثانية…</p>'));
+  const sl=h('<div class="slots">'+PH.map((_,i)=>'<div class="slot">'+ar(i+1)+'</div>').join("")+'</div>').firstChild;box.appendChild(sl);
+  const ocs=h('<div class="ocs"></div>').firstChild;box.appendChild(ocs);
+  const res=document.createElement("div");box.appendChild(res);
+  let pos=0,miss=0;const order=[3,0,4,2,1];
+  order.forEach(k=>{const c=document.createElement("button");c.className="oc";c.innerHTML=mini(k)+'<span>'+PH[k]+'</span>';ocs.appendChild(c);
+    c.onclick=()=>{if(k===pos){const s=sl.children[pos];s.classList.add("f");s.innerHTML='<b>'+ar(pos+1)+'</b>';c.classList.add("used");award(1);pos++;res.innerHTML="";
+        if(pos===PH.length){res.innerHTML='<div class="fb ok"><h3>ترتيب صحيح! ⭐</h3>'+PH.join(' ← ')+'.</div>';if(!miss)award(2);b.disabled=false}}
+      else{miss++;c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+        if(miss>=2)res.innerHTML='<div class="rescue"><h3>🛟 بطاقة إنقاذ</h3>تذكّر ما فعلته بيدك: أولًا <b>ضاعفت</b> الكروموسومات، ثم <b>ظهرت</b> وتلاشى غلاف النواة، ثم <b>اصطفّت</b> في الوسط، ثم <b>انفصلت</b>، وأخيرًا <b>خليتان</b>.</div>'}}});
+  const b=next(box,"التالي ←",()=>done());b.disabled=true}
+
+/* ٤. نقطة تحقق: سؤالان مع بطاقة إنقاذ */
+function s4(box,done){
+  box.appendChild(h('<p class="kick">✅ نقطة تحقق</p><p class="q">قبل أن تنفصل… <b style="color:var(--gold)">أين تصطف الكروموسومات المتضاعفة؟</b></p>'));
+  const q1=document.createElement("div");box.appendChild(q1);
+  ask(q1,{opts:["عند طرفي الخلية","عند وسط الخلية","داخل النواة"],ans:1,
+    rescue:'تذكّر الصورة: وقفت الكروموسومات المتضاعفة في صف واحد عند <b>وسط</b> الخلية.'+mini(2),
+    ok:"تصطف الكروموسومات المتضاعفة عند وسط الخلية."},()=>{
+    box.appendChild(h('<p class="q" style="margin-top:16px">ماذا يحدث للكروموسومات في <b style="color:var(--gold)">المرحلة الأخيرة</b>؟</p>'));
+    const q3=document.createElement("div");box.appendChild(q3);
+    ask(q3,{opts:["تتضاعف من جديد","يتكوّن غلاف نووي حول كل مجموعة منها","تصطف عند وسط الخلية"],ans:1,
+      rescue:'قارن المرحلتين ٤ و٥: بعد أن تبتعد المجموعتان، <b>يتكوّن غلاف نووي</b> حول كل مجموعة، ثم تنتج خليتان.'+mini(4),
+      ok:"يتكوّن غلاف نووي حول كل مجموعة، ثم تنتج خليتان."},()=>{next(box,"إلى المهمّة الثانية ←",()=>done())})})}
+
+/* ٥. المهمّة الثانية: الانقسام المنصّف */
+function s5(box,done){
+  const G=meiosis();
+  box.appendChild(h('<p class="kick">المهمّة الثانية · الانقسام المنصّف</p><p class="q">الخلايا الجنسية تتكوّن بانقسام آخر: <b style="color:var(--gold)">الانقسام المنصّف</b></p>'));
+  view(box,G.svg);
+  const cap=h('<p class="cap">تضاعفت الكروموسومات، ثم <b>اصطفّت في أزواج</b>.</p>').firstChild;box.appendChild(cap);
+  const pq=h('<p class="q" style="margin-top:8px;font-size:19px">🤔 توقّع: كم كروموسومًا سيكون في كل خلية ناتجة؟</p>').firstChild;box.appendChild(pq);
+  const w=h('<div class="opts h"></div>').firstChild;box.appendChild(w);
+  let k=0;const b=next(box,"▶ الانقسام الأول",()=>{
+    if(k===0){G.div(1);award(1);k=1;pq.remove();w.remove();cap.innerHTML="<b>الانقسام الأول:</b> تبتعد أزواج الكروموسومات بعضها عن بعض، وتنقسم الخلية.";b.textContent="▶ الانقسام الثاني";return}
+    if(k===1){G.div(2);award(1);k=2;const p=LOG.predict2,ok=p===2;if(ok)award(2);
+      cap.innerHTML="<b>الانقسام الثاني:</b> تبتعد الكروموسومات بعضها عن بعض، وتنقسم الخلية.<br>"+(ok?"🎯 <b>توقّعك صحيح!</b> ":"توقّعت <b>"+ar(p)+"</b>… والنتيجة: ")+"<b>أربع خلايا</b>، في كل منها <b>نصف</b> العدد الأصلي (هنا ٢ بدل ٤). وفي الإنسان: كل خلية جنسية فيها <b>٢٣</b> كروموسومًا.";
+      b.textContent="التالي ←";return}
+    done()});b.disabled=true;
+  [2,4,8].forEach(n=>{const o=document.createElement("button");o.className="opt";o.textContent=ar(n);w.appendChild(o);
+    o.onclick=()=>{if(k)return;[...w.children].forEach(x=>x.classList.remove("pick"));o.classList.add("pick");LOG.predict2=n;b.disabled=false}})}
+
+/* ٦. اتحاد المشيجين */
+function s6(box,done){
+  box.appendChild(h('<p class="kick">لغز الأرقام</p><p class="q">لماذا يجب أن يكون في المشيج <b style="color:var(--gold)">نصف</b> العدد؟</p>'+
+    '<p class="cap">💙 <b>المشيج المذكر</b> (الحيوان المنوي): صغير جدًا، ويتحرك ذاتيًا.<br>💗 <b>المشيج المؤنث</b> (البويضة): أكبر، ولا تتحرك ذاتيًا.<br>يتّحدان فتتكوّن <b>الخلية المخصّبة</b> (الزيجوت أو اللاقحة).</p>'));
+  const out=document.createElement("div");box.appendChild(out);let tried={a:0,b:0},b2;
+  const row=h('<div class="opts"><button class="opt">لو كان في كل مشيج ٤٦…</button><button class="opt">بعد الانقسام المنصّف: في كل مشيج ٢٣</button></div>').firstChild;box.insertBefore(row,out);
+  [...row.children].forEach((bt,j)=>bt.onclick=()=>{const n=j?23:46,z=n*2,ok=z===46;
+    if(!tried[j?"b":"a"]){tried[j?"b":"a"]=1;award(1)}
+    out.innerHTML='<div class="fuse"><span>💙<b>'+ar(n)+'</b></span><span class="op">+</span><span>💗<b>'+ar(n)+'</b></span><span class="op">=</span><span class="z '+(ok?"ok":"no")+'">'+ar(z)+'</span></div>'+
+      (ok?'<div class="fb ok"><h3>✓ ٤٦: العدد الصحيح</h3>تشبه الخلية المخصّبة الخلية الأصلية عند كلا الأبوين، وينتقل إلى الابن كروموسومات وصفات وراثية من <b>كلا الأبوين</b>.</div>':'<div class="fb no"><h3>✗ ٩٢: ضعف العدد!</h3>لا يمكن ذلك؛ لذلك يتكوّن كل مشيج بالانقسام المنصّف، فيحمل نصف العدد.</div>');
+    if(tried.a&&tried.b&&!b2)b2=next(box,"التالي ←",()=>done())})}
+
+/* ٧. صنّف: متساوٍ أم منصّف؟ */
+function s7(box,done){
+  const S=[["تنتج خليتان",0],["تحدث فيه عملية الانقسام مرتين",1],["الخلايا الناتجة فيها نصف العدد الأصلي من الكروموسومات",1],["يحدث في الخلايا الجسمية مثل خلايا الجلد والعظام",0],["تنتج أربع خلايا",1],["يحدث فيه انقسام واحد",0],["يكوّن المشيج المذكر والمشيج المؤنث",1],["الخلايا الناتجة فيها العدد نفسه من الكروموسومات",0]];
+  box.appendChild(h('<p class="kick">✅ التحدي</p><p class="q">متساوٍ أم منصّف؟ صنّف كل عبارة</p>'));
+  const card=h('<div class="sortcard"></div>').firstChild;box.appendChild(card);
+  const bins=h('<div class="bins"><button class="btn m">🔵 متساوٍ</button><button class="btn n">🟣 منصّف</button></div>').firstChild;box.appendChild(bins);
+  const cnt=h('<p class="cnt"></p>').firstChild;box.appendChild(cnt);const res=document.createElement("div");box.appendChild(res);
+  let i=0,tries=0;
+  const show=()=>{card.textContent=S[i][0];cnt.textContent="العبارة "+ar(i+1)+" من "+ar(S.length);res.innerHTML=""};
+  [...bins.children].forEach((bt,j)=>bt.onclick=()=>{if(i>=S.length)return;tries++;
+    if(j===S[i][1]){award(tries===1?2:1);LOG.total++;if(tries===1)LOG.first++;tries=0;i++;
+      if(i<S.length){card.style.borderColor="var(--ok)";setTimeout(()=>{card.style.borderColor="";show()},350)}
+      else{card.textContent="أنهيت التصنيف! 🎉";cnt.textContent="";[...bins.children].forEach(x=>x.disabled=true);next(box,"إلى مراجعة الاختبار ←",()=>done())}}
+    else{card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+      res.innerHTML='<div class="rescue"><h3>🛟 بطاقة إنقاذ</h3><b>المتساوي:</b> انقسام واحد، خليتان، العدد نفسه، الخلايا الجسمية.<br><b>المنصّف:</b> انقسامان، أربع خلايا، نصف العدد، الخلايا الجنسية.</div>'}});
+  show()}
+
+/* ٨. مراجعة سريعة للاختبار */
+const EXAM=[
+  {q:"العملية المستمرة من النمو والانقسام والتعويض تُسمّى:",opts:["الانقسام المنصّف","دورة الخلية","مدة الحياة"],ans:1,rescue:"<b>دورة</b> = تدور وتتكرر: تنمو الخلية، ثم تنقسم، فتعوّض الخلايا الميتة، وهكذا."},
+  {q:"لماذا تتوقف الخلية عن النمو؟",opts:["لأن مساحة الغشاء البلازمي تصبح غير كافية لتبادل المواد","لأنها لا تحتاج إلى الغذاء","لأن كروموسوماتها تختفي"],ans:0,rescue:"كل ما تحتاجه الخلية وكل فضلاتها تمرّ عبر <b>الغشاء البلازمي</b>، والغشاء ينمو أبطأ من حجم الخلية."},
+  {q:"معظم خلايا جسم الإنسان تحتوي على:",opts:["٢٣ كروموسومًا","٤٦ كروموسومًا","٩٢ كروموسومًا"],ans:1,rescue:"الخلية الجسمية فيها العدد كاملًا: <b>٤٦</b>. والخلية الجنسية نصفه: ٢٣."},
+  {q:"تحتوي خلايا جسم القط على ٣٨ كروموسومًا. كم كروموسومًا في كل خلية ناتجة عن الانقسام المتساوي؟",opts:["١٩","٣٨","٧٦"],ans:1,rescue:"<b>المتساوي</b> = العدد نفسه. الخلية الناتجة تماثل الخلية الأصلية."},
+  {q:"ما عدد الكروموسومات في الخلية الجنسية عند الإنسان؟",opts:["٢٣","٤٦","١٢"],ans:0,rescue:"<b>المنصّف</b> = نصف العدد: نصف ٤٦ هو <b>٢٣</b>."},
+  {q:"في الانقسام المنصّف تنقسم النواة:",opts:["مرة واحدة فتنتج خليتان","مرتين فتنتج أربع خلايا","ثلاث مرات"],ans:1,rescue:"تذكّر ما فعلته: <b>الانقسام الأول</b> ثم <b>الانقسام الثاني</b>، فصارت <b>أربع</b> خلايا."},
+  {q:"تتكوّن الخلية المخصّبة (اللاقحة) من اتحاد:",opts:["خليتين جسميتين","المشيج المذكر والمشيج المؤنث","بويضتين"],ans:1,rescue:"💙 الحيوان المنوي + 💗 البويضة = 🟢 الخلية المخصّبة."},
+  {q:"في الخلية النباتية يفصل بين الخليتين الجديدتين:",opts:["صفيحة خلوية","تضيّق الغشاء البلازمي من الوسط","الفجوة"],ans:0,rescue:"للخلية النباتية <b>جدار خلوي</b>، فتتكوّن <b>صفيحة خلوية</b> تشبه امتدادًا له. أما الحيوانية فيضيق غشاؤها من الوسط."},
+  {q:"أطول فترة زمنية يعيشها المخلوق الحي في أفضل الظروف:",opts:["العمر المتوقع","دورة الخلية","مدة الحياة"],ans:2,rescue:"<b>مدة الحياة</b> = أطول فترة في <b>أفضل</b> الظروف. أما <b>العمر المتوقع</b> فيتغيّر حسب الظروف."}];
+function s8(box,done){let i=0;
+  function one(){box.innerHTML="";box.appendChild(h('<p class="kick">📝 مراجعة سريعة للاختبار · السؤال '+ar(i+1)+' من '+ar(EXAM.length)+'</p><p class="q">'+EXAM[i].q+'</p>'));
+    const q=document.createElement("div");box.appendChild(q);
+    ask(q,EXAM[i],()=>{next(box,i<EXAM.length-1?"السؤال التالي ←":"اعرض إنجازك ←",()=>{i++;if(i<EXAM.length){one();window.scrollTo({top:0,behavior:"smooth"})}else done()})})}
+  one()}
+
+/* ٩. الإنجاز */
+let fdb=null;try{if(window.DURUS_FB&&window.DURUS_FB.apiKey&&window.firebase){if(!firebase.apps.length)firebase.initializeApp(window.DURUS_FB);fdb=firebase.firestore()}}catch(e){fdb=null}
+const STU=(()=>{try{return JSON.parse(localStorage.getItem("durus:stu")||"null")}catch(e){return null}})();
+function s9(box){
+  const acc=LOG.total?Math.round(LOG.first/LOG.total*100):0;
+  const B=[["🧬","مهندس الانقسام","أنهيت المهمّتين",true],["🎯","المتوقّع الذكي","توقّعت النتيجة صحيحة",LOG.pOk||LOG.predict2===2],["🏅","جاهز للاختبار","٨٠٪ فأكثر من أول محاولة",acc>=80]];
+  box.appendChild(h('<p class="kick">🎉 أنجزت المهمّة</p><p class="q" style="text-align:center">مجموع نقاطك</p><p class="total">⭐ '+ar(PTS)+'</p>'+
+    '<p class="cap" style="text-align:center">أجبت <b>'+ar(acc)+'٪</b> من الأسئلة صحيحة من أول محاولة.</p>'+
+    '<div class="badges">'+B.map(b=>'<div class="bdg'+(b[3]?"":" off")+'"><div class="e">'+b[0]+'</div><b>'+b[1]+'</b><small>'+b[2]+'</small></div>').join("")+'</div>'+
+    '<div class="fb" style="margin-top:14px"><h3 style="color:var(--gold)">الخلاصة في سطرين</h3>🔵 <b>المتساوي:</b> انقسام واحد ← خليتان متماثلتان، بالعدد نفسه (٤٦).<br>🟣 <b>المنصّف:</b> انقسامان ← أربع خلايا جنسية، بنصف العدد (٢٣).</div><p class="note" id="saveNote" style="text-align:center"></p>'));
+  const note=$("#saveNote");
+  try{localStorage.setItem("explore:division",JSON.stringify({done:1,pts:PTS,acc:acc,at:Date.now()}))}catch(e){}
+  if(window.__T)note.textContent="وضع المعاينة: لا تُحفظ المهمّة.";
+  else if(!STU||!STU.code||!fdb)note.textContent="سجّل دخولك من الصفحة الرئيسية للمنصة لتُحفظ نقاطك ويراها معلمك.";
+  else{note.textContent="جارٍ حفظ نقاطك…";
+    fdb.collection("durus_results").doc("explore_division__r"+STU.code).set({lesson:"explore_division",sid:"r"+STU.code,name:STU.name,cls:STU.cls,code:String(STU.code),scores:{mission:{done:1,pts:PTS,acc:acc,first:LOG.first,total:LOG.total,predict:LOG.predict||null,predict2:LOG.predict2||null}},updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+     .then(()=>{note.textContent="✓ حُفظت نقاطك ويراها معلمك."}).catch(()=>{note.textContent="تعذّر الحفظ الآن. تحقق من الاتصال ثم أعد المهمّة."})}
+  next(box,"↻ أعد المهمّة",()=>{PTS=0;$("#pts").textContent="⭐ ٠";LOG.first=LOG.total=0;go(0)})}
+
+go(0);
+})();
+</script>
+</body>
+</html>

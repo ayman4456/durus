@@ -39,6 +39,11 @@ a.card:hover,a.card:focus-visible{border-color:var(--gold);outline:none}
 
   <h2>مهمّات</h2>
   <div class="grid">
+    <a class="card" href="explore-division.html">
+      <span class="ic">🧬</span><b>مهمّة: انقسام الخلية</b>
+      <p>قُد خلية في انقسامها بيدك: ضاعِف كروموسوماتها، وانقلها من مرحلة إلى مرحلة، ثم راجع للاختبار واجمع النقاط والأوسمة.</p>
+      <span class="tag" id="divTag">نحو ١٥ دقيقة</span>
+    </a>
     <a class="card" href="explore-leaf.html">
       <span class="ic">🍃</span><b>مهمّة داخل ورقة شجر</b>
       <p>أين تصنع الورقة غذاءها؟ اقترب منها حتى تدخل خلاياها، وابحث بنفسك، ثم انظر إليها تحت المجهر.</p>
@@ -58,6 +63,7 @@ a.card:hover,a.card:focus-visible{border-color:var(--gold);outline:none}
   <div class="grid"><div class="card soon"><span class="ic">🔬</span><b>المختبر</b><p>أدوات المختبر بين يديك: المجهر، والقياس، والتصنيف.</p><span class="tag">قريبًا</span></div></div>
 </div>
 <script>
+try{const d=JSON.parse(localStorage.getItem("explore:division")||"null");if(d){const t=document.getElementById("divTag");t.textContent="✓ أنجزتها · ⭐ "+String(d.pts||0).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);t.classList.add("done")}}catch(e){}
 try{if(JSON.parse(localStorage.getItem("explore:leaf")||"null")){const t=document.getElementById("leafTag");t.textContent="✓ أنجزتها";t.classList.add("done")}if(JSON.parse(localStorage.getItem("explore:water")||"null")){const t=document.getElementById("waterTag");t.textContent="✓ أنجزتها";t.classList.add("done")}}catch(e){}
 </script>
 </body>
